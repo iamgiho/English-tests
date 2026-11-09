@@ -1875,9 +1875,9 @@
     }
 
     function shufflePassageSentences() {
-      shuffledSentences = [originalSentences[0], ...shuffle(originalSentences.slice(1))]
+      shuffledSentences = shuffle(originalSentences.slice(1))
         .map((sentence, index) => ({ ...sentence, label: String.fromCharCode(65 + index) }));
-      selectedPassageLabels = [shuffledSentences[0].label];
+      selectedPassageLabels = [];
     }
 
     function renderPassageQuiz() {
@@ -1886,10 +1886,9 @@
       } else {
         $("#orderQuizList").innerHTML = `
           <div class="order-sentence" style="grid-column: 1 / -1;">
-            <span class="num">1</span>
-            <span><strong>첫 문장 (고정)</strong> · ${escapeHtml(originalSentences[0].text)}</span>
+            <span>${escapeHtml(originalSentences[0].text)}</span>
           </div>
-        ` + shuffledSentences.slice(1).map((item) => `
+        ` + shuffledSentences.map((item) => `
           <button class="order-sentence" type="button" data-passage-label="${item.label}" ${selectedPassageLabels.includes(item.label) ? "disabled" : ""}>
             <span class="num">${item.label}</span>
             <span>${escapeHtml(item.text)}</span>
@@ -1912,9 +1911,9 @@
       });
 
       $("#sentenceStat").textContent = `${originalSentences.length}문장`;
-      $("#checkPassageBtn").disabled = !originalSentences.length || selectedPassageLabels.length !== originalSentences.length;
-      $("#undoPassageBtn").disabled = selectedPassageLabels.length <= 1;
-      $("#resetPassageOrderBtn").disabled = selectedPassageLabels.length <= 1;
+      $("#checkPassageBtn").disabled = !originalSentences.length || selectedPassageLabels.length !== shuffledSentences.length;
+      $("#undoPassageBtn").disabled = !selectedPassageLabels.length;
+      $("#resetPassageOrderBtn").disabled = !selectedPassageLabels.length;
       $("#reshufflePassageBtn").disabled = !originalSentences.length;
     }
 
@@ -1922,12 +1921,12 @@
       if (!shuffledSentences.some((item) => item.label === label) || selectedPassageLabels.includes(label)) return;
       selectedPassageLabels.push(label);
       $("#passageAnswer").classList.add("hidden");
-      setMessage($("#passageFeedback"), `${selectedPassageLabels.length} / ${originalSentences.length}문장을 선택했습니다.`);
+      setMessage($("#passageFeedback"), `${selectedPassageLabels.length} / ${shuffledSentences.length}문장을 선택했습니다.`);
       renderPassageQuiz();
     }
 
     function undoPassageSelection() {
-      if (selectedPassageLabels.length <= 1) return;
+      if (!selectedPassageLabels.length) return;
       selectedPassageLabels.pop();
       $("#passageAnswer").classList.add("hidden");
       setMessage($("#passageFeedback"), "마지막 선택을 되돌렸습니다.");
@@ -1935,7 +1934,7 @@
     }
 
     function resetPassageSelection() {
-      selectedPassageLabels = shuffledSentences.length ? [shuffledSentences[0].label] : [];
+      selectedPassageLabels = [];
       $("#passageAnswer").classList.add("hidden");
       setMessage($("#passageFeedback"), "선택한 문장 순서를 모두 초기화했습니다.");
       renderPassageQuiz();
