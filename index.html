@@ -492,6 +492,14 @@
       line-height: 1.4;
     }
 
+    .order-sentence.passage-first-sentence {
+      display: block;
+      grid-column: 1 / -1;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
     button.order-sentence {
       width: 100%;
       font: inherit;
@@ -1885,7 +1893,7 @@
         $("#orderQuizList").innerHTML = `<div class="empty">파트를 선택하고 문제 만들기를 누르세요.</div>`;
       } else {
         $("#orderQuizList").innerHTML = `
-          <div class="order-sentence" style="grid-column: 1 / -1;">
+          <div class="order-sentence passage-first-sentence">
             <span>${escapeHtml(originalSentences[0].text)}</span>
           </div>
         ` + shuffledSentences.map((item) => `
