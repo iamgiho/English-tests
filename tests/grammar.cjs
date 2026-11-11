@@ -49,19 +49,19 @@ function answer(overrides = {}) {
   assert.equal(state(), null, 'name required');
   context.$('#grammarName').value = '테스트';
   run('startGrammar()');
-  assert.equal(speeches, 1);
-  run('speakGrammar(); speakGrammar(); speakGrammar()');
-  assert.equal(speeches, 3, 'automatic audio counts toward three');
-  for (let round = 1; round <= 3; round++) {
-    for (let i = 0; i < wordCount; i++) {
-      assert.equal(state().round, round);
-      if (round > 1) {
-        run('nextGrammar()');
-        assert.equal(state().index, i, 'must reveal before next');
-        run('revealGrammar()');
-      }
-      run('nextGrammar()');
+  assert.equal(speeches, 0, 'verb learning has no audio');
+  assert.doesNotMatch(html, /id="grammar(?:Sound|Replay|Reveal)"/);
+  const sameForms = word => ['past', 'participle'].every(key => word[key].every(value => value === word.present));
+  const firstSame = data.units[0].words.findIndex(sameForms);
+  assert.ok(firstSame > 0);
+  assert.ok(data.units[0].words.slice(firstSame).every(sameForms), 'unchanged verbs are last');
+  for (let i = 0; i < wordCount; i++) {
+    const word = state().queue[state().index];
+    assert.equal(state().stage, 'learn');
+    for (const value of [word.present, ...word.past, ...word.participle, ...word.meaning]) {
+      assert.ok(context.$('#grammarQuestion').innerHTML.includes(value), 'all study answers are visible');
     }
+    run('nextGrammar()');
   }
   assert.equal(state().stage, 'written');
   run('submitGrammar()');
@@ -79,7 +79,6 @@ function answer(overrides = {}) {
   assert.equal(state().stage, 'retest');
   assert.equal(state().queue.length, 1);
   const before = speeches;
-  run('speakGrammar()');
   assert.equal(speeches, before, 'retests have no audio');
   answer({ meaning: '오답', participle: 'bad' });
   answer(); run('nextGrammar()');
@@ -92,10 +91,10 @@ function answer(overrides = {}) {
   assert.equal(result.correct, wordCount * 3 - 1);
   assert.equal(result.wrongAnswers.length, 1);
   assert.equal(stored.size, 1, 'grammar storage is separate');
-  assert.equal(run("grammarMatches('설정하다', grammarUnits[0].words[10], 'meaning')"), true);
-  assert.equal(run("grammarMatches('하게두다', grammarUnits[0].words[6], 'meaning')"), true);
-  assert.equal(run("grammarMatches(' BET ', grammarUnits[0].words[0], 'past')"), true);
-  assert.equal(run("grammarMatches('b-et', grammarUnits[0].words[0], 'past')"), false);
+  assert.equal(run("grammarMatches('설정하다', grammarUnits[0].words.find(word => word.present === 'set'), 'meaning')"), true);
+  assert.equal(run("grammarMatches('하게두다', grammarUnits[0].words.find(word => word.present === 'let'), 'meaning')"), true);
+  assert.equal(run("grammarMatches(' BET ', grammarUnits[0].words.find(word => word.present === 'bet'), 'past')"), true);
+  assert.equal(run("grammarMatches('b-et', grammarUnits[0].words.find(word => word.present === 'bet'), 'past')"), false);
   run('resetGrammar()');
   assert.equal(state(), null);
   assert.equal(context.$('#grammarStart').disabled, false);
@@ -110,12 +109,7 @@ function answer(overrides = {}) {
   assert.equal(state().words[0].present, data.units[0].words[1].present);
   assert.equal(state().range, '2~3');
   for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(match[1]);
-  for (let round = 1; round <= 3; round++) {
-    for (let i = 0; i < 2; i++) {
-      if (round > 1) run('revealGrammar()');
-      run('nextGrammar()');
-    }
-  }
+  for (let i = 0; i < 2; i++) run('nextGrammar()');
   const beforeWritten = speeches;
   while (state().stage === 'written') { answer(); run('nextGrammar()'); }
   assert.equal(state().stage, 'complete', 'perfect written test completes directly');
@@ -123,11 +117,11 @@ function answer(overrides = {}) {
   assert.equal(stored.get('exam.grammarResults')[0].total, 6);
   assert.equal(stored.get('exam.grammarResults')[0].score, 100);
   const choiceUnit = data.units.find(unit => unit.id === 'that-what');
-  assert.equal(choiceUnit.questions.length, 100);
-  assert.equal(new Set(choiceUnit.questions.map(q => q.number)).size, 100);
+  assert.equal(choiceUnit.questions.length, 125);
+  assert.equal(new Set(choiceUnit.questions.map(q => q.number)).size, 125);
   context.$('#grammarUnitSelect').value = 'that-what';
   run('grammarUnitNotice()');
-  assert.equal(context.$('#grammarRangeEnd').value, 100);
+  assert.equal(context.$('#grammarRangeEnd').value, 125);
   assert.equal(context.$('#grammarRangeStartLabel').textContent, '시작 문항 번호');
   const audioBeforeChoice = speeches;
   run('startGrammar()');
@@ -136,7 +130,7 @@ function answer(overrides = {}) {
   assert.equal(context.$('#grammarChoices').classList.contains('hidden'), false);
   run('nextGrammar()');
   assert.equal(state().index, 0, 'must answer before advancing');
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 125; i++) {
     const q = state().queue[state().index];
     assert.equal(q.number, i + 1);
     assert.equal(context.$('#grammarReason').classList.contains('hidden'), true);
@@ -161,17 +155,17 @@ function answer(overrides = {}) {
   assert.equal(state().stage, 'complete');
   const choiceResult = stored.get('exam.grammarResults')[0];
   assert.equal(choiceResult.score, 99);
-  assert.equal(choiceResult.total, 100);
+  assert.equal(choiceResult.total, 125);
   assert.equal(choiceResult.retries, 2);
   assert.equal(choiceResult.wrongAnswers[0].reason, choiceUnit.questions[0].reason);
   assert.equal(speeches, audioBeforeChoice, 'choice tests have no audio');
   run('resetGrammar()');
-  context.$('#grammarRangeStart').value = '100';
-  context.$('#grammarRangeEnd').value = '101';
+  context.$('#grammarRangeStart').value = '125';
+  context.$('#grammarRangeEnd').value = '126';
   run('startGrammar()');
   assert.equal(state(), null, 'choice range overflow rejected');
-  context.$('#grammarRangeEnd').value = '100';
-  run("startGrammar(); submitGrammarChoice('what'); nextGrammar()");
+  context.$('#grammarRangeEnd').value = '125';
+  run("startGrammar(); submitGrammarChoice('that'); nextGrammar()");
   assert.equal(stored.get('exam.grammarResults')[0].total, 1);
   assert.equal(stored.get('exam.grammarResults')[0].score, 100);
   context.$('#grammarUnitSelect').value = data.units[0].id;
@@ -325,5 +319,5 @@ function answer(overrides = {}) {
   assert.equal(finiteResult.wrongAnswers[0].answer, 'was written');
   assert.equal(finiteResult.retries, 2);
   assert.equal(speeches, finiteAudio);
-  console.log(`PASS: ${wordCount} verbs and 400 grammar questions; dynamic choices, multiword answers, scoring, reasons, retests, ranges, unit switching.`);
+  console.log(`PASS: ${wordCount} verbs and 425 grammar questions; dynamic choices, multiword answers, scoring, reasons, retests, ranges, unit switching.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

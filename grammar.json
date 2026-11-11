@@ -5,140 +5,6 @@
       "title": "동사의 과거·과거분사",
       "words": [
         {
-          "present": "bet",
-          "past": [
-            "bet"
-          ],
-          "participle": [
-            "bet"
-          ],
-          "meaning": [
-            "돈을 걸다"
-          ]
-        },
-        {
-          "present": "burst",
-          "past": [
-            "burst"
-          ],
-          "participle": [
-            "burst"
-          ],
-          "meaning": [
-            "터지다"
-          ]
-        },
-        {
-          "present": "cost",
-          "past": [
-            "cost"
-          ],
-          "participle": [
-            "cost"
-          ],
-          "meaning": [
-            "비용이 들다"
-          ]
-        },
-        {
-          "present": "cut",
-          "past": [
-            "cut"
-          ],
-          "participle": [
-            "cut"
-          ],
-          "meaning": [
-            "자르다"
-          ]
-        },
-        {
-          "present": "hit",
-          "past": [
-            "hit"
-          ],
-          "participle": [
-            "hit"
-          ],
-          "meaning": [
-            "치다"
-          ]
-        },
-        {
-          "present": "hurt",
-          "past": [
-            "hurt"
-          ],
-          "participle": [
-            "hurt"
-          ],
-          "meaning": [
-            "다치게 하다"
-          ]
-        },
-        {
-          "present": "let",
-          "past": [
-            "let"
-          ],
-          "participle": [
-            "let"
-          ],
-          "meaning": [
-            "~하게 두다"
-          ]
-        },
-        {
-          "present": "put",
-          "past": [
-            "put"
-          ],
-          "participle": [
-            "put"
-          ],
-          "meaning": [
-            "놓다"
-          ]
-        },
-        {
-          "present": "quit",
-          "past": [
-            "quit"
-          ],
-          "participle": [
-            "quit"
-          ],
-          "meaning": [
-            "그만두다"
-          ]
-        },
-        {
-          "present": "read",
-          "past": [
-            "read"
-          ],
-          "participle": [
-            "read"
-          ],
-          "meaning": [
-            "읽다"
-          ],
-          "speech": "reed"
-        },
-        {
-          "present": "set",
-          "past": [
-            "set"
-          ],
-          "participle": [
-            "set"
-          ],
-          "meaning": [
-            "놓다",
-            "설정하다"
-          ]
-        },
-        {
           "present": "bring",
           "past": [
             "brought"
@@ -1499,6 +1365,140 @@
           "meaning": [
             "파괴하다"
           ]
+        },
+        {
+          "present": "bet",
+          "past": [
+            "bet"
+          ],
+          "participle": [
+            "bet"
+          ],
+          "meaning": [
+            "돈을 걸다"
+          ]
+        },
+        {
+          "present": "burst",
+          "past": [
+            "burst"
+          ],
+          "participle": [
+            "burst"
+          ],
+          "meaning": [
+            "터지다"
+          ]
+        },
+        {
+          "present": "cost",
+          "past": [
+            "cost"
+          ],
+          "participle": [
+            "cost"
+          ],
+          "meaning": [
+            "비용이 들다"
+          ]
+        },
+        {
+          "present": "cut",
+          "past": [
+            "cut"
+          ],
+          "participle": [
+            "cut"
+          ],
+          "meaning": [
+            "자르다"
+          ]
+        },
+        {
+          "present": "hit",
+          "past": [
+            "hit"
+          ],
+          "participle": [
+            "hit"
+          ],
+          "meaning": [
+            "치다"
+          ]
+        },
+        {
+          "present": "hurt",
+          "past": [
+            "hurt"
+          ],
+          "participle": [
+            "hurt"
+          ],
+          "meaning": [
+            "다치게 하다"
+          ]
+        },
+        {
+          "present": "let",
+          "past": [
+            "let"
+          ],
+          "participle": [
+            "let"
+          ],
+          "meaning": [
+            "~하게 두다"
+          ]
+        },
+        {
+          "present": "put",
+          "past": [
+            "put"
+          ],
+          "participle": [
+            "put"
+          ],
+          "meaning": [
+            "놓다"
+          ]
+        },
+        {
+          "present": "quit",
+          "past": [
+            "quit"
+          ],
+          "participle": [
+            "quit"
+          ],
+          "meaning": [
+            "그만두다"
+          ]
+        },
+        {
+          "present": "read",
+          "past": [
+            "read"
+          ],
+          "participle": [
+            "read"
+          ],
+          "meaning": [
+            "읽다"
+          ],
+          "speech": "reed"
+        },
+        {
+          "present": "set",
+          "past": [
+            "set"
+          ],
+          "participle": [
+            "set"
+          ],
+          "meaning": [
+            "놓다",
+            "설정하다"
+          ]
         }
       ]
     },
@@ -2106,6 +2106,156 @@
           "sentence": "This is ______ makes the system effective.",
           "answer": "what",
           "reason": "선행사 X / ___ makes the system effective → 주어가 빠져 불완전"
+        },
+        {
+          "number": 101,
+          "sentence": "The solution ______ the researchers eventually came up with was surprisingly simple.",
+          "answer": "that",
+          "reason": "선행사 O (The solution) / came up with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 102,
+          "sentence": "______ the researchers eventually came up with surprised everyone.",
+          "answer": "what",
+          "reason": "선행사 X / came up with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 103,
+          "sentence": "The issue ______ we have been trying to draw attention to remains unresolved.",
+          "answer": "that",
+          "reason": "선행사 O (The issue) / draw attention to ___ → 전치사 to의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 104,
+          "sentence": "______ we have been trying to draw attention to is often overlooked.",
+          "answer": "what",
+          "reason": "선행사 X / draw attention to ___ → 전치사 to의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 105,
+          "sentence": "The instructions ______ the students were expected to follow were unclear.",
+          "answer": "that",
+          "reason": "선행사 O (The instructions) / to follow ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 106,
+          "sentence": "______ the students were expected to follow was never clearly explained.",
+          "answer": "what",
+          "reason": "선행사 X / to follow ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 107,
+          "sentence": "The proposal ______ the committee decided to move forward with was rejected.",
+          "answer": "that",
+          "reason": "선행사 O (The proposal) / move forward with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 108,
+          "sentence": "______ the committee decided to move forward with remains controversial.",
+          "answer": "what",
+          "reason": "선행사 X / move forward with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 109,
+          "sentence": "The evidence ______ the lawyer claimed to have relied on was unreliable.",
+          "answer": "that",
+          "reason": "선행사 O (The evidence) / to have relied on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 110,
+          "sentence": "______ the lawyer claimed to have relied on turned out to be false.",
+          "answer": "what",
+          "reason": "선행사 X / to have relied on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 111,
+          "sentence": "The problem ______ the machine was designed to deal with has become more serious.",
+          "answer": "that",
+          "reason": "선행사 O (The problem) / to deal with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 112,
+          "sentence": "______ the machine was designed to deal with was more complicated than expected.",
+          "answer": "what",
+          "reason": "선행사 X / to deal with ___ → 전치사 with의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 113,
+          "sentence": "The theory ______ the professor referred to during the lecture is widely accepted.",
+          "answer": "that",
+          "reason": "선행사 O (The theory) / referred to ___ → 전치사 to의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 114,
+          "sentence": "______ the professor referred to during the lecture was unfamiliar to most students.",
+          "answer": "what",
+          "reason": "선행사 X / referred to ___ → 전치사 to의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 115,
+          "sentence": "The question ______ we found difficult to answer was left unanswered.",
+          "answer": "that",
+          "reason": "선행사 O (The question) / to answer ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 116,
+          "sentence": "______ we found difficult to answer was actually quite simple.",
+          "answer": "what",
+          "reason": "선행사 X / to answer ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 117,
+          "sentence": "The resources ______ the organization had been depending on suddenly disappeared.",
+          "answer": "that",
+          "reason": "선행사 O (The resources) / depending on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 118,
+          "sentence": "______ the organization had been depending on suddenly disappeared.",
+          "answer": "what",
+          "reason": "선행사 X / depending on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 119,
+          "sentence": "The explanation ______ she was reluctant to accept turned out to be correct.",
+          "answer": "that",
+          "reason": "선행사 O (The explanation) / to accept ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 120,
+          "sentence": "______ she was reluctant to accept turned out to be correct.",
+          "answer": "what",
+          "reason": "선행사 X / to accept ___ → to부정사의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 121,
+          "sentence": "The fact ______ the results were inconsistent raised serious concerns.",
+          "answer": "that",
+          "reason": "선행사 O (The fact) / the results were inconsistent → 주어·동사·보어가 모두 있어 완전 (동격의 that)"
+        },
+        {
+          "number": 122,
+          "sentence": "______ the results were inconsistent was obvious to everyone.",
+          "answer": "That",
+          "reason": "선행사 X / the results were inconsistent → 주어·동사·보어가 모두 있어 완전 (명사절 접속사 that)"
+        },
+        {
+          "number": 123,
+          "sentence": "The assumption ______ the experiment was based on proved incorrect.",
+          "answer": "that",
+          "reason": "선행사 O (The assumption) / was based on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 124,
+          "sentence": "______ the experiment was based on proved incorrect.",
+          "answer": "What",
+          "reason": "선행사 X / was based on ___ → 전치사 on의 목적어가 빠져 불완전"
+        },
+        {
+          "number": 125,
+          "sentence": "The claim ______ the treatment had no effect was later challenged.",
+          "answer": "that",
+          "reason": "선행사 O (The claim) / the treatment had no effect → 주어·동사·목적어가 모두 있어 완전 (동격의 that)"
         }
       ]
     },
