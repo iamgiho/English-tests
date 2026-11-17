@@ -136,7 +136,9 @@ Promise.resolve().then(() => {
     { category: '모의고사 단어', title: '2026 고1 10월 모의고사' },
     { category: '모의고사 단어', title: '2026 고2 9월 모의고사' },
     { title: '0단계 단어' },
-    { title: '1단계 단어' }
+    { title: '1단계 단어' },
+    { category: '교과서 단어', title: '공통영어2 미래엔(김) 1과' },
+    { category: '교과서 단어', title: '공통영어2 미래엔(김) 4과 딥러닝' }
   ]) {
     ctx.wordBookManifest = [book];
     ctx.startWordPractice();
