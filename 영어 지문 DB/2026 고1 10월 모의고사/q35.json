@@ -1,0 +1,30 @@
+{
+  "grade": "고1",
+  "category": "모의고사",
+  "publisher": "모의고사",
+  "book": "2026 고1 10월 모의고사",
+  "question": 35,
+  "part": 35,
+  "passages": [
+    {
+      "id": "mock-h1-2026-10-q35-001",
+      "title": "번아웃을 조직의 구조적 문제로 보는 관점",
+      "text": [
+        "The recognition of burnout as an occupational phenomenon by the WHO in 2019 marked an important moment in the discourse on workplace mental health.",
+        "This designation reframes clinical assessment and organizational responsibility, shifting attention to systemic prevention.",
+        "It invites employers to adopt structural interventions rather than relying solely on individual-level remedies.",
+        "In practice, this means clinicians should collaborate with occupational health and leadership to address root causes.",
+        "It signaled a shift away from viewing burnout as a personal failing or a matter of individual resilience, toward understanding it as a structural issue rooted in organizational culture, leadership practices, and the broader socio-economic context of work.",
+        "This reframing is essential, as it opens the door to systemic interventions and policy-level changes rather than placing the burden solely on individuals to cope or adapt."
+      ],
+      "koreanText": [
+        "2019년 WHO에 의한 번아웃의 직업적 현상으로서의 인정은 직장에서의 정신 건강에 관한 담론에서 중요한 순간을 나타냈다.",
+        "이러한 지정은 임상적 평가와 조직의 책임을 재구성하여, 관심을 시스템 차원의 예방으로 이동시킨다.",
+        "그것은 고용주들이 오직 개인 수준의 해결책에만 의존하기보다는 구조적 개입을 채택하도록 이끈다.",
+        "실제로, 이것은 임상의들이 근본 원인을 다루기 위해 산업 보건 부서 및 지도부와 협력해야 한다는 것을 의미한다.",
+        "그것은 번아웃을 개인적 실패나 개인의 회복 탄력성의 문제로 보는 것에서 벗어나, 그것을 조직 문화, 지도부 관행, 그리고 더 넓은 노동의 사회 경제적 맥락에 뿌리를 둔 구조적 문제로 이해하는 것으로 향하는 전환을 나타냈다.",
+        "이 재구성은 필수적인데, 왜냐하면 그것은 오직 개인에게만 대처하거나 적응하도록 부담을 지우기보다는 시스템 차원의 개입과 정책 수준의 변화로 향하는 문을 열어 주기 때문이다."
+      ]
+    }
+  ]
+}

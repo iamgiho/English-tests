@@ -1,0 +1,34 @@
+{
+  "grade": "고1",
+  "category": "모의고사",
+  "publisher": "모의고사",
+  "book": "2026 고1 10월 모의고사",
+  "question": 39,
+  "part": 39,
+  "passages": [
+    {
+      "id": "mock-h1-2026-10-q39-001",
+      "title": "잠수 깊이에 따른 압력과 호흡용 혼합물",
+      "text": [
+        "The human body on the Earth’s surface experiences constant air pressure equal to 16-18 tons per square meter of its body surface.",
+        "However, this pressure is not felt because external pressure is balanced by internal pressure in the lungs and air cavities of the body.",
+        "During dives, in addition to atmospheric pressure, the pressure of the water also acts on the human body.",
+        "When submerged underwater, to avoid feeling the pressure of the surrounding environment, it is necessary to maintain the condition of equal external and internal pressure.",
+        "To achieve this, air or a breathing mixture is supplied to the diver under pressure equal to the pressure applied by the surrounding water.",
+        "Water pressure increases proportionally with depth.",
+        "It increases by 1 bar for every 10 meters.",
+        "It follows that a diver at a depth of 10 meters experiences a pressure of 2 bar, and to stabilize pressure, the supply of a breathing mixture under a pressure of 2 atmospheres is required."
+      ],
+      "koreanText": [
+        "지구 표면 위에서의 인체는 신체 표면 1제곱미터당 16에서 18톤에 달하는 일정한 기압을 겪는다.",
+        "하지만 이러한 압력은 외부 압력이 신체의 폐와 공기가 들어 있는 공간의 내부의 압력과 균형이 맞춰지기 때문에 느껴지지 않는다.",
+        "잠수하는 동안에는 대기압 외에 물의 압력 또한 인체에 영향을 준다.",
+        "물속에 잠겼을 때, 주변 환경의 압력을 느끼는 것을 피하기 위해 동일한 외부와 내부 압력 상태를 유지하는 것이 필요하다.",
+        "이를 달성하기 위해 공기 또는 호흡용 혼합물이 주변의 물에 의해 가해지는 압력과 동일한 압력으로 잠수부에게 제공된다.",
+        "수압은 깊이에 비례하여 증가한다.",
+        "그것은 10미터마다 1바씩 증가한다.",
+        "당연히 10미터 깊이에 있는 잠수부는 2바의 압력을 겪고, 압력을 맞추기 위해서는 2기압의 호흡용 혼합물의 제공이 요구된다."
+      ]
+    }
+  ]
+}

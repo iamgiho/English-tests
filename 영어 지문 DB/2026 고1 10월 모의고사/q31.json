@@ -1,0 +1,34 @@
+{
+  "grade": "고1",
+  "category": "모의고사",
+  "publisher": "모의고사",
+  "book": "2026 고1 10월 모의고사",
+  "question": 31,
+  "part": 31,
+  "passages": [
+    {
+      "id": "mock-h1-2026-10-q31-001",
+      "title": "스타트렉의 풍요와 생성형 AI의 가능성",
+      "text": [
+        "Few people may view the Star Trek universe through an economic lens, but doing so provides a window into a world that might soon be upon us.",
+        "All of classical economics is based on the notion that there isn’t usually enough of anything to give everyone everything they want or need.",
+        "Because of that, we use markets and pricing to allocate those goods, services, and resources to where they might result in the highest benefit.",
+        "In Star Trek, however, there isn’t much scarcity.",
+        "Technology has allowed that society to reproduce any food they want, transport themselves thousands of miles in the blink of an eye, communicate over light-years, and travel among the stars.",
+        "All of humanity in that world has been fully educated so that they can participate in this prosperity.",
+        "Everyone is an explorer, researcher, engineer, artist, doctor, or counselor.",
+        "Generative AI has the potential to allow many dimensions of our own society to be similarly highly abundant."
+      ],
+      "koreanText": [
+        "Star Trek의 세계를 경제학적 관점을 통해 바라보는 사람은 거의 없을지 모르지만, 그렇게 하는 것이 곧 우리에게 닥칠지도 모르는 세계를 들여다볼 수 있는 창을 제공한다.",
+        "고전 경제학 전체는 모든 사람에게 그들이 원하거나 필요로 하는 모든 것을 제공하기에는 대체로 어떤 것이든 충분하지 않다는 개념에 기초하고 있다.",
+        "그 때문에 우리는 그러한 재화와 서비스 및 자원을 그것들이 가장 큰 이익을 낳을 수 있는 곳에 배분하기 위해 시장과 가격 책정을 이용한다.",
+        "그러나 Star Trek에서는 희소성이 별로 없다.",
+        "기술은 그 사회가 그들이 원하는 어떤 음식이든 복제하고, 눈 깜짝할 사이에 그들 자신을 수천 마일 이동시키며, 수 광년의 거리를 넘어 의사소통하고, 별들 사이를 여행할 수 있게 해 왔다.",
+        "그 세계의 모든 인류는 이러한 풍요로움에 참여할 수 있도록 충분히 교육을 받아 왔다.",
+        "모든 사람은 탐험가, 연구원, 기술자, 예술가, 의사 또는 상담사이다.",
+        "생성형 AI는 우리 사회의 많은 측면이 마찬가지로 매우 풍요로워질 수 있게 할 잠재력을 지니고 있다."
+      ]
+    }
+  ]
+}
