@@ -2,37 +2,85 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const nodes = new Map();
+
+function getElementById(id) {
+  if (!nodes.has(id)) {
+    assert.ok(html.includes('id="' + id + '"'), 'Missing element ' + id);
+    nodes.set(id, {
+      value: '',
+      classList: { add() {}, remove() {} },
+      addEventListener(event, handler) { this[event] = handler; },
+      set innerHTML(markup) {
+        this.markup = markup;
+        if (id.endsWith('Select')) this.value = /<option value="([^"]*)"/.exec(markup)?.[1] || '';
+      },
+      get innerHTML() { return this.markup; },
+      querySelectorAll() {
+        this.buttons = [...this.markup.matchAll(/data-passage-label="([^"]+)"( disabled)?/g)].map((match) => ({
+          dataset: { passageLabel: match[1] },
+          disabled: Boolean(match[2]),
+          addEventListener(event, handler) { this[event] = handler; }
+        }));
+        return this.buttons;
+      }
+    });
+  }
+  return nodes.get(id);
+}
+
 const context = vm.createContext({
-  $: (id) => {
-    if (!nodes.has(id)) nodes.set(id, { classList: { add() {}, remove() {} } });
-    return nodes.get(id);
-  },
-  $$: () => [],
+  document: { getElementById },
   shuffle: (items) => [...items].reverse(),
-  escapeHtml: (text) => text,
+  escapeHtml: (value) => String(value),
   setMessage: (node, text) => { node.textContent = text; }
 });
-const source = html.slice(html.indexOf('    function shufflePassageSentences()'), html.indexOf('    function normalizeWritingAnswer'));
-vm.runInContext(`var originalSentences = [{text:'First',order:0},{text:'Second',order:1},{text:'Third',order:2}]; var shuffledSentences = []; var selectedPassageLabels = []; ${source}`, context);
-context.shufflePassageSentences();
-context.renderPassageQuiz();
-assert.match(context.$('#orderQuizList').innerHTML, /<span>First<\/span>/);
-assert.doesNotMatch(context.$('#orderQuizList').innerHTML, /첫 문장|고정|class="num">1/);
-assert.match(context.$('#orderQuizList').innerHTML, /data-passage-label="A"/);
-assert.equal(context.$('#undoPassageBtn').disabled, true);
-context.undoPassageSelection();
-assert.equal(vm.runInContext('selectedPassageLabels.join()', context), '');
-context.selectPassageSentence('B');
-context.selectPassageSentence('A');
-assert.equal(context.$('#checkPassageBtn').disabled, false);
-context.checkPassage();
-assert.match(context.$('#passageFeedback').textContent, /정답입니다/);
-context.resetPassageSelection();
-assert.equal(vm.runInContext('selectedPassageLabels.join()', context), '');
-context.shufflePassageSentences();
-assert.equal(vm.runInContext('shuffledSentences.some(item => item.text === "First")', context), false);
-JSON.parse(fs.readFileSync(path.join(__dirname, '..', '영어 지문 DB', 'index.json'), 'utf8'));
-for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
-console.log('Passed fixed first sentence, selection, grading, reset, reshuffle, and syntax checks.');
+const source = html.slice(html.indexOf('    function createPassageQuiz('), html.indexOf('    async function loadKoreanOrderManifest'));
+vm.runInContext(source, context);
+
+async function run() {
+  const english = context.createPassageQuiz('', '문장', (meta) => meta.chunks);
+  const korean = context.createPassageQuiz('korean', '조각', (meta) => meta.chunks);
+  const meta = { grade: '중3', textbook: '교과서', lesson: 1, lessonLabel: 'Lesson 1', partLabel: '파트 1' };
+  assert.equal(getElementById('koreanLoadPassageBtn').disabled, true);
+  english([{ ...meta, path: 'english.json', chunks: ['First', 'Second', 'Third'] }]);
+  korean([{ ...meta, chunks: ['첫 조각', '두 번째 조각', '세 번째 조각'] }]);
+  getElementById('passageNickname').value = '학생';
+  getElementById('koreanPassageNickname').value = '학생';
+  assert.equal(getElementById('koreanLoadPassageBtn').disabled, false);
+  await getElementById('loadPassageBtn').click();
+  await getElementById('koreanLoadPassageBtn').click();
+
+  for (const [prefix, first] of [['', 'First'], ['korean', '첫 조각']]) {
+    const element = (id) => getElementById(prefix ? prefix + id[0].toUpperCase() + id.slice(1) : id);
+    const list = element('orderQuizList');
+    assert.ok(list.innerHTML.includes('<span>' + first + '</span>'));
+    assert.deepEqual(list.buttons.map((button) => button.dataset.passageLabel), ['A', 'B']);
+    assert.equal(element('undoPassageBtn').disabled, true);
+    list.buttons[0].click();
+    element('undoPassageBtn').click();
+    assert.equal(element('undoPassageBtn').disabled, true);
+    list.buttons[0].click();
+    list.buttons[1].click();
+    element('checkPassageBtn').click();
+    assert.match(element('passageAnswer').innerHTML, /B → A/);
+    element('resetPassageOrderBtn').click();
+    list.buttons[1].click();
+    list.buttons[0].click();
+    element('checkPassageBtn').click();
+    assert.match(element('passageFeedback').textContent, /정답입니다/);
+    element('reshufflePassageBtn').click();
+    assert.equal(element('checkPassageBtn').disabled, true);
+  }
+  JSON.parse(fs.readFileSync(path.join(root, '영어 지문 DB', 'index.json'), 'utf8'));
+  assert.ok(Array.isArray(JSON.parse(fs.readFileSync(path.join(root, 'korean-order.json'), 'utf8'))));
+  for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
+  console.log('Passed English and Korean order quiz flow and syntax checks.');
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

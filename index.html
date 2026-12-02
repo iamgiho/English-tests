@@ -732,6 +732,7 @@
       <button class="tab-btn" data-tab="definitionTab">영영풀이</button>
       <button class="tab-btn" data-tab="grammarTab">Grammar</button>
       <button class="tab-btn" data-tab="passageTab">순서 맞추기</button>
+      <button class="tab-btn" data-tab="koreanOrderTab">한글 순서</button>
       <button class="tab-btn" data-tab="writingTab">Writing Test</button>
       <button class="tab-btn" data-tab="writingPracticeTab">Writing Practice</button>
       <button class="tab-btn" data-tab="listeningTab">Listening Test</button>
@@ -870,6 +871,57 @@
           </div>
           <div class="feedback" id="passageFeedback">문제를 만들면 알파벳이 붙은 문장들이 여기에 표시됩니다.</div>
           <div class="notice hidden" id="passageAnswer"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="koreanOrderTab">
+      <section>
+        <div class="section-head">
+          <h2>한글 순서 맞추기</h2>
+          <div class="top-actions">
+            <span class="pill" id="koreanSentenceStat">0조각</span>
+            <button class="secondary" id="koreanReloadPassagesBtn">DB 새로고침</button>
+          </div>
+        </div>
+        <div class="body">
+          <div class="field-row">
+            <div class="field">
+              <label for="koreanPassageNickname">이름</label>
+              <input id="koreanPassageNickname" placeholder="예: 김민준">
+            </div>
+            <div class="field">
+              <label for="koreanGradeSelect">학년</label>
+              <select id="koreanGradeSelect"></select>
+            </div>
+            <div class="field">
+              <label for="koreanTextbookSelect">교과서</label>
+              <select id="koreanTextbookSelect"></select>
+            </div>
+            <div class="field">
+              <label for="koreanLessonSelect">단원</label>
+              <select id="koreanLessonSelect"></select>
+            </div>
+            <div class="field">
+              <label for="koreanPartSelect">파트</label>
+              <select id="koreanPartSelect"></select>
+            </div>
+            <button id="koreanLoadPassageBtn" disabled>문제 만들기</button>
+          </div>
+          <div class="notice" id="koreanPassageNotice">한글 지문 목록을 불러오는 중입니다.</div>
+          <div class="order-quiz-list" id="koreanOrderQuizList" style="margin-top: 12px;"></div>
+          <div class="order-answer-row">
+            <div class="field">
+              <label>선택한 한글 조각 순서</label>
+              <div class="selected-order-list" id="koreanPassageSelectedOrder"></div>
+            </div>
+            <button class="secondary" id="koreanUndoPassageBtn" disabled>되돌리기</button>
+            <button class="secondary" id="koreanResetPassageOrderBtn" disabled>초기화</button>
+            <button id="koreanCheckPassageBtn" disabled>정답 확인</button>
+            <button class="gold" id="koreanReshufflePassageBtn" disabled>다시 섞기</button>
+          </div>
+          <div class="feedback" id="koreanPassageFeedback">문제를 만들면 알파벳이 붙은 한글 조각들이 여기에 표시됩니다.</div>
+          <div class="notice hidden" id="koreanPassageAnswer"></div>
         </div>
       </section>
     </div>
@@ -1578,10 +1630,6 @@
     const $$ = (selector) => [...document.querySelectorAll(selector)];
 
     let passageManifest = [];
-    let originalSentences = [];
-    let shuffledSentences = [];
-    let selectedPassageLabels = [];
-    let currentPassageMeta = null;
     let adminUnlocked = false;
     let wordSession = null;
     let wordPracticeSession = null;
@@ -1740,7 +1788,7 @@
         setMessage($("#passageNotice"), "지문 DB 목록을 읽지 못해 내장된 목록을 사용합니다.");
       }
       passageManifest = passageManifest.map(getPassageMeta);
-      renderPassageSelectors();
+      setEnglishOrderEntries(passageManifest);
       renderWritingSelectors();
       renderPracticeSelectors("writingPractice");
       renderListeningSelectors();
@@ -1775,35 +1823,6 @@
       const lesson = $(`#${prefix}LessonSelect`).value;
       const parts = passageManifest.filter((item) => !item.orderingOnly).filter((item) => item.grade === grade && item.textbook === textbook && String(item.lesson) === lesson);
       $(`#${prefix}PartSelect`).innerHTML = parts.map((item) => `<option value="${escapeHtml(item.path)}">${escapeHtml(item.partLabel)}</option>`).join("");
-    }
-
-    function renderPassageSelectors() {
-      const grades = [...new Set(passageManifest.map((item) => item.grade))].sort((a, b) => a.localeCompare(b, "ko"));
-      $("#gradeSelect").innerHTML = grades.map((grade) => `<option value="${escapeHtml(grade)}">${escapeHtml(grade)}</option>`).join("");
-      renderTextbookOptions();
-    }
-
-    function renderTextbookOptions() {
-      const grade = $("#gradeSelect").value;
-      const textbooks = [...new Set(passageManifest.filter((item) => item.grade === grade).map((item) => item.textbook))];
-      $("#textbookSelect").innerHTML = textbooks.map((textbook) => `<option value="${escapeHtml(textbook)}">${escapeHtml(textbook)}</option>`).join("");
-      renderLessonOptions();
-    }
-
-    function renderLessonOptions() {
-      const grade = $("#gradeSelect").value;
-      const textbook = $("#textbookSelect").value;
-      const lessons = [...new Set(passageManifest.filter((item) => item.grade === grade && item.textbook === textbook).map((item) => item.lesson))].sort((a, b) => Number(a) - Number(b));
-      $("#lessonSelect").innerHTML = lessons.map((lesson) => `<option value="${escapeHtml(lesson)}">${escapeHtml(passageLessonLabel(grade, textbook, lesson))}</option>`).join("");
-      renderPartOptions();
-    }
-
-    function renderPartOptions() {
-      const grade = $("#gradeSelect").value;
-      const textbook = $("#textbookSelect").value;
-      const lesson = $("#lessonSelect").value;
-      const parts = passageManifest.filter((item) => item.grade === grade && item.textbook === textbook && String(item.lesson) === lesson);
-      $("#partSelect").innerHTML = parts.map((item) => `<option value="${escapeHtml(item.path)}">${escapeHtml(item.partLabel)}</option>`).join("");
     }
 
     function renderWritingSelectors() {
@@ -1864,131 +1883,202 @@
       $("#listeningPartSelect").innerHTML = parts.map((item) => `<option value="${escapeHtml(item.path)}">${escapeHtml(item.partLabel)}</option>`).join("");
     }
 
-    async function startPassageQuiz() {
-      const nickname = $("#passageNickname").value.trim();
-      const meta = passageManifest.find((item) => item.path === $("#partSelect").value);
-      if (!nickname) {
-        setMessage($("#passageNotice"), "이름을 먼저 입력하세요.", "bad");
-        return;
-      }
-      if (!meta) return;
+    function createPassageQuiz(prefix, unit, readChunks) {
+      const element = (id) => document.getElementById(prefix ? prefix + id[0].toUpperCase() + id.slice(1) : id);
+      let manifest = [];
+      let originalSentences = [];
+      let shuffledSentences = [];
+      let selectedPassageLabels = [];
+      let latestRequest = 0;
 
-      try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
-        const sentences = (data.passages || []).flatMap((passage) =>
-          Array.isArray(passage.text) ? passage.text.map((sentence) => sentence.trim()).filter(Boolean) : parseSentences(passage.text || "")
-        );
-        if (sentences.length < 2) {
-          setMessage($("#passageFeedback"), "선택한 파트에는 순서 문제를 만들 문장이 부족합니다.", "bad");
+      function renderPassageSelectors() {
+        const grades = [...new Set(manifest.map((item) => item.grade))].sort((a, b) => a.localeCompare(b, "ko"));
+        element("gradeSelect").innerHTML = grades.map((grade) => `<option value="${escapeHtml(grade)}">${escapeHtml(grade)}</option>`).join("");
+        renderTextbookOptions();
+      }
+
+      function renderTextbookOptions() {
+        const grade = element("gradeSelect").value;
+        const textbooks = [...new Set(manifest.filter((item) => item.grade === grade).map((item) => item.textbook))];
+        element("textbookSelect").innerHTML = textbooks.map((textbook) => `<option value="${escapeHtml(textbook)}">${escapeHtml(textbook)}</option>`).join("");
+        renderLessonOptions();
+      }
+
+      function renderLessonOptions() {
+        const grade = element("gradeSelect").value;
+        const textbook = element("textbookSelect").value;
+        const lessons = [...new Set(manifest.filter((item) => item.grade === grade && item.textbook === textbook).map((item) => item.lesson))].sort((a, b) => Number(a) - Number(b));
+        element("lessonSelect").innerHTML = lessons.map((lesson) => `<option value="${escapeHtml(lesson)}">${escapeHtml(manifest.find((item) => item.grade === grade && item.textbook === textbook && String(item.lesson) === String(lesson)).lessonLabel)}</option>`).join("");
+        renderPartOptions();
+      }
+
+      function renderPartOptions() {
+        const grade = element("gradeSelect").value;
+        const textbook = element("textbookSelect").value;
+        const lesson = element("lessonSelect").value;
+        const parts = manifest.filter((item) => item.grade === grade && item.textbook === textbook && String(item.lesson) === lesson);
+        element("loadPassageBtn").disabled = !parts.length;
+        element("partSelect").innerHTML = parts.map((item) => `<option value="${escapeHtml(item.orderKey)}">${escapeHtml(item.partLabel)}</option>`).join("");
+      }
+
+      async function startPassageQuiz() {
+        const nickname = element("passageNickname").value.trim();
+        const meta = manifest.find((item) => item.orderKey === element("partSelect").value);
+        if (!nickname) {
+          setMessage(element("passageNotice"), "이름을 먼저 입력하세요.", "bad");
           return;
         }
-        currentPassageMeta = { ...meta, nickname };
-        originalSentences = sentences.map((sentence, index) => ({ text: sentence, order: index }));
-        shufflePassageSentences();
-        $("#passageAnswer").classList.add("hidden");
-        setMessage($("#passageFeedback"), `${meta.textbook} · ${meta.lessonLabel} · ${meta.partLabel}: 첫 문장은 고정되어 있습니다. 나머지 ${sentences.length - 1}문장을 순서대로 선택하세요.`);
+        if (!meta) return;
+
+        const request = ++latestRequest;
+        try {
+          const sentences = await readChunks(meta);
+          if (request !== latestRequest) return;
+          if (sentences.length < 2) {
+            setMessage(element("passageFeedback"), `선택한 파트에는 순서 문제를 만들 ${unit}이 부족합니다.`, "bad");
+            return;
+          }
+          originalSentences = sentences.map((sentence, index) => ({ text: sentence, order: index }));
+          shufflePassageSentences();
+          element("passageAnswer").classList.add("hidden");
+          setMessage(element("passageFeedback"), `${meta.textbook} · ${meta.lessonLabel} · ${meta.partLabel}: 첫 ${unit}은 고정되어 있습니다. 나머지 ${sentences.length - 1}${unit}을 순서대로 선택하세요.`);
+          renderPassageQuiz();
+        } catch {
+          if (request !== latestRequest) return;
+          setMessage(element("passageFeedback"), "선택한 지문 DB 파일을 불러오지 못했습니다. 로컬 서버 실행 상태와 DB 경로를 확인하세요.", "bad");
+        }
+      }
+
+      function shufflePassageSentences() {
+        shuffledSentences = shuffle(originalSentences.slice(1))
+          .map((sentence, index) => ({ ...sentence, label: index < 26 ? String.fromCharCode(65 + index) : String(index + 1) }));
+        selectedPassageLabels = [];
+      }
+
+      function renderPassageQuiz() {
+        if (!originalSentences.length) {
+          element("orderQuizList").innerHTML = `<div class="empty">파트를 선택하고 문제 만들기를 누르세요.</div>`;
+        } else {
+          element("orderQuizList").innerHTML = `
+            <div class="order-sentence passage-first-sentence">
+              <span>${escapeHtml(originalSentences[0].text)}</span>
+            </div>
+          ` + shuffledSentences.map((item) => `
+            <button class="order-sentence" type="button" data-passage-label="${item.label}" ${selectedPassageLabels.includes(item.label) ? "disabled" : ""}>
+              <span class="num">${item.label}</span>
+              <span>${escapeHtml(item.text)}</span>
+            </button>
+          `).join("");
+        }
+
+        const selectedItems = selectedPassageLabels.map((label) => shuffledSentences.find((item) => item.label === label)).filter(Boolean);
+        element("passageSelectedOrder").innerHTML = selectedItems.length
+          ? selectedItems.map((item, index) => `
+            <div class="order-sentence">
+              <span class="num">${index + 1}</span>
+              <span><strong>${item.label}</strong> · ${escapeHtml(item.text)}</span>
+            </div>
+          `).join("")
+          : `<div class="notice" style="margin-top: 0;">${unit}을 순서대로 배열하세요</div>`;
+
+        element("orderQuizList").querySelectorAll("[data-passage-label]").forEach((button) => {
+          button.addEventListener("click", () => selectPassageSentence(button.dataset.passageLabel));
+        });
+
+        element("sentenceStat").textContent = `${originalSentences.length}${unit}`;
+        element("checkPassageBtn").disabled = !originalSentences.length || selectedPassageLabels.length !== shuffledSentences.length;
+        element("undoPassageBtn").disabled = !selectedPassageLabels.length;
+        element("resetPassageOrderBtn").disabled = !selectedPassageLabels.length;
+        element("reshufflePassageBtn").disabled = !originalSentences.length;
+      }
+
+      function selectPassageSentence(label) {
+        if (!shuffledSentences.some((item) => item.label === label) || selectedPassageLabels.includes(label)) return;
+        selectedPassageLabels.push(label);
+        element("passageAnswer").classList.add("hidden");
+        setMessage(element("passageFeedback"), `${selectedPassageLabels.length} / ${shuffledSentences.length}${unit}을 선택했습니다.`);
         renderPassageQuiz();
-      } catch {
-        setMessage($("#passageFeedback"), "선택한 지문 DB 파일을 불러오지 못했습니다. 로컬 서버 실행 상태와 DB 경로를 확인하세요.", "bad");
-      }
-    }
-
-    function shufflePassageSentences() {
-      shuffledSentences = shuffle(originalSentences.slice(1))
-        .map((sentence, index) => ({ ...sentence, label: String.fromCharCode(65 + index) }));
-      selectedPassageLabels = [];
-    }
-
-    function renderPassageQuiz() {
-      if (!originalSentences.length) {
-        $("#orderQuizList").innerHTML = `<div class="empty">파트를 선택하고 문제 만들기를 누르세요.</div>`;
-      } else {
-        $("#orderQuizList").innerHTML = `
-          <div class="order-sentence passage-first-sentence">
-            <span>${escapeHtml(originalSentences[0].text)}</span>
-          </div>
-        ` + shuffledSentences.map((item) => `
-          <button class="order-sentence" type="button" data-passage-label="${item.label}" ${selectedPassageLabels.includes(item.label) ? "disabled" : ""}>
-            <span class="num">${item.label}</span>
-            <span>${escapeHtml(item.text)}</span>
-          </button>
-        `).join("");
       }
 
-      const selectedItems = selectedPassageLabels.map((label) => shuffledSentences.find((item) => item.label === label)).filter(Boolean);
-      $("#passageSelectedOrder").innerHTML = selectedItems.length
-        ? selectedItems.map((item, index) => `
-          <div class="order-sentence">
-            <span class="num">${index + 1}</span>
-            <span><strong>${item.label}</strong> · ${escapeHtml(item.text)}</span>
-          </div>
-        `).join("")
-        : `<div class="notice" style="margin-top: 0;">문장을 순서대로 배열하세요</div>`;
+      function undoPassageSelection() {
+        if (!selectedPassageLabels.length) return;
+        selectedPassageLabels.pop();
+        element("passageAnswer").classList.add("hidden");
+        setMessage(element("passageFeedback"), "마지막 선택을 되돌렸습니다.");
+        renderPassageQuiz();
+      }
 
-      $$('[data-passage-label]').forEach((button) => {
-        button.addEventListener("click", () => selectPassageSentence(button.dataset.passageLabel));
+      function resetPassageSelection() {
+        selectedPassageLabels = [];
+        element("passageAnswer").classList.add("hidden");
+        setMessage(element("passageFeedback"), `선택한 ${unit} 순서를 모두 초기화했습니다.`);
+        renderPassageQuiz();
+      }
+
+      function getPassageCorrectOrder() {
+        return [...shuffledSentences]
+          .sort((a, b) => a.order - b.order)
+          .map((item) => item.label);
+      }
+
+      function checkPassage() {
+        const answer = [...selectedPassageLabels];
+        const expected = getPassageCorrectOrder();
+        const validNumbers = answer.length === expected.length
+          && new Set(answer).size === expected.length
+          && answer.every((label) => expected.includes(label));
+
+        if (!validNumbers) {
+          setMessage(element("passageFeedback"), `모든 ${unit}을 빠짐없이 한 번씩 선택하세요.`, "bad");
+          return;
+        }
+
+        const correct = answer.every((number, index) => number === expected[index]);
+        if (correct) {
+          setMessage(element("passageFeedback"), `정답입니다! 모든 ${unit}의 순서가 맞습니다.`, "good");
+          element("passageAnswer").classList.add("hidden");
+          return;
+        }
+
+        setMessage(element("passageFeedback"), "틀렸습니다. 아래 정답 순서를 확인하세요.", "bad");
+        element("passageAnswer").innerHTML = `<strong>정답 순서</strong><div style="margin-top: 7px; font-size: 18px; font-weight: 800;">${expected.join(" → ")}</div>`;
+        element("passageAnswer").classList.remove("hidden");
+      }
+
+      element("gradeSelect").addEventListener("change", renderTextbookOptions);
+      element("textbookSelect").addEventListener("change", renderLessonOptions);
+      element("lessonSelect").addEventListener("change", renderPartOptions);
+      element("loadPassageBtn").addEventListener("click", startPassageQuiz);
+      element("checkPassageBtn").addEventListener("click", checkPassage);
+      element("undoPassageBtn").addEventListener("click", undoPassageSelection);
+      element("resetPassageOrderBtn").addEventListener("click", resetPassageSelection);
+      element("reshufflePassageBtn").addEventListener("click", () => {
+        if (!originalSentences.length) return;
+        shufflePassageSentences();
+        element("passageAnswer").classList.add("hidden");
+        setMessage(element("passageFeedback"), `첫 ${unit}을 고정하고 나머지 ${unit}을 다시 섞었습니다.`);
+        renderPassageQuiz();
       });
-
-      $("#sentenceStat").textContent = `${originalSentences.length}문장`;
-      $("#checkPassageBtn").disabled = !originalSentences.length || selectedPassageLabels.length !== shuffledSentences.length;
-      $("#undoPassageBtn").disabled = !selectedPassageLabels.length;
-      $("#resetPassageOrderBtn").disabled = !selectedPassageLabels.length;
-      $("#reshufflePassageBtn").disabled = !originalSentences.length;
-    }
-
-    function selectPassageSentence(label) {
-      if (!shuffledSentences.some((item) => item.label === label) || selectedPassageLabels.includes(label)) return;
-      selectedPassageLabels.push(label);
-      $("#passageAnswer").classList.add("hidden");
-      setMessage($("#passageFeedback"), `${selectedPassageLabels.length} / ${shuffledSentences.length}문장을 선택했습니다.`);
       renderPassageQuiz();
+      renderPassageSelectors();
+      return (items) => {
+        manifest = items.map((item, index) => ({ ...item, orderKey: item.path || String(index) }));
+        renderPassageSelectors();
+      };
     }
 
-    function undoPassageSelection() {
-      if (!selectedPassageLabels.length) return;
-      selectedPassageLabels.pop();
-      $("#passageAnswer").classList.add("hidden");
-      setMessage($("#passageFeedback"), "마지막 선택을 되돌렸습니다.");
-      renderPassageQuiz();
-    }
-
-    function resetPassageSelection() {
-      selectedPassageLabels = [];
-      $("#passageAnswer").classList.add("hidden");
-      setMessage($("#passageFeedback"), "선택한 문장 순서를 모두 초기화했습니다.");
-      renderPassageQuiz();
-    }
-
-    function getPassageCorrectOrder() {
-      return [...shuffledSentences]
-        .sort((a, b) => a.order - b.order)
-        .map((item) => item.label);
-    }
-
-    function checkPassage() {
-      const answer = [...selectedPassageLabels];
-      const expected = getPassageCorrectOrder();
-      const validNumbers = answer.length === expected.length
-        && new Set(answer).size === expected.length
-        && answer.every((label) => expected.includes(label));
-
-      if (!validNumbers) {
-        setMessage($("#passageFeedback"), "모든 문장 조각을 빠짐없이 한 번씩 선택하세요.", "bad");
-        return;
+    async function loadKoreanOrderManifest() {
+      try {
+        const response = await fetch("korean-order.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Korean order manifest not found");
+        const entries = (await response.json()).map(getPassageMeta);
+        setKoreanOrderEntries(entries);
+        setMessage($("#koreanPassageNotice"), entries.length
+          ? "파트를 선택하면 한글 조각을 섞어 문제를 만듭니다."
+          : "등록된 한글 조각이 없습니다.");
+      } catch {
+        setMessage($("#koreanPassageNotice"), "한글 지문 목록을 불러오지 못했습니다.", "bad");
       }
-
-      const correct = answer.every((number, index) => number === expected[index]);
-      if (correct) {
-        setMessage($("#passageFeedback"), "정답입니다! 모든 문장의 순서가 맞습니다.", "good");
-        $("#passageAnswer").classList.add("hidden");
-        return;
-      }
-
-      setMessage($("#passageFeedback"), "틀렸습니다. 아래 정답 순서를 확인하세요.", "bad");
-      $("#passageAnswer").innerHTML = `<strong>정답 순서</strong><div style="margin-top: 7px; font-size: 18px; font-weight: 800;">${expected.join(" → ")}</div>`;
-      $("#passageAnswer").classList.remove("hidden");
     }
 
     function normalizeWritingAnswer(value) {
@@ -4056,8 +4146,17 @@
 
     initStorage();
     updatePasswordDue();
-    renderPassageQuiz();
+    const setEnglishOrderEntries = createPassageQuiz("", "문장", async (meta) => {
+      const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
+      if (!response.ok) throw new Error("passage not found");
+      const data = await response.json();
+      return (data.passages || []).flatMap((passage) =>
+        Array.isArray(passage.text) ? passage.text.map((sentence) => sentence.trim()).filter(Boolean) : parseSentences(passage.text || "")
+      );
+    });
+    const setKoreanOrderEntries = createPassageQuiz("korean", "조각", (meta) => meta.chunks.map((chunk) => chunk.trim()).filter(Boolean));
     loadManifest();
+    loadKoreanOrderManifest();
     loadWordBookManifest();
     resetWordQuiz();
     resetWordPractice();
@@ -4069,20 +4168,7 @@
     $("#logoutBtn").addEventListener("click", () => $("#lockScreen").classList.remove("hidden"));
     $$(".tab-btn").forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
     $("#reloadPassagesBtn").addEventListener("click", loadManifest);
-    $("#gradeSelect").addEventListener("change", renderTextbookOptions);
-    $("#textbookSelect").addEventListener("change", renderLessonOptions);
-    $("#lessonSelect").addEventListener("change", renderPartOptions);
-    $("#loadPassageBtn").addEventListener("click", startPassageQuiz);
-    $("#checkPassageBtn").addEventListener("click", checkPassage);
-    $("#undoPassageBtn").addEventListener("click", undoPassageSelection);
-    $("#resetPassageOrderBtn").addEventListener("click", resetPassageSelection);
-    $("#reshufflePassageBtn").addEventListener("click", () => {
-      if (!originalSentences.length) return;
-      shufflePassageSentences();
-      $("#passageAnswer").classList.add("hidden");
-      setMessage($("#passageFeedback"), "첫 문장을 고정하고 나머지 문장을 다시 섞었습니다.");
-      renderPassageQuiz();
-    });
+    $("#koreanReloadPassagesBtn").addEventListener("click", loadKoreanOrderManifest);
     $("#writingGradeSelect").addEventListener("change", renderWritingTextbookOptions);
     $("#writingTextbookSelect").addEventListener("change", renderWritingLessonOptions);
     $("#writingLessonSelect").addEventListener("change", renderWritingPartOptions);
