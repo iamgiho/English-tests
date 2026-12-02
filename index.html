@@ -1607,6 +1607,36 @@
       localStorage.setItem(key, JSON.stringify(value));
     }
 
+    function isExpiredExamResult(takenAt, today = new Date()) {
+      const value = String(takenAt ?? "").trim();
+      const yearFirst = value.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})(?=$|[. T])/);
+      const monthFirst = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?=$| )/);
+      if (!yearFirst && !monthFirst) return false;
+
+      const year = Number(yearFirst ? yearFirst[1] : monthFirst[3]);
+      const month = Number(yearFirst ? yearFirst[2] : monthFirst[1]) - 1;
+      const day = Number(yearFirst ? yearFirst[3] : monthFirst[2]);
+      if (month < 0 || month > 11 || day < 1 || day > new Date(year, month + 1, 0).getDate()) return false;
+
+      const lastDayOfExpiryMonth = new Date(year, month + 3, 0).getDate();
+      const expiresOn = new Date(year, month + 2, Math.min(day, lastDayOfExpiryMonth));
+      return today >= expiresOn;
+    }
+
+    function pruneLocalExamResults(today = new Date()) {
+      const keys = [
+        STORAGE.results, STORAGE.passageResults, STORAGE.wordPracticeResults,
+        STORAGE.writingResults, STORAGE.writingPracticeResults, STORAGE.listeningResults,
+        "exam.grammarResults", "exam.definitionResults"
+      ];
+      for (const key of keys) {
+        const results = readJson(key, null);
+        if (!Array.isArray(results)) continue;
+        const retained = results.filter((result) => !isExpiredExamResult(result?.takenAt, today));
+        if (retained.length !== results.length) writeJson(key, retained);
+      }
+    }
+
     function initStorage() {
       if (!localStorage.getItem(STORAGE.studentPassword)) localStorage.setItem(STORAGE.studentPassword, "english2026");
       const savedAdminPassword = localStorage.getItem(STORAGE.adminPassword);
@@ -1618,6 +1648,7 @@
       if (!localStorage.getItem(STORAGE.writingResults)) writeJson(STORAGE.writingResults, []);
       if (!localStorage.getItem(STORAGE.writingPracticeResults)) writeJson(STORAGE.writingPracticeResults, []);
       if (!localStorage.getItem(STORAGE.listeningResults)) writeJson(STORAGE.listeningResults, []);
+      pruneLocalExamResults();
     }
 
     function escapeHtml(value) {
@@ -2834,7 +2865,7 @@
       return text.split(/\r?\n/).map((item) => item.replace(/^\d+\.\s*/, "").trim());
     }
 
-    async function fetchWordSheetData() {
+    async function fetchWordSheetData(today) {
       if (!googleIntegration.sheetCsvUrl) throw new Error("sheet URL is missing");
       const response = await fetch(googleIntegration.sheetCsvUrl, { cache: "no-store" });
       if (!response.ok) throw new Error("sheet not found");
@@ -2857,6 +2888,7 @@
           score: Number(value(row, ["점수", "score"])) || 0,
           correctText: value(row, ["정답", "correct"])
         };
+        if (isExpiredExamResult(result.takenAt, today)) return null;
         const columns = {
           type: splitSheetAnswers(value(row, ["유형", "type"])),
           question: splitSheetAnswers(value(row, ["문항", "question"])),
@@ -3009,7 +3041,7 @@
       );
     }
 
-    async function fetchWritingSheetData() {
+    async function fetchWritingSheetData(today) {
       if (!googleIntegration.writingSheetCsvUrl) throw new Error("writing sheet URL is missing");
       const response = await fetch(googleIntegration.writingSheetCsvUrl, { cache: "no-store" });
       if (!response.ok) throw new Error("writing sheet not found");
@@ -3029,6 +3061,7 @@
           lesson: value(row, ["단원", "lesson"]),
           part: value(row, ["파트", "part"])
         };
+        if (isExpiredExamResult(base.takenAt, today)) return;
         const korean = splitSheetAnswers(value(row, ["한글 문장", "문항", "korean"]));
         const userAnswer = splitSheetAnswers(value(row, ["제출한 답", "제출 답", "user answer"]));
         const answer = splitSheetAnswers(value(row, ["영어 정답", "실제 정답", "answer"]));
@@ -3887,13 +3920,15 @@
       $("#refreshAdminSheetBtn").disabled = true;
       setMessage($("#adminSheetNotice"), "Google 스프레드시트 데이터를 불러오는 중입니다.");
       try {
-        const { results, wrongAnswers, writingWrongAnswers: sharedWritingWrongAnswers, writingPracticeResults: sharedWritingPracticeResults, listeningWrongAnswers: sharedListeningWrongAnswers } = await fetchWordSheetData();
+        const today = new Date();
+        pruneLocalExamResults(today);
+        const { results, wrongAnswers, writingWrongAnswers: sharedWritingWrongAnswers, writingPracticeResults: sharedWritingPracticeResults, listeningWrongAnswers: sharedListeningWrongAnswers } = await fetchWordSheetData(today);
         let writingWrongAnswers = sharedWritingWrongAnswers.length ? sharedWritingWrongAnswers : getLocalWritingWrongAnswers();
         let writingSource = sharedWritingWrongAnswers.length ? "Google 스프레드시트의 Writing 기록" : "브라우저";
         const listeningWrongAnswers = sharedListeningWrongAnswers.length ? sharedListeningWrongAnswers : getLocalListeningWrongAnswers();
         const listeningSource = sharedListeningWrongAnswers.length ? "Google 스프레드시트" : "브라우저";
         try {
-          writingWrongAnswers = await fetchWritingSheetData();
+          writingWrongAnswers = await fetchWritingSheetData(today);
           writingSource = "Writing 스프레드시트";
         } catch {
           // Writing Google 설정 전에는 별도 로컬 기록을 관리자 화면에 표시합니다.

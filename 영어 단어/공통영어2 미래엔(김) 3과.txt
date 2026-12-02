@@ -84,7 +84,7 @@ in contrast
 반대로
 29
 portray
-묘사하다
+묘사하다, 표현하다
 30
 observe
 관찰하다
@@ -108,7 +108,7 @@ folk
 민속의
 37
 renowned
-유명한
+유명한, 명성 있는
 38
 known for
 유명한
@@ -219,19 +219,19 @@ theme
 주제
 74
 attend
-다니다
+다니다, 참석하다
 75
 abroad
 해외에서
 76
 unusual
-특이한
+특이한, 흔하지 않은
 77
 encouragement
 격려
 78
 take advantage of
-이용하다
+이용하다, 활용하다
 79
 opportunity
 기회
@@ -249,7 +249,7 @@ social
 사회적인
 84
 pressure
-압력
+압력, 부담
 85
 solely
 오로지
@@ -282,7 +282,7 @@ active
 적극적인
 95
 participant
-참여자
+참여자, 참가자
 96
 task
 과제
@@ -303,7 +303,7 @@ reflection
 반사
 102
 stunningly
-눈부시게
+눈부시게, 놀라울 정도로
 103
 conventional
 전통적인
@@ -315,10 +315,70 @@ display
 보여주다
 106
 exceptional
-뛰어난
+뛰어난, 예외적인
 107
 explanation
 설명
 108
 aid
 돕다
+109
+around
+~주위에, 대략
+110
+until
+~까지
+111
+couple
+한 쌍
+112
+appear
+나타나다
+113
+feature
+특징, 보여주다
+114
+persist
+계속하다
+115
+contribute
+기여하다
+116
+impressionist
+인상주의 화가
+117
+appreciate
+감상하다
+118
+quite
+꽤
+119
+passion
+열정
+120
+carry out
+수행하다, 실행하다
+121
+take care of
+돌보다
+122
+determine
+결정하다
+123
+engaging
+흥미로운, 매력적인
+124
+possess
+소유하다
+125
+degree
+학위
+126
+relate
+관련되다
+127
+distinct
+뚜렷한
+128
+enriching
+풍요롭게 하는
