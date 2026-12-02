@@ -4150,9 +4150,10 @@
       const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
       if (!response.ok) throw new Error("passage not found");
       const data = await response.json();
-      return (data.passages || []).flatMap((passage) =>
-        Array.isArray(passage.text) ? passage.text.map((sentence) => sentence.trim()).filter(Boolean) : parseSentences(passage.text || "")
-      );
+      return (data.passages || []).flatMap((passage) => {
+        const text = passage.orderChunks ?? passage.text;
+        return Array.isArray(text) ? text.map((chunk) => chunk.trim()).filter(Boolean) : parseSentences(text || "");
+      });
     });
     const setKoreanOrderEntries = createPassageQuiz("korean", "조각", (meta) => meta.chunks.map((chunk) => chunk.trim()).filter(Boolean));
     loadManifest();
