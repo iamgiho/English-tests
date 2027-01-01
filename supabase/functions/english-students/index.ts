@@ -21,6 +21,22 @@ Deno.serve(async request => {
     const body = await request.json();
     const endpoint = url + "/auth/v1/admin/users";
     const adminHeaders = { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" };
+    if (body.action === "delete") {
+      const uid = body.userId;
+      if (typeof uid !== "string" || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(uid)
+          || body.confirmRef !== uid.slice(0, 8)) return reply({}, 400);
+      const target = endpoint + "/" + uid;
+      const lookup = await fetch(target, { headers: adminHeaders });
+      if (!lookup.ok) return reply({}, lookup.status === 404 ? 404 : 502);
+      const student = await lookup.json();
+      if (student.id !== uid || !student.email?.endsWith("@students.english-tests.invalid")
+          || student.app_metadata?.english_role !== "student") return reply({}, 403);
+      // Foreign keys cascade from Auth users to attempts and then word reviews.
+      const result = await fetch(target, {
+        method: "DELETE", headers: adminHeaders, body: JSON.stringify({ should_soft_delete: false })
+      });
+      return result.ok ? reply({ deleted: true }) : reply({}, 502);
+    }
     if (body.action === "list") {
       const students = [];
       for (let page = 1; ; page++) {
@@ -29,7 +45,8 @@ Deno.serve(async request => {
         const { users } = await response.json();
         for (const user of users) {
           if (user.email?.endsWith("@students.english-tests.invalid") && user.app_metadata?.english_role !== "admin") {
-            students.push({ name: user.app_metadata?.student_name || "이름 없음", ref: user.id.slice(0, 8), created: user.created_at });
+            students.push({ name: user.app_metadata?.student_name || "이름 없음", ref: user.id.slice(0, 8),
+              userId: user.app_metadata?.english_role === "student" ? user.id : null, created: user.created_at });
           }
         }
         if (users.length < 100) break;

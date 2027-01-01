@@ -81,8 +81,18 @@ async function verifyDirectWordBooks(page) {
             invoke(endpoint, { body }) {
               if (endpoint !== 'english-students') throw Error('unexpected endpoint');
               if (body.action === 'list') return { data: { students: [...students.values()] } };
+              if (body.action === 'delete') {
+                for (const [key, student] of students) {
+                  if (student.userId === body.userId && student.ref === body.confirmRef) {
+                    students.delete(key);
+                    return { data: { deleted: true } };
+                  }
+                }
+                return { error: { context: { status: 403 } } };
+              }
               if (students.has(body.id)) return { error: { context: { status: 409 } } };
-              students.set(body.id, { name: body.name, ref: 'student3', created: new Date().toISOString() });
+              const userId = crypto.randomUUID();
+              students.set(body.id, { name: body.name, userId, ref: userId.slice(0, 8), created: new Date().toISOString() });
               return { data: { created: true } };
             }
           },
@@ -202,7 +212,7 @@ async function verifyDirectWordBooks(page) {
     await page.locator('[data-grade="accept"]').first().click();
     await page.waitForSelector('#reviewNotice.good');
     assert.match(await page.textContent('#reviewCount'), /미검토 1건/);
-    page.on('dialog', d => d.accept());
+    page.once('dialog', d => d.accept());
     await page.click('[data-grade="alias"]');
     await page.waitForSelector('#reviewNotice.good');
     assert.match(await page.textContent('#reviewCount'), /미검토 0건/);
@@ -224,6 +234,21 @@ async function verifyDirectWordBooks(page) {
     await page.click('#issueStudentBtn');
     await page.waitForSelector('#issueNotice.good');
     assert.equal(await page.textContent('#studentCount'), '학생 2명');
+    await page.click('#studentManager summary');
+    const target = page.locator('#studentRoster tbody tr').first();
+    const ref = await target.locator('td').nth(1).innerText();
+    page.once('dialog', d => d.dismiss());
+    await target.locator('button').click();
+    page.once('dialog', d => d.accept('wrong'));
+    await target.locator('button').click();
+    await page.waitForSelector('#deleteNotice.bad');
+    assert.equal(await page.textContent('#studentCount'), '학생 2명');
+    page.once('dialog', d => d.accept(ref));
+    await target.locator('button').click();
+    await page.waitForSelector('#deleteNotice.good');
+    assert.equal(await page.textContent('#studentCount'), '학생 1명');
+    assert.doesNotMatch(await page.textContent('#studentRoster'), /테스트 학생/);
+    assert.match(await page.textContent('#studentRoster'), /학생 2/);
     await page.click('#refreshAdminSheetBtn');
     await page.click('#logoutBtn');
     await page.waitForSelector('#studentAccessId');
