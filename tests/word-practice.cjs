@@ -8,9 +8,10 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const elements = new Map();
 const context = vm.createContext({
+  WordReviewUI: { settings: () => ({ byQuestion: new Map() }) },
   $: (id) => {
     if (!elements.has(id)) elements.set(id, {
-      value: '', disabled: false, classList: { add() {}, remove() {} }, focus() {}
+      value: '', disabled: false, classList: { add() {}, remove() {} }, focus() {}, select() {}
     });
     return elements.get(id);
   },
@@ -22,6 +23,7 @@ const context = vm.createContext({
   finishWordPractice() { context.completed = true; }
 });
 vm.runInContext(
+  fs.readFileSync(path.join(root, 'word-review.js'), 'utf8') +
   html.slice(html.indexOf('    function normalizeAnswer(value)'), html.indexOf('    function getWordBookMeta(')) +
   html.slice(html.indexOf('    function renderWordPractice()'), html.indexOf('    function finishWordPractice()')),
   context
@@ -31,7 +33,7 @@ function start(word, stage) {
   context.completed = false;
   context.wordPracticeSession = {
     words: [word], queue: [word], stage, index: 0, correct: 0,
-    wrong: [], firstWrongAnswers: [], firstWrongKeys: new Set(), mastered: new Set(),
+    wrong: [], firstWrongAnswers: [], firstWrongKeys: new Set(), passedKeys: new Set(), mastered: new Set(),
     answered: false, correction: false, soundAttempt: 1
   };
   return context.wordPracticeSession;
@@ -41,6 +43,29 @@ function submit(value) {
   context.submitWordPracticeAnswer();
 }
 
+const example = { number: 1, en: 'continue', ko: '계속하다' };
+for (const stage of ['meaning', 'meaning-retest']) {
+  const session = start(example, stage);
+  submit('계속하디');
+  assert.match(context.$('#wordPracticeFeedback').textContent, /오타/);
+  assert.doesNotMatch(context.$('#wordPracticeFeedback').textContent, /계속하다/);
+  assert.equal(session.firstWrongAnswers.length, 0);
+  assert.equal(session.answered, false);
+  submit('계속하다');
+  assert.equal(session.correct, 1);
+  assert.equal(session.passedKeys.size, 1);
+  const missed = start(example, stage);
+  submit('계속하디');
+  submit('계속하디');
+  assert.equal(missed.correction, true);
+  assert.equal(missed.firstWrongAnswers.length, 1);
+}
+for (const stage of ['spell', 'spell-retest', 'sound']) {
+  const session = start(example, stage);
+  submit('contin ue');
+  assert.equal(session.correction, true);
+  assert.equal(session.firstWrongAnswers.length, 1);
+}
 let checked = 0;
 for (const file of fs.readdirSync(path.join(root, '영어 단어'))) {
   if (!file.endsWith('.txt')) continue;

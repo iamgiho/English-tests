@@ -259,7 +259,7 @@ function finishGrammar() {
   $('#grammarStage').textContent = '완료';
   $('#grammarQuestion').innerHTML = `<h3>Grammar 학습 완료</h3><p class="question-main">${result.score}점</p><p class="question-sub">본시험 ${correct} / ${total}항목 정답 · 오답 재시험 ${s.retries}회 · ${choice ? '모든 문항' : '모든 동사'} 통과</p>`;
   $('#grammarResult').innerHTML = s.records.length ? table(['단계', '현재형 / 예문', '틀린 항목', '내 답', '정답', '이유'], s.records.map(r => [r.stage, r.present, r.field, r.userAnswer, r.answer, r.reason || ''])) : '<div class="notice good">최초 오답이 없습니다.</div>';
-  setMessage($('#grammarFeedback'), saved ? '완료 결과와 본시험 최초 오답을 이 브라우저에 저장했습니다.' : '학습은 완료했지만 저장 공간 문제로 결과를 저장하지 못했습니다.', saved ? 'good' : 'bad');
+  setMessage($('#grammarFeedback'), saved ? '완료 결과와 본시험 최초 오답을 학습 기록에서 확인할 수 있습니다.' : '학습은 완료했지만 저장 공간 문제로 결과를 저장하지 못했습니다.', saved ? 'good' : 'bad');
   $('#grammarName').disabled = $('#grammarUnitSelect').disabled = $('#grammarRangeStart').disabled = $('#grammarRangeEnd').disabled = $('#grammarStart').disabled = false;
 }
 

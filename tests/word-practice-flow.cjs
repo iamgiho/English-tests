@@ -5,6 +5,8 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const nodes = new Map(), stored = new Map(), sent = [], speech = [];
 const ctx = vm.createContext({
+  crypto: require('node:crypto').webcrypto, wordPracticeSession: null,
+  WordReviewUI: { practiceControls() {}, refresh() {}, settings: () => ({ byQuestion: new Map() }) },
   $: id => {
     if (!nodes.has(id)) {
       const classes = new Set();
@@ -25,9 +27,10 @@ const ctx = vm.createContext({
   submitWordResult: result => { sent.push(result); return Promise.resolve('test only'); }
 });
 vm.runInContext(
+  fs.readFileSync(path.join(__dirname, '../word-review.js'), 'utf8') +
   html.slice(html.indexOf('    function normalizeAnswer(value)'), html.indexOf('    function getWordBookMeta(')) +
   html.slice(html.indexOf('    function speakPracticeWord('), html.indexOf('    function buildWordQuestion(')) +
-  html.slice(html.indexOf('    $("#startWordPracticeBtn").addEventListener'), html.indexOf('    $("#adminLoginBtn").addEventListener')),
+  html.slice(html.indexOf('    $("#startWordPracticeBtn").addEventListener'), html.indexOf('    $("#refreshAdminSheetBtn").addEventListener')),
   ctx
 );
 const input = ctx.$('#wordPracticeAnswer');
@@ -101,6 +104,9 @@ assert.equal(sent[0].total, 9);
 assert.equal(sent[0].correct, 6);
 assert.equal(sent[0].score, 67);
 assert.equal(sent[0].wrongAnswers.length, 3);
+assert.equal(sent[0].passedKeys.length, 6);
+assert.equal(sent[0].passedKeys.some(key => key.includes('bike(bicycle)')), false);
+assert.equal(new Set(sent[0].wrongAnswers.map(item => item.type)).size, 3);
 for (const [key, count] of attempts) assert.equal(count, key.endsWith(':37') ? 3 : 1);
 assert.equal(ctx.$('#nextWordPracticeBtn').disabled, true);
 // Stale keyboard/click events after completion cannot save the result again.
@@ -137,6 +143,7 @@ Promise.resolve().then(() => {
     { category: '모의고사 단어', title: '2026 고2 9월 모의고사' },
     { title: '0단계 단어' },
     { title: '1단계 단어' },
+    { title: '2단계 단어' },
     { category: '교과서 단어', title: '공통영어2 미래엔(김) 1과' },
     { category: '교과서 단어', title: '공통영어2 미래엔(김) 4과 딥러닝' }
   ]) {

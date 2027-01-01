@@ -664,6 +664,41 @@
       padding: 22px;
     }
 
+    .recent-range {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .recent-range span, .review-meta { font-size: 13px; color: var(--muted); }
+    .recent-range strong { margin-left: 8px; font-size: 17px; }
+    #wordNotebook { margin-top: 16px; }
+    #wordNotebook details, #wordReviewPanel details { margin-top: 14px; }
+    #wordNotebook summary, #wordReviewPanel summary { cursor: pointer; font-weight: 700; }
+    .review-scroll { overflow-x: auto; max-height: 380px; margin-top: 10px; }
+    .review-scroll table { min-width: 590px; }
+    .review-scroll th { position: sticky; top: 0; background: var(--soft); }
+    #wordReviewPanel, #wordNotebook, #wordTab section, #wordTab .grid { min-width: 0; }
+    #wordReviewPanel, #wordNotebook, .recent-range { overflow-wrap: anywhere; }
+    .review-card { border-top: 1px solid var(--line); padding: 16px 0; line-height: 1.6; }
+    .review-card button { min-height: 36px; }
+    .review-card strong { color: var(--accent-dark); }
+    #reviewNotice:empty, #finishReview:empty { display: none; }
+    #wordFeedback.retry, #wordPracticeFeedback.retry { color: #81520c; background: #fff5db; }
+    .login-modes, .login-box form { display: grid; gap: 10px; }
+    .login-modes { grid-template-columns: 1fr 1fr; margin: 22px 0; }
+    .login-box label { font-weight: 700; }
+    .login-box input { width: 100%; min-width: 0; }
+    .login-box .notice:empty { display: none; }
+    #issueStudentForm, #issuedStudent { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+    #issueStudentForm label, #issuedStudent label { flex: 1 1 190px; margin: 0; min-width: 0; }
+    #studentManager input { margin-top: 6px; width: 100%; }
+    #studentManager .notice:empty { display: none; }
+    #studentManager details, #issuedStudent { margin-top: 16px; }
+    #studentRoster { overflow-x: auto; }
     .hidden {
       display: none !important;
     }
@@ -704,29 +739,39 @@
   <div class="lock-screen" id="lockScreen">
     <div class="login-box">
       <h1>Smart English Training</h1>
-      <p class="sub">전체 비밀번호를 입력하면 이용자 화면으로 들어갑니다.</p>
-      <div class="toolbar">
-        <input id="loginPassword" type="password" placeholder="비밀번호">
-        <button id="loginBtn">입장</button>
+      <div class="login-modes" role="group" aria-label="로그인 방식">
+        <button id="studentMode" aria-pressed="true">학생 로그인</button>
+        <button id="adminMode" class="secondary" aria-pressed="false">관리자 로그인</button>
       </div>
-      <div class="notice" id="loginNotice">비밀번호를 입력하세요.</div>
+      <form id="studentLoginForm">
+        <label for="studentAccessId">학생 ID</label>
+        <input id="studentAccessId" placeholder="배정받은 학생 ID 입력" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button id="loginBtn" type="submit" disabled>로그인</button>
+      </form>
+      <form id="adminLoginForm" class="hidden">
+        <label for="adminPassword">관리자 비밀번호</label>
+        <input id="adminPassword" type="password" placeholder="관리자 비밀번호 입력" autocomplete="current-password" required>
+        <button id="adminLoginBtn" type="submit" disabled>관리자 로그인</button>
+      </form>
+      <div class="notice" id="loginNotice" role="status"></div>
     </div>
   </div>
 
-  <main>
+  <main class="hidden">
     <header>
       <div>
         <h1>Smart English Training</h1>
         <p class="sub">단어, Grammar, 순서 맞추기, Writing, Listening 학습을 한곳에서 관리합니다.</p>
       </div>
       <div class="top-actions">
-        <span class="pill" id="passwordDue">비밀번호 확인 중</span>
+        <span id="accountSyncStatus" role="status"></span>
+        <span class="pill" id="accountRole">계정 확인 중</span>
         <button class="secondary" id="logoutBtn">잠금</button>
       </div>
     </header>
 
     <nav class="tabs" aria-label="기능 선택">
-      <button class="tab-btn active" data-tab="adminTab">관리자</button>
+      <button class="tab-btn active" data-tab="adminTab">내 학습 기록</button>
       <button class="tab-btn" data-tab="wordTab">Word Test</button>
       <button class="tab-btn" data-tab="wordPracticeTab">Word Practice</button>
       <button class="tab-btn" data-tab="definitionTab">영영풀이</button>
@@ -747,7 +792,7 @@
           <p class="sub">영어로 된 풀이를 읽고 알맞은 영어 단어를 입력하세요.</p>
           <div class="field"><label for="definitionUnit">단원</label><select id="definitionUnit" disabled></select></div>
           <div class="field"><label for="definitionName">이름</label><input id="definitionName" autocomplete="name" placeholder="이름을 입력하세요"></div>
-          <p class="question-sub">제출한 답안과 결과는 이 브라우저에 저장되며 관리자 탭에서 확인할 수 있습니다.</p>
+          <p class="question-sub">제출한 답안과 결과는 학습 기록에서 확인할 수 있습니다.</p>
           <div id="definitionSaveNotice" role="status"></div>
           <div class="notice" id="definitionNotice" role="status">단어를 불러오는 중입니다.</div>
           <div class="toolbar"><button id="definitionStart" disabled>학습 시작</button></div>
@@ -1129,7 +1174,7 @@
               </div>
               <select class="hidden" id="wordPracticeBookSelect" aria-hidden="true" tabindex="-1"></select>
             </div>
-            <div class="notice" id="wordPracticeBookPath">GitHub / English-tests / 영어 단어</div>
+            <div class="recent-range" id="wordPracticeRecent" aria-live="polite">최근 연습 범위를 확인하고 있습니다.</div>
             <div class="field-row" style="margin-top: 12px;">
               <div class="field">
                 <label for="wordPracticeStart">시작 단어 번호</label>
@@ -1157,21 +1202,26 @@
             <div class="question" id="wordPracticeQuestion">
               <h3>단어 연습을 시작하세요.</h3>
               <p class="question-main">Ready</p>
-              <p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>
+              <p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1·2단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>
             </div>
             <div class="toolbar hidden" id="wordPracticeSoundBox">
               <button class="sound-button" id="playWordPracticeBtn" type="button" aria-label="단어 듣기">🔊</button>
               <span class="pill" id="wordPracticeReplayCount">음성 0 / 3</span>
             </div>
+            <div class="choice-list hidden" id="wordPracticeChoices"></div>
             <div class="toolbar hidden" id="wordPracticeAnswerBox">
-              <input id="wordPracticeAnswer" autocomplete="off" placeholder="정답 입력">
+              <input id="wordPracticeAnswer" aria-label="단어 연습 정답" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="정답 입력">
             </div>
             <div class="toolbar">
               <button class="secondary hidden" id="revealWordPracticeBtn">가린 부분 보기</button>
               <button class="secondary hidden" id="showWordPracticeAnswerBtn" type="button">정답 보기</button>
               <button id="nextWordPracticeBtn" disabled>다음</button>
             </div>
-            <div class="feedback" id="wordPracticeFeedback">아직 진행 중인 연습이 없습니다.</div>
+            <div class="feedback" id="wordPracticeFeedback" role="status">아직 진행 중인 연습이 없습니다.</div>
+            <div class="toolbar hidden" id="practiceFinishActions">
+              <button id="practiceMissedBtn">이번 오답만 다시 연습</button>
+              <button class="secondary" id="practiceNotesBtn">오답노트 보기</button>
+            </div>
           </div>
         </section>
       </div>
@@ -1204,7 +1254,7 @@
               </div>
               <select class="hidden" id="wordBookSelect" aria-hidden="true" tabindex="-1"></select>
             </div>
-            <div class="notice" id="wordBookPath">GitHub / English-tests / 영어 단어</div>
+            <div class="recent-range" id="wordRecent" aria-live="polite">최근 응시 범위를 확인하고 있습니다.</div>
             <div class="field-row" style="margin-top: 12px;">
               <div class="field">
                 <label for="wordStart">시작 단어 번호 (포함)</label>
@@ -1235,60 +1285,75 @@
               <p class="question-sub">범위 전체를 영어→한글 주관식으로 먼저 응시합니다. 한글→영어는 일반 단어장은 객관식, 교과서 단어는 주관식입니다.</p>
             </div>
             <div class="choice-list" id="choiceList"></div>
+            <div class="toolbar hidden" id="wordTestSoundBox">
+              <button type="button" class="secondary" id="playWordTestBtn">다시 듣기</button>
+            </div>
             <div class="toolbar" id="shortAnswerBox">
-              <input id="shortAnswer" placeholder="정답 입력">
+              <input id="shortAnswer" placeholder="정답 입력" aria-label="단어 시험 정답" autocomplete="off" spellcheck="false" autocapitalize="none">
             </div>
             <div class="toolbar" id="wordNextBox">
               <button id="nextWordBtn" disabled>다음</button>
             </div>
-            <div class="feedback" id="wordFeedback">아직 진행 중인 시험이 없습니다.</div>
+            <div class="feedback" id="wordFeedback" role="status">아직 진행 중인 시험이 없습니다.</div>
+            <div class="toolbar" id="finishReview"></div>
           </div>
         </section>
       </div>
+      <section id="wordNotebook">
+        <div class="section-head"><h2>통합 단어 오답노트</h2><span class="pill" id="noteCount">0문항</span></div>
+        <div class="body">
+          <div id="noteSummary" class="review-meta"></div>
+          <div class="toolbar">
+            <button id="retryLatest" class="secondary" disabled>최근 시험 오답</button>
+            <button id="retryBook" class="secondary" disabled>선택 단어장 오답</button>
+            <button id="retryAll" disabled>전체 오답</button>
+          </div>
+          <details id="noteDetails"><summary>문항별 오답 보기</summary><div class="review-scroll" id="noteRows"></div></details>
+        </div>
+      </section>
     </div>
 
     <div class="tab-panel active" id="adminTab">
       <div class="admin-stack">
-        <section>
+        <section id="studentManager" class="hidden">
           <div class="section-head">
-            <h2>관리자 로그인</h2>
-            <span class="pill" id="adminState">잠김</span>
+            <h2>학생 ID 발급</h2>
+            <span class="pill" id="studentCount">학생 목록</span>
           </div>
           <div class="body">
-            <div class="toolbar">
-              <input id="adminPassword" type="password" placeholder="관리자 비밀번호">
-              <button id="adminLoginBtn">관리자 열기</button>
+            <form id="issueStudentForm" autocomplete="off">
+              <label>학생 이름<input id="newStudentName" maxlength="40" placeholder="이름 입력" required></label>
+              <label>학생 ID<input id="newStudentId" maxlength="32" autocapitalize="none" spellcheck="false" placeholder="비워 두면 자동 생성"></label>
+              <button type="button" class="secondary" id="generateStudentId">자동 생성</button>
+              <button type="submit" id="issueStudentBtn">ID 발급</button>
+            </form>
+            <p class="question-sub">영문, 숫자, 밑줄, 하이픈을 조합해 6~32자로 입력하세요. 대소문자는 구분하지 않습니다.</p>
+            <div id="issuedStudent" class="hidden">
+              <label><span id="issuedStudentLabel"></span><input id="issuedStudentId" readonly></label>
+              <button class="secondary" id="copyStudentId">ID 복사</button>
+              <button class="secondary" id="closeStudentId">닫기</button>
             </div>
-            <div class="notice" id="adminNotice">관리자 비밀번호를 입력하세요.</div>
+            <div class="notice" role="status" id="issueNotice"></div>
+            <details><summary>등록 학생 목록</summary><div id="studentRoster"></div></details>
           </div>
         </section>
-
-        <section class="hidden" id="adminPanel">
-          <div class="section-head">
-            <h2>비밀번호 관리</h2>
-          </div>
+        <section class="hidden" id="wordReviewPanel">
+          <div class="section-head"><h2>단어 시험·연습 오답 관리</h2><span class="pill" id="reviewCount"></span></div>
           <div class="body">
-            <div class="field-row">
-              <div class="field">
-                <label for="studentPasswordInput">이용자 전체 비밀번호</label>
-                <input id="studentPasswordInput">
-              </div>
-              <div class="field">
-                <label for="adminPasswordInput">관리자 비밀번호</label>
-                <input id="adminPasswordInput">
-              </div>
-              <div class="field">
-                <label for="passwordChangedAt">변경일</label>
-                <input id="passwordChangedAt" type="date">
-              </div>
+            <div id="reviewStudents"></div>
+            <div class="field-row" style="margin-top:16px">
+              <div class="field"><label for="reviewStudent">학생</label><select id="reviewStudent"></select></div>
+              <div class="field"><label for="reviewStatus">판정 상태</label><select id="reviewStatus">
+                <option value="pending">미검토</option><option value="reviewed">검토 완료</option>
+              </select></div>
             </div>
-            <div class="toolbar">
-              <button id="savePasswordsBtn">비밀번호 저장</button>
-            </div>
-            <div class="notice" id="adminWorkNotice">시험 결과는 Google 스프레드시트에서 불러옵니다.</div>
+            <p class="review-meta">정답 인정은 해당 답안의 점수를 수정합니다. 유의어 등록은 같은 단어장과 뜻의 기존 답안과 이후 시험에 모두 적용됩니다.</p>
+            <div id="reviewNotice" class="notice" role="status"></div>
+            <div id="reviewCards"></div>
+            <button id="moreReviews" class="secondary hidden">더 보기</button>
+            <details><summary>등록한 유의어</summary><div id="aliasList"></div></details>
           </div>
         </section>
-
         <section class="hidden" id="adminDataPanel">
           <div class="section-head">
             <h2>시험 결과</h2>
@@ -1307,12 +1372,14 @@
     </div>
   </main>
 
-  <script src="google-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+  <script src="english-supabase-config.js"></script>
+  <script src="english-student-id.js"></script>
+  <script src="english-account.js"></script>
+  <script src="word-review.js"></script>
+  <script src="word-review-ui.js"></script>
   <script>
     const STORAGE = {
-      studentPassword: "exam.studentPassword",
-      adminPassword: "exam.adminPassword",
-      passwordChangedAt: "exam.passwordChangedAt",
       results: "exam.results",
       passageResults: "exam.passageResults",
       writingResults: "exam.writingResults",
@@ -1321,316 +1388,11 @@
       wordPracticeResults: "exam.wordPracticeResults"
     };
 
-    const fallbackManifest = [
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, part: 1, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/part-01.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, part: 2, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/part-02.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, part: 3, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/part-03.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, part: 4, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/part-04.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, part: 5, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/part-05.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 1, section: "딥러닝", path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-01/deep-learning.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 2, part: 1, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-02/part-01.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 2, part: 2, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-02/part-02.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 2, part: 3, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-02/part-03.json" },
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"part":1,"path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/part-01.json"},
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"part":2,"path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/part-02.json"},
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"part":3,"path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/part-03.json"},
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"part":4,"path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/part-04.json"},
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"part":5,"path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/part-05.json"},
-      {"grade":"고1","publisher":"미래엔(김)","book":"공통영어2","lesson":3,"section":"딥러닝","path":"영어 지문 DB/미래엔(김)/공통영어2/lesson-03/deep-learning.json"},
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 2, section: "딥러닝", path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-02/deep-learning.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 1, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-01.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 2, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-02.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 3, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-03.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 4, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-04.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 5, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-05.json" },
-      { grade: "고1", publisher: "미래엔(김)", book: "공통영어2", lesson: 4, part: 6, path: "영어 지문 DB/미래엔(김)/공통영어2/lesson-04/part-06.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 1, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-01.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 2, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-02.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 3, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-03.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 4, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-04.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 5, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-05.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 6, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-06.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 7, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-07.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 8, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-08.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 9, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-09.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 1, part: 10, path: "영어 지문 DB/동아(박)/영어2/lesson-01/part-10.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 2, part: 1, path: "영어 지문 DB/동아(박)/영어2/lesson-02/part-01.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 2, part: 2, path: "영어 지문 DB/동아(박)/영어2/lesson-02/part-02.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 2, part: 3, path: "영어 지문 DB/동아(박)/영어2/lesson-02/part-03.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 1, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-01.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 4, part: 1, path: "영어 지문 DB/동아(박)/영어2/lesson-04/part-01.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 4, part: 2, path: "영어 지문 DB/동아(박)/영어2/lesson-04/part-02.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 4, part: 3, path: "영어 지문 DB/동아(박)/영어2/lesson-04/part-03.json" },
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":4,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-04.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":5,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-05.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":6,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-06.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":7,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-07.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":8,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-08.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":9,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-09.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":10,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-10.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":11,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-11.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":12,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-12.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":13,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-13.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":14,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-14.json"},
-      {"grade":"고2","publisher":"동아(박)","book":"영어2","lesson":4,"part":15,"path":"영어 지문 DB/동아(박)/영어2/lesson-04/part-15.json"},
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 2, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-02.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 3, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-03.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 4, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-04.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 5, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-05.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 6, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-06.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 7, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-07.json" },
-      { grade: "고2", publisher: "동아(박)", book: "영어2", lesson: 3, part: 8, path: "영어 지문 DB/동아(박)/영어2/lesson-03/part-08.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 1, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-01.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 2, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-02.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 3, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-03.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 4, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-04.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 5, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-05.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 6, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-06.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 7, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-07.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 8, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-08.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 1, part: 9, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-01/part-09.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 1, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-01.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 2, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-02.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 3, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-03.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 4, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-04.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 5, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-05.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 2, part: 6, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-02/part-06.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 1, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-01.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 2, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-02.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 3, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-03.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 4, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-04.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 5, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-05.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 6, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-06.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 7, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-07.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 8, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-08.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 3, part: 9, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-03/part-09.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 4, part: 1, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-04/part-01.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 4, part: 2, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-04/part-02.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 4, part: 3, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-04/part-03.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 4, part: 4, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-04/part-04.json" },
-      { grade: "고1", publisher: "YBM(박)", book: "공통영어2", lesson: 4, part: 5, path: "영어 지문 DB/YBM(박)/공통영어2/lesson-04/part-05.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 5, part: 1, path: "영어 지문 DB/천재(이)/영어2/lesson-05/part-01.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 5, part: 2, path: "영어 지문 DB/천재(이)/영어2/lesson-05/part-02.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 5, part: 3, path: "영어 지문 DB/천재(이)/영어2/lesson-05/part-03.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 5, part: 4, path: "영어 지문 DB/천재(이)/영어2/lesson-05/part-04.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 5, part: 5, path: "영어 지문 DB/천재(이)/영어2/lesson-05/part-05.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 6, part: 1, path: "영어 지문 DB/천재(이)/영어2/lesson-06/part-01.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 6, part: 2, path: "영어 지문 DB/천재(이)/영어2/lesson-06/part-02.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 6, part: 3, path: "영어 지문 DB/천재(이)/영어2/lesson-06/part-03.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 7, part: 1, path: "영어 지문 DB/천재(이)/영어2/lesson-07/part-01.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 7, part: 2, path: "영어 지문 DB/천재(이)/영어2/lesson-07/part-02.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 7, part: 3, path: "영어 지문 DB/천재(이)/영어2/lesson-07/part-03.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 7, part: 4, path: "영어 지문 DB/천재(이)/영어2/lesson-07/part-04.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 7, part: 5, path: "영어 지문 DB/천재(이)/영어2/lesson-07/part-05.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 8, part: 1, path: "영어 지문 DB/천재(이)/영어2/lesson-08/part-01.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 8, part: 2, path: "영어 지문 DB/천재(이)/영어2/lesson-08/part-02.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 8, part: 3, path: "영어 지문 DB/천재(이)/영어2/lesson-08/part-03.json" },
-      { grade: "중2", publisher: "천재(이)", book: "영어2", lesson: 8, part: 4, path: "영어 지문 DB/천재(이)/영어2/lesson-08/part-04.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 5, part: 1, path: "영어 지문 DB/천재(이)/영어1/lesson-05/part-01.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 5, part: 2, path: "영어 지문 DB/천재(이)/영어1/lesson-05/part-02.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 6, part: 1, path: "영어 지문 DB/천재(이)/영어1/lesson-06/part-01.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 6, part: 2, path: "영어 지문 DB/천재(이)/영어1/lesson-06/part-02.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 7, part: 1, path: "영어 지문 DB/천재(이)/영어1/lesson-07/part-01.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 7, part: 2, path: "영어 지문 DB/천재(이)/영어1/lesson-07/part-02.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 7, part: 3, path: "영어 지문 DB/천재(이)/영어1/lesson-07/part-03.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 7, part: 4, path: "영어 지문 DB/천재(이)/영어1/lesson-07/part-04.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 1, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-01.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 2, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-02.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 3, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-03.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 4, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-04.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 5, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-05.json" },
-      { grade: "중1", publisher: "천재(이)", book: "영어1", lesson: 8, part: 6, path: "영어 지문 DB/천재(이)/영어1/lesson-08/part-06.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 1, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-01/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 1, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-01/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 1, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-01/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 4, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-04.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 5, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-05.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 6, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-06.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 2, part: 7, path: "영어 지문 DB/미래엔(문)/영어1/lesson-02/part-07.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 3, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-03/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 3, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-03/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 3, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-03/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 3, part: 4, path: "영어 지문 DB/미래엔(문)/영어1/lesson-03/part-04.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 4, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-04/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 4, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-04/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 4, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-04/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 4, part: 4, path: "영어 지문 DB/미래엔(문)/영어1/lesson-04/part-04.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 4, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-04.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 5, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-05.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 5, part: 6, path: "영어 지문 DB/미래엔(문)/영어1/lesson-05/part-06.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 6, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-06/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 6, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-06/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 6, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-06/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 7, part: 1, path: "영어 지문 DB/미래엔(문)/영어1/lesson-07/part-01.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 7, part: 2, path: "영어 지문 DB/미래엔(문)/영어1/lesson-07/part-02.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 7, part: 3, path: "영어 지문 DB/미래엔(문)/영어1/lesson-07/part-03.json" },
-      { grade: "중1", publisher: "미래엔(문)", book: "영어1", lesson: 7, part: 4, path: "영어 지문 DB/미래엔(문)/영어1/lesson-07/part-04.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 5, part: 1, path: "영어 지문 DB/동아(윤)/영어1/lesson-05/part-01.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 5, part: 2, path: "영어 지문 DB/동아(윤)/영어1/lesson-05/part-02.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 5, part: 3, path: "영어 지문 DB/동아(윤)/영어1/lesson-05/part-03.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 5, part: 4, path: "영어 지문 DB/동아(윤)/영어1/lesson-05/part-04.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 5, part: 5, path: "영어 지문 DB/동아(윤)/영어1/lesson-05/part-05.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 6, part: 1, path: "영어 지문 DB/동아(윤)/영어1/lesson-06/part-01.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 6, part: 2, path: "영어 지문 DB/동아(윤)/영어1/lesson-06/part-02.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 6, part: 3, path: "영어 지문 DB/동아(윤)/영어1/lesson-06/part-03.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 6, part: 4, path: "영어 지문 DB/동아(윤)/영어1/lesson-06/part-04.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 6, part: 5, path: "영어 지문 DB/동아(윤)/영어1/lesson-06/part-05.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 1, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-01.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 2, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-02.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 3, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-03.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 4, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-04.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 5, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-05.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 7, part: 6, path: "영어 지문 DB/동아(윤)/영어1/lesson-07/part-06.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 8, part: 1, path: "영어 지문 DB/동아(윤)/영어1/lesson-08/part-01.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 8, part: 2, path: "영어 지문 DB/동아(윤)/영어1/lesson-08/part-02.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 8, part: 3, path: "영어 지문 DB/동아(윤)/영어1/lesson-08/part-03.json" },
-      { grade: "중1", publisher: "동아(윤)", book: "영어1", lesson: 8, part: 4, path: "영어 지문 DB/동아(윤)/영어1/lesson-08/part-04.json" }
-    ];
-
-    fallbackManifest.push(
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":18,"part":18,"path":"영어 지문 DB/2026 고1 9월 모의고사/q18.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":19,"part":19,"path":"영어 지문 DB/2026 고1 9월 모의고사/q19.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":20,"part":20,"path":"영어 지문 DB/2026 고1 9월 모의고사/q20.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":20,"part":20,"path":"영어 지문 DB/2026 고1 10월 모의고사/q20.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":21,"part":21,"path":"영어 지문 DB/2026 고1 10월 모의고사/q21.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":22,"part":22,"path":"영어 지문 DB/2026 고1 10월 모의고사/q22.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":23,"part":23,"path":"영어 지문 DB/2026 고1 10월 모의고사/q23.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":24,"part":24,"path":"영어 지문 DB/2026 고1 10월 모의고사/q24.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":29,"part":29,"path":"영어 지문 DB/2026 고1 10월 모의고사/q29.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":30,"part":30,"path":"영어 지문 DB/2026 고1 10월 모의고사/q30.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":31,"part":31,"path":"영어 지문 DB/2026 고1 10월 모의고사/q31.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":32,"part":32,"path":"영어 지문 DB/2026 고1 10월 모의고사/q32.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":33,"part":33,"path":"영어 지문 DB/2026 고1 10월 모의고사/q33.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":34,"part":34,"path":"영어 지문 DB/2026 고1 10월 모의고사/q34.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":35,"part":35,"path":"영어 지문 DB/2026 고1 10월 모의고사/q35.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":36,"part":36,"path":"영어 지문 DB/2026 고1 10월 모의고사/q36.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":37,"part":37,"path":"영어 지문 DB/2026 고1 10월 모의고사/q37.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":38,"part":38,"path":"영어 지문 DB/2026 고1 10월 모의고사/q38.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":39,"part":39,"path":"영어 지문 DB/2026 고1 10월 모의고사/q39.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 10월 모의고사","question":40,"part":40,"path":"영어 지문 DB/2026 고1 10월 모의고사/q40.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":21,"part":21,"path":"영어 지문 DB/2026 고1 9월 모의고사/q21.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":22,"part":22,"path":"영어 지문 DB/2026 고1 9월 모의고사/q22.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":23,"part":23,"path":"영어 지문 DB/2026 고1 9월 모의고사/q23.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":24,"part":24,"path":"영어 지문 DB/2026 고1 9월 모의고사/q24.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":29,"part":29,"path":"영어 지문 DB/2026 고1 9월 모의고사/q29.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":30,"part":30,"path":"영어 지문 DB/2026 고1 9월 모의고사/q30.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":31,"part":31,"path":"영어 지문 DB/2026 고1 9월 모의고사/q31.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":32,"part":32,"path":"영어 지문 DB/2026 고1 9월 모의고사/q32.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":33,"part":33,"path":"영어 지문 DB/2026 고1 9월 모의고사/q33.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":34,"part":34,"path":"영어 지문 DB/2026 고1 9월 모의고사/q34.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":35,"part":35,"path":"영어 지문 DB/2026 고1 9월 모의고사/q35.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":36,"part":36,"path":"영어 지문 DB/2026 고1 9월 모의고사/q36.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":37,"part":37,"path":"영어 지문 DB/2026 고1 9월 모의고사/q37.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":38,"part":38,"path":"영어 지문 DB/2026 고1 9월 모의고사/q38.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":39,"part":39,"path":"영어 지문 DB/2026 고1 9월 모의고사/q39.json"},
-      {"grade":"고1","publisher":"모의고사","book":"2026 고1 9월 모의고사","question":40,"part":40,"path":"영어 지문 DB/2026 고1 9월 모의고사/q40.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":18,"part":18,"path":"영어 지문 DB/2026 고2 9월 모의고사/q18.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":19,"part":19,"path":"영어 지문 DB/2026 고2 9월 모의고사/q19.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":20,"part":20,"path":"영어 지문 DB/2026 고2 9월 모의고사/q20.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":21,"part":21,"path":"영어 지문 DB/2026 고2 9월 모의고사/q21.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":22,"part":22,"path":"영어 지문 DB/2026 고2 9월 모의고사/q22.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":23,"part":23,"path":"영어 지문 DB/2026 고2 9월 모의고사/q23.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":24,"part":24,"path":"영어 지문 DB/2026 고2 9월 모의고사/q24.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":29,"part":29,"path":"영어 지문 DB/2026 고2 9월 모의고사/q29.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":30,"part":30,"path":"영어 지문 DB/2026 고2 9월 모의고사/q30.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":31,"part":31,"path":"영어 지문 DB/2026 고2 9월 모의고사/q31.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":32,"part":32,"path":"영어 지문 DB/2026 고2 9월 모의고사/q32.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":33,"part":33,"path":"영어 지문 DB/2026 고2 9월 모의고사/q33.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":34,"part":34,"path":"영어 지문 DB/2026 고2 9월 모의고사/q34.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":35,"part":35,"path":"영어 지문 DB/2026 고2 9월 모의고사/q35.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":36,"part":36,"path":"영어 지문 DB/2026 고2 9월 모의고사/q36.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":37,"part":37,"path":"영어 지문 DB/2026 고2 9월 모의고사/q37.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":38,"part":38,"path":"영어 지문 DB/2026 고2 9월 모의고사/q38.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":39,"part":39,"path":"영어 지문 DB/2026 고2 9월 모의고사/q39.json"},
-      {"grade":"고2","publisher":"모의고사","book":"2026 고2 9월 모의고사","question":40,"part":40,"path":"영어 지문 DB/2026 고2 9월 모의고사/q40.json"}
-    );
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":5,"part":1,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-05/part-01.json"}, {"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":5,"part":2,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-05/part-02.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":5,"part":3,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-05/part-03.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":5,"part":4,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-05/part-04.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":5,"part":5,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-05/part-05.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":1,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-01.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":2,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-02.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":3,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-03.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":4,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-04.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":5,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-05.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":6,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-06.json"});
-
-    fallbackManifest.push({"grade":"중3","publisher":"NE능률(김)","book":"영어3","lesson":6,"part":7,"orderingOnly":true,"path":"영어 지문 DB/NE능률(김)/영어3/lesson-06/part-07.json"});
-
-    const fallbackWordBooks = [
-      {"category":"모의고사 단어","title":"2026 고1 9월 모의고사","grade":"고1","textbook":"9월 모의고사","lesson":"9월 모의고사","path":"영어 단어/2026 고1 모의고사.txt"},
-      {"category":"모의고사 단어","title":"2026 고1 10월 모의고사","grade":"고1","textbook":"10월 모의고사","lesson":"10월 모의고사","path":"영어 단어/2026 고1 10월 모의고사.txt"},
-      {"category":"모의고사 단어","title":"2026 고2 9월 모의고사","grade":"고2","textbook":"9월 모의고사","lesson":"9월 모의고사","path":"영어 단어/2026 고2 모의고사.txt"},
-      { category: "영어 단어", title: "0단계 단어", path: "영어 단어/0단계 단어.txt" },
-      { category: "영어 단어", title: "1단계 단어", path: "영어 단어/1단계 단어.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 1과", path: "영어 단어/공통영어2 미래엔(김) 1과.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 1과 딥러닝", path: "영어 단어/공통영어2 미래엔(김) 1과 딥러닝.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 2과", path: "영어 단어/공통영어2 미래엔(김) 2과.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 2과 딥러닝", path: "영어 단어/공통영어2 미래엔(김) 2과 딥러닝.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 3과", path: "영어 단어/공통영어2 미래엔(김) 3과.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 3과 딥러닝", path: "영어 단어/공통영어2 미래엔(김) 3과 딥러닝.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 4과", path: "영어 단어/공통영어2 미래엔(김) 4과.txt" },
-      { category: "교과서 단어", title: "공통영어2 미래엔(김) 4과 딥러닝", path: "영어 단어/공통영어2 미래엔(김) 4과 딥러닝.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 1과", path: "영어 단어/중1 미래엔(문) 1과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 2과", path: "영어 단어/중1 미래엔(문) 2과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 3과", path: "영어 단어/중1 미래엔(문) 3과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 4과", path: "영어 단어/중1 미래엔(문) 4과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 5과", path: "영어 단어/중1 미래엔(문) 5과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 6과", path: "영어 단어/중1 미래엔(문) 6과.txt" },
-      { category: "교과서 단어", title: "중1 미래엔(문) 7과", path: "영어 단어/중1 미래엔(문) 7과.txt" },
-      { category: "교과서 단어", title: "중2 천재(이) 5과", path: "영어 단어/중2 천재(이) 5과.txt" },
-      { category: "교과서 단어", title: "중2 천재(이) 6과", path: "영어 단어/중2 천재(이) 6과.txt" },
-      { category: "교과서 단어", title: "중2 천재(이) 8과", path: "영어 단어/중2 천재(이) 8과.txt" },
-      { category: "교과서 단어", title: "중1 천재(이) 5과", path: "영어 단어/중1 천재(이) 5과.txt" },
-      { category: "교과서 단어", title: "중1 천재(이) 6과", path: "영어 단어/중1 천재(이) 6과.txt" },
-      { category: "교과서 단어", title: "중1 천재(이) 7과", path: "영어 단어/중1 천재(이) 7과.txt" },
-      { category: "교과서 단어", title: "중1 천재(이) 8과", path: "영어 단어/중1 천재(이) 8과.txt" },
-      { category: "교과서 단어", title: "중1 동아(윤) 5과", path: "영어 단어/중1 동아(윤) 5과.txt" },
-      { category: "교과서 단어", title: "중1 동아(윤) 6과", path: "영어 단어/중1 동아(윤) 6과.txt" },
-      { category: "교과서 단어", title: "중1 동아(윤) 7과", path: "영어 단어/중1 동아(윤) 7과.txt" },
-      { category: "교과서 단어", title: "중1 동아(윤) 8과", path: "영어 단어/중1 동아(윤) 8과.txt" },
-      { category: "교과서 단어", title: "고2 동아(박) 1과", path: "영어 단어/고2 동아(박) 1과.txt" },
-      { category: "교과서 단어", title: "고2 동아(박) 2과", path: "영어 단어/고2 동아(박) 2과.txt" },
-      { category: "교과서 단어", title: "고2 동아(박) 4과", path: "영어 단어/고2 동아(박) 4과.txt" },
-      { category: "교과서 단어", title: "중3 천재(이) 5과", path: "영어 단어/중3 천재(이) 5과.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 5과", path: "영어 단어/중3 NE능률 5과.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 6과", path: "영어 단어/중3 NE능률 6과.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 7과", path: "영어 단어/중3 NE능률 7과.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 8과", path: "영어 단어/중3 NE능률 8과.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 외부지문", grade: "중3", textbook: "NE능률 / 영어3", lesson: "외부지문", path: "영어 단어/중3 NE능률 외부지문.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 외부지문 2", grade: "중3", textbook: "NE능률 / 영어3", lesson: "외부지문 2", path: "영어 단어/중3 NE능률 외부지문 2.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 외부지문 3", grade: "중3", textbook: "NE능률 / 영어3", lesson: "외부지문 3", path: "영어 단어/중3 NE능률 외부지문 3.txt" },
-      { category: "교과서 단어", title: "중3 NE능률 외부지문 4", grade: "중3", textbook: "NE능률 / 영어3", lesson: "외부지문 4", path: "영어 단어/중3 NE능률 외부지문 4.txt" },
-      { category: "교과서 단어", title: "중3 천재(이) 6과", path: "영어 단어/중3 천재(이) 6과.txt" },
-      { category: "교과서 단어", title: "중3 천재(이) 7과", path: "영어 단어/중3 천재(이) 7과.txt" },
-      { category: "교과서 단어", title: "중3 천재(이) 8과", path: "영어 단어/중3 천재(이) 8과.txt" },
-      { category: "교과서 단어", title: "고1 YBM(박) 공통영어2 1과", path: "영어 단어/고1 YBM(박) 공통영어2 1과.txt" },
-      { category: "교과서 단어", title: "고1 YBM(박) 공통영어2 2과", path: "영어 단어/고1 YBM(박) 공통영어2 2과.txt" },
-      { category: "교과서 단어", title: "고1 YBM(박) 공통영어2 3과", path: "영어 단어/고1 YBM(박) 공통영어2 3과.txt" },
-      { category: "교과서 단어", title: "고1 YBM(박) 공통영어2 4과", path: "영어 단어/고1 YBM(박) 공통영어2 4과.txt" }
-    ];
-
     const $ = (selector) => document.querySelector(selector);
     const $$ = (selector) => [...document.querySelectorAll(selector)];
 
     let passageManifest = [];
-    let adminUnlocked = false;
+
     let wordSession = null;
     let wordPracticeSession = null;
     let wordBookManifest = [];
@@ -1645,6 +1407,7 @@
 
     function readJson(key, fallback) {
       try {
+        if (window.englishAccount) return window.englishAccount.read(key, fallback);
         return JSON.parse(localStorage.getItem(key)) ?? fallback;
       } catch {
         return fallback;
@@ -1652,6 +1415,7 @@
     }
 
     function writeJson(key, value) {
+      if (window.englishAccount) return window.englishAccount.write(key, value);
       localStorage.setItem(key, JSON.stringify(value));
     }
 
@@ -1685,20 +1449,6 @@
       }
     }
 
-    function initStorage() {
-      if (!localStorage.getItem(STORAGE.studentPassword)) localStorage.setItem(STORAGE.studentPassword, "english2026");
-      const savedAdminPassword = localStorage.getItem(STORAGE.adminPassword);
-      if (!savedAdminPassword || savedAdminPassword === "admin2026") localStorage.setItem(STORAGE.adminPassword, "administer");
-      if (!localStorage.getItem(STORAGE.passwordChangedAt)) localStorage.setItem(STORAGE.passwordChangedAt, new Date().toISOString().slice(0, 10));
-      localStorage.removeItem("exam.words");
-      if (!localStorage.getItem(STORAGE.results)) writeJson(STORAGE.results, []);
-      if (!localStorage.getItem(STORAGE.passageResults)) writeJson(STORAGE.passageResults, []);
-      if (!localStorage.getItem(STORAGE.writingResults)) writeJson(STORAGE.writingResults, []);
-      if (!localStorage.getItem(STORAGE.writingPracticeResults)) writeJson(STORAGE.writingPracticeResults, []);
-      if (!localStorage.getItem(STORAGE.listeningResults)) writeJson(STORAGE.listeningResults, []);
-      pruneLocalExamResults();
-    }
-
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, (char) => ({
         "&": "&amp;",
@@ -1729,31 +1479,63 @@
 
     function setMessage(element, message, type = "") {
       element.textContent = message;
-      element.className = element.className.replace(/\s?(good|bad)/g, "");
+      element.className = element.className.replace(/\s?(good|bad|retry)/g, "");
       if (type) element.classList.add(type);
     }
 
-    function updatePasswordDue() {
-      const changed = new Date(localStorage.getItem(STORAGE.passwordChangedAt));
-      const due = new Date(changed);
-      due.setDate(due.getDate() + 7);
-      const today = new Date();
-      const diff = Math.ceil((due - today) / 86400000);
-      $("#passwordDue").textContent = diff >= 0 ? `비밀번호 변경까지 ${diff}일` : `비밀번호 변경 필요 ${Math.abs(diff)}일 지남`;
+    function showEnglishAccount(user) {
+      if (!user) return;
+      const admin = window.englishAccount.isAdmin();
+      $("#studentLoginForm").reset();
+      $("#adminLoginForm").reset();
+      $("#accountRole").textContent = admin ? "관리자" : "학생 계정";
+      $("#logoutBtn").textContent = "로그아웃";
+      $("nav.tabs").classList.toggle("hidden", admin);
+      $("#studentManager").classList.toggle("hidden", !admin);
+      $("#wordReviewPanel").classList.toggle("hidden", !admin);
+      if (!admin) {
+        for (const input of $$('#studentName, #wordPracticeName, input[id$="Nickname"]')) {
+          input.value = user.app_metadata?.student_name || "";
+        }
+      }
+      WordReviewUI.refresh();
+      if (admin) loadStudentRoster();
+      $('.tab-btn[data-tab="adminTab"]').textContent = "내 학습 기록";
+      $("#adminDataPanel").classList.remove("hidden");
+      $("#refreshAdminSheetBtn").textContent = admin ? "기록 새로고침" : "저장 및 판정 새로고침";
+      switchTab(admin ? "adminTab" : "wordTab");
+      $("main").classList.remove("hidden");
+      $("#lockScreen").classList.add("hidden");
     }
 
-    function login() {
-      const password = $("#loginPassword").value.trim();
-      if (password === localStorage.getItem(STORAGE.studentPassword)) {
-        $("#lockScreen").classList.add("hidden");
-        $("#loginPassword").value = "";
-        setMessage($("#loginNotice"), "입장했습니다.", "good");
-      } else {
-        setMessage($("#loginNotice"), "비밀번호가 맞지 않습니다.", "bad");
+    function selectLoginMode(admin) {
+      $("#studentLoginForm").classList.toggle("hidden", admin);
+      $("#adminLoginForm").classList.toggle("hidden", !admin);
+      for (const [button, active] of [[$("#studentMode"), !admin], [$("#adminMode"), admin]]) {
+        button.classList.toggle("secondary", !active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+      setMessage($("#loginNotice"), "");
+      $(admin ? "#adminPassword" : "#studentAccessId").focus();
+    }
+
+    async function authenticate(action) {
+      const controls = $$(".login-box button");
+      controls.forEach(button => button.disabled = true);
+      setMessage($("#loginNotice"), "계정을 확인하고 있습니다.");
+      try {
+        if (!window.englishAccount) throw new Error("로그인 기능을 불러오지 못했습니다. 새로고침해 주세요.");
+        showEnglishAccount(await action(window.englishAccount));
+        setMessage($("#loginNotice"), "");
+      } catch (error) {
+        setMessage($("#loginNotice"), error.message, "bad");
+      } finally {
+        controls.forEach(button => button.disabled = false);
       }
     }
 
     function switchTab(tabId) {
+      if (tabId === "wordTab" || tabId === "wordPracticeTab") WordReviewUI.mount(tabId);
       if (tabId === 'adminTab') renderAdminData();
       if (!["listeningTab", "listeningPracticeTab", "listeningPractice3Tab", "wordPracticeTab"].includes(tabId)) window.speechSynthesis?.cancel();
       $$(".tab-btn").forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
@@ -1777,16 +1559,74 @@
       return passageManifest.find((item) => item.grade === grade && item.textbook === textbook && String(item.lesson) === String(lesson))?.lessonLabel || `Lesson ${lesson}`;
     }
 
+    // Local file pages cannot fetch adjacent JSON/text. Load the matching
+    // classic script once, sharing the request across the tabs that need it.
+    const bundleRequests = new Map();
+    function loadStudyBundle(file, key) {
+      if (!bundleRequests.has(file)) {
+        const request = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = file;
+          script.onload = () => window[key] ? resolve(window[key]) : reject(new Error("Invalid " + file));
+          script.onerror = () => reject(new Error("Cannot load " + file));
+          document.head.append(script);
+        }).catch(error => {
+          bundleRequests.delete(file);
+          throw error;
+        });
+        bundleRequests.set(file, request);
+      }
+      return bundleRequests.get(file);
+    }
+
+    async function readStudySource(path, parse, fallback, valid) {
+      if (location.protocol !== "file:") {
+        try {
+          const response = await fetch(encodeURI(path), { cache: "no-store", signal: AbortSignal.timeout(10000) });
+          if (response.ok) {
+            const data = parse(await response.text());
+            if (valid(data)) return data;
+          }
+        } catch {
+          // Unavailable, timed out or malformed source. Try the packaged copy.
+        }
+      }
+      const data = await fallback();
+      if (!valid(data)) throw new Error("Missing study data: " + path);
+      return data;
+    }
+
+    function readWordSource(path, parse) {
+      return readStudySource(path, parse, async () => {
+        const bundle = await loadStudyBundle("word-bundle.js", "ENGLISH_WORD_BUNDLE");
+        return path === "words.json" ? bundle.manifest : parse(bundle.texts[path] || "");
+      }, data => Array.isArray(data) && data.length);
+    }
+
+    function readPassageSource(path) {
+      const list = path === "영어 지문 DB/index.json" || path === "korean-order.json";
+      return readStudySource(path, JSON.parse, async () => {
+        const bundle = await loadStudyBundle("passage-bundle.js", "ENGLISH_PASSAGE_BUNDLE");
+        return bundle[path];
+      }, data => list ? Array.isArray(data) && data.length :
+        Array.isArray(data?.passages) && data.passages.length);
+    }
+
     async function loadManifest() {
+      const modes = ["writing", "writingPractice", "listening", "listeningPractice", "listeningPractice3"];
+      const buttons = modes.map(mode => $("#start" + mode[0].toUpperCase() + mode.slice(1) + "Btn"));
+      buttons.forEach(button => button.disabled = true);
       try {
-        const response = await fetch(encodeURI("영어 지문 DB/index.json"), { cache: "no-store" });
-        if (!response.ok) throw new Error("manifest not found");
-        passageManifest = await response.json();
+        passageManifest = await readPassageSource("영어 지문 DB/index.json");
         setMessage($("#passageNotice"), "저장된 지문 DB 목록을 불러왔습니다.", "good");
       } catch {
-        passageManifest = fallbackManifest;
-        setMessage($("#passageNotice"), "지문 DB 목록을 읽지 못해 내장된 목록을 사용합니다.");
+        const message = "지문을 불러오지 못했습니다. passage-bundle.js 파일을 확인하고 새로고침하세요.";
+        setMessage($("#passageNotice"), message, "bad");
+        for (const mode of modes) setMessage($("#" + mode + "Feedback"), message, "bad");
+        await loadKoreanOrderManifest();
+        return;
       }
+      buttons.forEach(button => button.disabled = false);
       passageManifest = passageManifest.map(getPassageMeta);
       setEnglishOrderEntries(passageManifest);
       renderWritingSelectors();
@@ -1794,6 +1634,7 @@
       renderListeningSelectors();
       renderPracticeSelectors("listeningPractice");
       renderPracticeSelectors("listeningPractice3");
+      await loadKoreanOrderManifest();
     }
 
     function renderPracticeSelectors(prefix) {
@@ -1890,6 +1731,7 @@
       let shuffledSentences = [];
       let selectedPassageLabels = [];
       let latestRequest = 0;
+      let attempt = null;
 
       function renderPassageSelectors() {
         const grades = [...new Set(manifest.map((item) => item.grade))].sort((a, b) => a.localeCompare(b, "ko"));
@@ -1931,6 +1773,13 @@
         if (!meta) return;
 
         const request = ++latestRequest;
+        originalSentences = [];
+        shuffledSentences = [];
+        selectedPassageLabels = [];
+        attempt = null;
+        element("passageAnswer").classList.add("hidden");
+        renderPassageQuiz();
+        setMessage(element("passageFeedback"), "지문을 불러오는 중입니다.");
         try {
           const sentences = await readChunks(meta);
           if (request !== latestRequest) return;
@@ -1938,18 +1787,21 @@
             setMessage(element("passageFeedback"), `선택한 파트에는 순서 문제를 만들 ${unit}이 부족합니다.`, "bad");
             return;
           }
+          attempt = { nickname, meta, graded: false };
           originalSentences = sentences.map((sentence, index) => ({ text: sentence, order: index }));
           shufflePassageSentences();
+          setMessage(element("passageNotice"), "첫 채점 결과를 기록합니다. 다시 섞으면 새 문제로 기록됩니다.");
           element("passageAnswer").classList.add("hidden");
           setMessage(element("passageFeedback"), `${meta.textbook} · ${meta.lessonLabel} · ${meta.partLabel}: 첫 ${unit}은 고정되어 있습니다. 나머지 ${sentences.length - 1}${unit}을 순서대로 선택하세요.`);
           renderPassageQuiz();
         } catch {
           if (request !== latestRequest) return;
-          setMessage(element("passageFeedback"), "선택한 지문 DB 파일을 불러오지 못했습니다. 로컬 서버 실행 상태와 DB 경로를 확인하세요.", "bad");
+          setMessage(element("passageFeedback"), "선택한 지문 파일과 지문 묶음을 불러오지 못했습니다. 파일을 확인한 뒤 다시 시도하세요.", "bad");
         }
       }
 
       function shufflePassageSentences() {
+        attempt.graded = false;
         shuffledSentences = shuffle(originalSentences.slice(1))
           .map((sentence, index) => ({ ...sentence, label: index < 26 ? String.fromCharCode(65 + index) : String(index + 1) }));
         selectedPassageLabels = [];
@@ -2022,6 +1874,7 @@
       }
 
       function checkPassage() {
+        if (!attempt) return;
         const answer = [...selectedPassageLabels];
         const expected = getPassageCorrectOrder();
         const validNumbers = answer.length === expected.length
@@ -2034,6 +1887,17 @@
         }
 
         const correct = answer.every((number, index) => number === expected[index]);
+        if (!attempt.graded) {
+          const { nickname, meta } = attempt;
+          const result = {
+            id: crypto.randomUUID(), takenAt: new Date().toLocaleString("ko-KR"),
+            nickname, grade: meta.grade, textbook: meta.textbook, lesson: meta.lessonLabel, part: meta.partLabel,
+            mode: prefix ? "한글 순서" : "영어 순서", correct,
+            userAnswer: answer.join(" → "), answer: expected.join(" → ")
+          };
+          writeJson(STORAGE.passageResults, [result, ...readJson(STORAGE.passageResults, [])]);
+          attempt.graded = true;
+        }
         if (correct) {
           setMessage(element("passageFeedback"), `정답입니다! 모든 ${unit}의 순서가 맞습니다.`, "good");
           element("passageAnswer").classList.add("hidden");
@@ -2068,17 +1932,17 @@
     }
 
     async function loadKoreanOrderManifest() {
+      // Preserve hand-edited chunks. Other bilingual parts use their Korean sentences.
+      const key = item => JSON.stringify([item.grade, item.textbook, item.lessonLabel, item.partLabel]);
+      const parts = new Map(passageManifest.filter(item => !item.orderingOnly).map(item => [key(item), item]));
       try {
-        const response = await fetch("korean-order.json", { cache: "no-store" });
-        if (!response.ok) throw new Error("Korean order manifest not found");
-        const entries = (await response.json()).map(getPassageMeta);
-        setKoreanOrderEntries(entries);
-        setMessage($("#koreanPassageNotice"), entries.length
-          ? "파트를 선택하면 한글 조각을 섞어 문제를 만듭니다."
-          : "등록된 한글 조각이 없습니다.");
+        const entries = (await readPassageSource("korean-order.json")).map(getPassageMeta);
+        for (const item of entries) parts.set(key(item), item);
+        setMessage($("#koreanPassageNotice"), "파트를 선택하면 한글 조각을 섞어 문제를 만듭니다.");
       } catch {
-        setMessage($("#koreanPassageNotice"), "한글 지문 목록을 불러오지 못했습니다.", "bad");
+        setMessage($("#koreanPassageNotice"), parts.size ? "지문에 포함된 한글 번역으로 문제를 만듭니다." : "한글 지문 목록을 불러오지 못했습니다.", "bad");
       }
+      setKoreanOrderEntries([...parts.values()]);
     }
 
     function normalizeWritingAnswer(value) {
@@ -2108,9 +1972,7 @@
       if (!meta) return;
 
       try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
+        const data = await readPassageSource(meta.path);
         const questions = (data.passages || []).flatMap((passage) => {
           const english = Array.isArray(passage.text) ? passage.text : [];
           const korean = Array.isArray(passage.koreanText) ? passage.koreanText : [];
@@ -2231,6 +2093,7 @@
     }
 
     async function submitWritingResult(result) {
+      if (window.englishAccount) return await window.englishAccount.flush() ? "Supabase에 저장했습니다." : "동기화에 실패했습니다.";
       const integration = googleIntegration.writing || {};
       const fields = integration.fields || {};
       const required = [fields.takenAt, fields.nickname, fields.grade, fields.textbook, fields.lesson, fields.part, fields.korean, fields.userAnswer, fields.answer];
@@ -2347,9 +2210,7 @@
       if (!nickname) return setMessage($("#writingPracticeFeedback"), "이름을 먼저 입력하세요.", "bad");
       if (!meta) return;
       try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
+        const data = await readPassageSource(meta.path);
         let questionNumber = 0;
         const questions = (data.passages || []).flatMap((passage) => {
           const english = Array.isArray(passage.text) ? passage.text : [];
@@ -2501,6 +2362,7 @@
     }
 
     async function submitWritingPracticeResult(result) {
+      if (window.englishAccount) return await window.englishAccount.flush() ? "Supabase에 저장했습니다." : "동기화에 실패했습니다.";
       const integration = googleIntegration.word || {}; const fields = integration.fields || {};
       const required = [fields.takenAt, fields.nickname, fields.book, fields.range, fields.score, fields.correct, fields.type, fields.question, fields.userAnswer, fields.answer];
       if (!integration.formAction || !required.every(Boolean)) return;
@@ -2523,9 +2385,7 @@
       }
       if (!meta) return;
       try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
+        const data = await readPassageSource(meta.path);
         const sentences = (data.passages || []).flatMap((passage) =>
           Array.isArray(passage.text) ? passage.text.map((sentence) => sentence.trim()).filter(Boolean) : []
         );
@@ -2647,6 +2507,7 @@
     }
 
     async function submitListeningResult(result) {
+      if (window.englishAccount) return await window.englishAccount.flush() ? "Supabase에 저장했습니다." : "동기화에 실패했습니다.";
       const wordIntegration = googleIntegration.word || {};
       const fields = wordIntegration.fields || {};
       const required = [fields.takenAt, fields.nickname, fields.book, fields.range, fields.score, fields.correct, fields.type, fields.question, fields.userAnswer, fields.answer];
@@ -2687,9 +2548,7 @@
       if (!nickname) return setMessage($("#listeningPracticeFeedback"), "이름을 먼저 입력하세요.", "bad");
       if (!meta) return;
       try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
+        const data = await readPassageSource(meta.path);
         const questions = (data.passages || []).flatMap((passage) => {
           const english = Array.isArray(passage.text) ? passage.text : [];
           const korean = Array.isArray(passage.koreanText) ? passage.koreanText : [];
@@ -2776,9 +2635,7 @@
       if (!nickname) return setMessage($("#listeningPractice3Feedback"), "이름을 먼저 입력하세요.", "bad");
       if (!meta) return;
       try {
-        const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("passage not found");
-        const data = await response.json();
+        const data = await readPassageSource(meta.path);
         let questionNumber = 0;
         const questions = (data.passages || []).flatMap((passage) => {
           const english = Array.isArray(passage.text) ? passage.text : [];
@@ -3349,82 +3206,71 @@
       $(ids.lesson).innerHTML = books.map((book) => `<option value="${book.index}">${escapeHtml(book.wordLesson)}</option>`).join("");
       $(ids.book).innerHTML = books.map((book) => `<option value="${book.index}">${escapeHtml(book.title)}</option>`).join("");
       $(ids.book).value = $(ids.lesson).value;
-      if (prefix === "wordPractice") loadSelectedPracticeWordBook();
-      else loadSelectedWordBook();
+      loadSelectedWordBook(prefix);
     }
 
     function selectWordLesson(prefix) {
       const ids = getWordSelectorIds(prefix);
       $(ids.book).value = $(ids.lesson).value;
-      if (prefix === "wordPractice") loadSelectedPracticeWordBook();
-      else loadSelectedWordBook();
+      loadSelectedWordBook(prefix);
+    }
+
+    function syncWordRangeControls(prefix) {
+      const practice = prefix === "wordPractice";
+      const words = practice ? currentPracticeWords : currentBookWords;
+      const inProgress = practice ? wordPracticeSession && wordPracticeSession.stage !== "complete" : wordSession;
+      const disabled = !words.length || Boolean(inProgress);
+      $(practice ? "#startWordPracticeBtn" : "#startWordBtn").disabled = disabled;
+      $("#" + prefix + "Start").disabled = disabled;
+      $("#" + prefix + "End").disabled = disabled;
     }
 
     async function loadWordBookManifest() {
       try {
-        const response = await fetch("words.json", { cache: "no-store" });
-        if (!response.ok) throw new Error("manifest not found");
-        wordBookManifest = await response.json();
+        const manifest = await readWordSource("words.json", JSON.parse);
+        wordBookManifest = manifest.map(getWordBookMeta);
       } catch {
-        wordBookManifest = fallbackWordBooks;
+        for (const prefix of ["word", "wordPractice"]) {
+          syncWordRangeControls(prefix);
+          setMessage($("#" + prefix + "Notice"), "단어장 목록을 열 수 없습니다. word-bundle.js가 있는지 확인하고 새로고침하세요.", "bad");
+        }
+        return;
       }
-      wordBookManifest = wordBookManifest.map(getWordBookMeta);
       renderWordBookSelectors("word");
       renderWordBookSelectors("wordPractice");
     }
 
-    async function loadSelectedWordBook() {
-      const book = wordBookManifest[Number($("#wordBookSelect").value)];
-      if (!book) return;
-      $("#wordBookPath").textContent = ["GitHub", "English-tests", ...book.path.split("/")].join("  /  ");
+    const bookRequests = { word: 0, wordPractice: 0 };
+    async function loadSelectedWordBook(prefix) {
+      const book = wordBookManifest[Number($(getWordSelectorIds(prefix).book).value)];
+      const request = ++bookRequests[prefix];
+      const start = $("#" + prefix + "Start");
+      const end = $("#" + prefix + "End");
+      const notice = $("#" + prefix + "Notice");
+      const practice = prefix === "wordPractice";
+      if (practice) currentPracticeWords = [];
+      else currentBookWords = [];
+      start.value = end.value = "";
+      syncWordRangeControls(prefix);
+      WordReviewUI.showBook();
+      if (!book) return setMessage(notice, "단어장을 선택하세요.");
+      setMessage(notice, book.title + " 단어장을 불러오는 중입니다.");
       try {
-        const response = await fetch(encodeURI(book.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("word book not found");
-        currentBookWords = parseWordBook(await response.text());
-        if (!currentBookWords.length) {
-          $("#wordStart").value = "";
-          $("#wordEnd").value = "";
-          setMessage($("#wordNotice"), `${book.title}: 단어 목록을 준비 중입니다.`);
-          return;
-        }
-        const min = currentBookWords[0].number;
-        const max = currentBookWords[currentBookWords.length - 1].number;
-        for (const id of ["#wordStart", "#wordEnd"]) {
-          $(id).min = min;
-          $(id).max = max;
-        }
-        $("#wordStart").value = min;
-        $("#wordEnd").value = max;
-        setMessage($("#wordNotice"), `${book.title}: ${currentBookWords.length}개 단어, 선택 가능 번호 ${min}~${max}`, "good");
+        const words = await readWordSource(book.path, parseWordBook);
+        if (request !== bookRequests[prefix]) return;
+        if (practice) currentPracticeWords = words;
+        else currentBookWords = words;
+        const min = words[0].number;
+        const max = words[words.length - 1].number;
+        start.min = end.min = min;
+        start.max = end.max = max;
+        start.value = min;
+        end.value = max;
+        syncWordRangeControls(prefix);
+        setMessage(notice, book.title + ": " + words.length + "개 단어, 선택 가능 번호 " + min + "~" + max, "good");
       } catch {
-        currentBookWords = [];
-        setMessage($("#wordNotice"), "단어장 파일을 불러오지 못했습니다. 로컬 서버로 실행 중인지 경로를 확인하세요.", "bad");
-      }
-    }
-
-    async function loadSelectedPracticeWordBook() {
-      const book = wordBookManifest[Number($("#wordPracticeBookSelect").value)];
-      if (!book) return;
-      $("#wordPracticeBookPath").textContent = ["GitHub", "English-tests", ...book.path.split("/")].join("  /  ");
-      try {
-        const response = await fetch(encodeURI(book.path), { cache: "no-store" });
-        if (!response.ok) throw new Error("word book not found");
-        currentPracticeWords = parseWordBook(await response.text());
-        if (!currentPracticeWords.length) throw new Error("empty word book");
-        const min = currentPracticeWords[0].number;
-        const max = currentPracticeWords[currentPracticeWords.length - 1].number;
-        for (const id of ["#wordPracticeStart", "#wordPracticeEnd"]) {
-          $(id).min = min;
-          $(id).max = max;
-        }
-        $("#wordPracticeStart").value = min;
-        $("#wordPracticeEnd").value = max;
-        setMessage($("#wordPracticeNotice"), `${book.title}: ${currentPracticeWords.length}개 단어, 선택 가능 번호 ${min}~${max}`, "good");
-      } catch {
-        currentPracticeWords = [];
-        $("#wordPracticeStart").value = "";
-        $("#wordPracticeEnd").value = "";
-        setMessage($("#wordPracticeNotice"), "단어장 파일을 불러오지 못했습니다.", "bad");
+        if (request !== bookRequests[prefix]) return;
+        setMessage(notice, book.title + " 단어장을 열 수 없습니다. 파일을 확인한 뒤 단어장을 다시 선택하세요.", "bad");
       }
     }
 
@@ -3441,36 +3287,53 @@
       }
       if (countReplay) wordPracticeSession.replays += 1;
       $("#wordPracticeReplayCount").textContent = `음성 ${wordPracticeSession.replays} / ${wordPracticeSession.replayLimit}`;
+      speakEnglishWord(word.en);
+    }
+
+    function speakEnglishWord(text) {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(word.en);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "en-US";
       utterance.rate = 0.82;
       window.speechSynthesis.speak(utterance);
     }
 
-    function startWordPractice() {
-      const name = $("#wordPracticeName").value.trim();
-      const start = Number($("#wordPracticeStart").value);
-      const end = Number($("#wordPracticeEnd").value);
-      const book = wordBookManifest[Number($("#wordPracticeBookSelect").value)];
-      const words = currentPracticeWords.filter((word) => word.number >= start && word.number <= end);
+    function readWordRange(prefix, words, book) {
+      if (!book || !words.length) return null; // Keep the loading or file error visible.
+      const notice = $("#" + prefix + "Notice");
+      const name = $(prefix === "word" ? "#studentName" : "#wordPracticeName").value.trim();
+      const start = Number($("#" + prefix + "Start").value);
+      const end = Number($("#" + prefix + "End").value);
+      const min = words[0].number, max = words[words.length - 1].number;
       if (!name) {
-        setMessage($("#wordPracticeNotice"), "이름을 먼저 입력하세요.", "bad");
-        return;
+        setMessage(notice, "이름을 먼저 입력하세요.", "bad");
+        return null;
       }
-      if (!Number.isInteger(start) || !Number.isInteger(end) || start > end) {
-        setMessage($("#wordPracticeNotice"), "시작 번호와 끝 번호를 올바르게 입력하세요.", "bad");
-        return;
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < min || end > max || start > end) {
+        setMessage(notice, book.title + "의 시작·끝 번호를 " + min + "~" + max + " 사이에서 순서대로 입력하세요.", "bad");
+        return null;
       }
-      if (!words.length) {
-        setMessage($("#wordPracticeNotice"), "입력한 번호 범위에 해당하는 단어가 없습니다.", "bad");
-        return;
+      const selected = words.filter(word => word.number >= start && word.number <= end);
+      if (!selected.length) {
+        setMessage(notice, book.title + "에 " + start + "~" + end + "번이 없습니다. 단어장 번호를 확인하세요.", "bad");
+        return null;
       }
+      return { name, start, end, selected };
+    }
+
+    function startWordPractice() {
+      if (wordPracticeSession && wordPracticeSession.stage !== "complete") return;
+      const book = wordBookManifest[Number($("#wordPracticeBookSelect").value)];
+      const range = readWordRange("wordPractice", currentPracticeWords, book);
+      if (!range) return;
+      const { name, start, end, selected: words } = range;
+      const skipSpelling = book?.category === "모의고사 단어" || /^\s*[012]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || "");
+      launchWordPractice(name, book?.title || "단어장", `${start}~${end}`, words, skipSpelling);
+    }
+
+    function launchWordPractice(name, book, range, words, skipSpelling, reviewQueues = null) {
       wordPracticeSession = {
-        name,
-        book: book?.title || "단어장",
-        skipSpelling: book?.category === "모의고사 단어" || /^\s*[01]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || ""),
-        range: `${start}~${end}`,
+        name, book, range, skipSpelling, reviewQueues,
         words,
         queue: words,
         stage: "learn",
@@ -3485,9 +3348,12 @@
         wrong: [],
         firstWrongAnswers: [],
         firstWrongKeys: new Set(),
+        passedKeys: new Set(),
         mastered: new Set()
       };
-      setMessage($("#wordPracticeNotice"), `${start}~${end}번, ${words.length}개 단어 연습을 시작했습니다.`, "good");
+      WordReviewUI.practiceControls(true);
+      setMessage($("#wordPracticeNotice"), (reviewQueues ? `${range} · ${words.length}문항` : `${range}번 · ${words.length}개 단어`) + " · 첫 답을 채점합니다. 한글 뜻은 오타가 의심될 때 한 번 수정할 수 있습니다.", "good");
+      if (reviewQueues) return beginPracticeQuiz(...reviewQueues.shift());
       renderWordPractice();
     }
 
@@ -3497,6 +3363,7 @@
       $("#wordPracticeAnswer").disabled = false;
       $("#wordPracticeAnswerBox").classList.add("hidden");
       $("#wordPracticeSoundBox").classList.add("hidden");
+      $("#wordPracticeChoices").classList.add("hidden");
       $("#revealWordPracticeBtn").classList.add("hidden");
       $("#showWordPracticeAnswerBtn").classList.add("hidden");
       $("#nextWordPracticeBtn").disabled = false;
@@ -3507,6 +3374,7 @@
       $("#wordPracticeProgress").textContent = `${session.index + 1} / ${total}`;
       session.answered = false;
       session.correction = false;
+      session.typoRetried = false;
       session.replays = 0;
 
       if (session.stage === "learn" || session.stage === "relearn") {
@@ -3530,23 +3398,45 @@
 
       $("#wordPracticeAnswerBox").classList.remove("hidden");
       $("#nextWordPracticeBtn").disabled = false;
-      if (session.stage === "meaning" || session.stage === "meaning-retest") {
+      if (word.type === WordReview.choice) {
+        $("#wordPracticeStage").textContent = "객관식";
+        $("#wordPracticeStageTitle").textContent = "뜻에 맞는 영어 단어 고르기";
+        $("#wordPracticeQuestion").innerHTML = `<p class="question-main">${escapeHtml(word.ko)}</p>`;
+        $("#wordPracticeAnswerBox").classList.add("hidden");
+        $("#nextWordPracticeBtn").disabled = true;
+        const choices = $("#wordPracticeChoices");
+        choices.replaceChildren();
+        choices.classList.remove("hidden");
+        for (const answer of shuffle(word.choices)) {
+          const button = document.createElement("button");
+          button.className = "choice";
+          button.textContent = answer;
+          button.onclick = () => {
+            choices.classList.add("hidden");
+            $("#nextWordPracticeBtn").disabled = false;
+            $("#wordPracticeAnswer").value = answer;
+            submitWordPracticeAnswer();
+          };
+          choices.append(button);
+        }
+        return setMessage($("#wordPracticeFeedback"), "보기에서 답을 선택하세요.");
+      } else if (session.stage === "meaning" || session.stage === "meaning-retest") {
         $("#wordPracticeStage").textContent = session.stage === "meaning" ? "2단계" : "2단계 · 재시험";
         $("#wordPracticeStageTitle").textContent = session.stage === "meaning" ? "2단계: 영어 → 한국어 뜻" : "2단계: 오답 단어 재시험";
-        $("#wordPracticeQuestion").innerHTML = `<h3>영어 단어의 뜻을 한글로 입력하세요.</h3><p class="question-main">${escapeHtml(word.en)}</p><p class="question-sub">틀린 단어는 정답을 한 번 따라 쓴 뒤, 현재 사이클이 끝나면 다시 시험합니다.</p>`;
+        $("#wordPracticeQuestion").innerHTML = `<h3>영어 단어의 뜻을 한글로 입력하세요.</h3><p class="question-main">${escapeHtml(word.en)}</p><p class="question-sub">틀린 단어는 한 번 따라 쓰고 마지막에 다시 풀어요.</p>`;
       } else if (session.stage === "spell" || session.stage === "spell-retest") {
         $("#wordPracticeStage").textContent = session.stage === "spell" ? "3단계" : "3단계 · 재시험";
         $("#wordPracticeStageTitle").textContent = session.stage === "spell" ? "3단계: 한국어 뜻 → 영어" : "3단계: 오답 단어 재시험";
-        $("#wordPracticeQuestion").innerHTML = `<h3>뜻에 맞는 영어 철자를 입력하세요.</h3><p class="question-main">${escapeHtml(word.ko)}</p><p class="question-sub">틀린 단어는 정답을 한 번 따라 쓴 뒤, 현재 사이클이 끝나면 다시 시험합니다.</p>`;
+        $("#wordPracticeQuestion").innerHTML = `<h3>뜻에 맞는 영어 철자를 입력하세요.</h3><p class="question-main">${escapeHtml(word.ko)}</p><p class="question-sub">틀린 단어는 한 번 따라 쓰고 마지막에 다시 풀어요.</p>`;
       } else if (session.stage === "sound") {
         $("#wordPracticeStage").textContent = "4단계";
         $("#wordPracticeStageTitle").textContent = "4단계: 음성을 듣고 영어 철자";
         $("#wordPracticeSoundBox").classList.remove("hidden");
         session.replayLimit = Math.max(1, 4 - session.soundAttempt);
-        $("#wordPracticeQuestion").innerHTML = `<h3>소리를 듣고 영어 철자를 입력하세요.</h3><p class="question-main">${escapeHtml(word.ko)}</p><p class="question-sub">틀린 단어는 정답을 한 번 따라 쓴 뒤, 현재 사이클이 끝나면 다시 시험합니다.</p>`;
+        $("#wordPracticeQuestion").innerHTML = `<h3>소리를 듣고 영어 철자를 입력하세요.</h3><p class="question-main">${escapeHtml(word.ko)}</p><p class="question-sub">틀린 단어는 한 번 따라 쓰고 마지막에 다시 풀어요.</p>`;
         speakPracticeWord();
       }
-      setMessage($("#wordPracticeFeedback"), "정답을 입력하고 Enter 또는 다음을 누르세요.");
+      setMessage($("#wordPracticeFeedback"), "답을 입력한 뒤 Enter 또는 ‘다음’을 눌러 보세요.");
       setTimeout(() => $("#wordPracticeAnswer").focus(), 0);
     }
 
@@ -3566,7 +3456,7 @@
       const word = session.queue[session.index];
       const expected = session.stage.startsWith("meaning") ? word.ko : word.en;
       const copyAnswer = wordPracticeCopyAnswer(expected) || expected;
-      setMessage($("#wordPracticeFeedback"), `정답은 “${copyAnswer}”입니다. 한 번 따라 쓰면 현재 사이클을 마친 뒤 다시 시험합니다.`, "bad");
+      setMessage($("#wordPracticeFeedback"), `보고 따라 써 보세요. “${copyAnswer}”`);
       $("#wordPracticeAnswer").focus();
     }
 
@@ -3591,52 +3481,58 @@
       const expected = session.stage.startsWith("meaning") ? word.ko : word.en;
       // 안내한 따라 쓰기 답안도 일반 문제와 재시험에서 동일하게 인정합니다.
       const copyAnswer = wordPracticeCopyAnswer(expected) || expected;
-      const isCorrect = answersMatch(value, expected) || answersMatch(value, copyAnswer);
+      const item = WordReview.practiceItem(word, session.stage, session.book);
+      const itemKey = WordReview.key(item);
+      let isCorrect = !session.correction && item.type === WordReview.choice
+        ? value === expected
+        : answersMatch(value, expected) || answersMatch(value, copyAnswer);
+      if (!isCorrect && item.type === WordReview.meaning && !session.correction) {
+        const grade = WordReview.grade({ ...item, userAnswer: value }, WordReviewUI.settings());
+        if (grade === "retry" && !session.typoRetried && /[가-힣]/.test(value)) {
+          session.typoRetried = true;
+          setMessage($("#wordPracticeFeedback"), "오타일 수 있어요. 채점 전에 한 번 더 입력해 보세요.", "retry");
+          $("#wordPracticeAnswer").select();
+          return;
+        }
+        isCorrect = grade === "correct";
+      }
 
       if (session.correction) {
-        if (!isCorrect) return setMessage($("#wordPracticeFeedback"), `정답 “${copyAnswer}”을 그대로 한 번 입력하세요.`, "bad");
+        if (!isCorrect) return setMessage($("#wordPracticeFeedback"), `조금 달라요. 다시 보고 써 보세요. “${copyAnswer}”`, "bad");
         session.correction = false;
         session.answered = true;
         $("#wordPracticeAnswer").disabled = true;
         $("#showWordPracticeAnswerBtn").classList.add("hidden");
-        setMessage($("#wordPracticeFeedback"), "정답을 따라 썼습니다. 다른 단어를 진행한 뒤, 사이클이 끝나면 이 단어를 다시 시험합니다.", "good");
+        setMessage($("#wordPracticeFeedback"), "잘 썼어요! 잠시 후엔 보지 않고 다시 풀어 봐요.", "good");
         return;
       }
 
       if (isCorrect) {
         session.correct += 1;
+        const repeated = session.firstWrongKeys.has(itemKey);
+        if (!repeated) session.passedKeys.add(itemKey);
         if (["spell", "spell-retest"].includes(session.stage)) session.mastered.add(word.number);
         session.answered = true;
         $("#wordPracticeAnswer").disabled = true;
-        setMessage($("#wordPracticeFeedback"), `정답입니다. ${expected}`, "good");
+        const praise = repeated ? "이번엔 맞았어요!" : session.typoRetried ? "잘 고쳤어요!" : "한 번에 맞혔어요!";
+        setMessage($("#wordPracticeFeedback"), `${praise} ${word.en} · ${word.ko}`, "good");
       } else {
         session.wrong.push(word);
-        const baseStage = session.stage.replace("-retest", "");
-        const firstWrongKey = `${baseStage}:${word.number}`;
-        if (!session.firstWrongKeys.has(firstWrongKey)) {
-          session.firstWrongKeys.add(firstWrongKey);
-          const stageLabels = {
-            meaning: "Word Practice · 2단계 영어→한국어",
-            spell: "Word Practice · 3단계 한국어→영어",
-            sound: "Word Practice · 4단계 Listening"
-          };
-          session.firstWrongAnswers.push({
-            type: stageLabels[baseStage],
-            question: baseStage === "meaning" ? word.en : baseStage === "sound" ? `음성 · ${word.ko}` : word.ko,
-            userAnswer: value,
-            answer: expected
-          });
+        if (!session.firstWrongKeys.has(itemKey)) {
+          session.firstWrongKeys.add(itemKey);
+          session.firstWrongAnswers.push({ ...item, userAnswer: value });
         }
         if (["sound", "meaning", "meaning-retest", "spell", "spell-retest"].includes(session.stage)) {
           session.correction = true;
+          $("#wordPracticeAnswerBox").classList.remove("hidden");
           $("#wordPracticeAnswer").value = "";
+          $("#wordPracticeAnswer").focus();
           $("#showWordPracticeAnswerBtn").classList.remove("hidden");
-          const copyAnswer = wordPracticeCopyAnswer(expected) || expected;
-          setMessage($("#wordPracticeFeedback"), `오답입니다. 정답은 “${copyAnswer}”입니다. 한 번 따라 쓰면 현재 사이클을 마친 뒤 다시 시험합니다.`, "bad");
+          setMessage($("#wordPracticeFeedback"), `정답은 “${copyAnswer}”! 한 번 따라 써 보세요.`, "bad");
         } else {
           session.answered = true;
           $("#wordPracticeAnswer").disabled = true;
-          setMessage($("#wordPracticeFeedback"), `오답입니다. 정답: ${expected}`, "bad");
+          setMessage($("#wordPracticeFeedback"), `정답은 “${expected}”입니다. 잠시 후 다시 풀어 봐요.`, "bad");
         }
       }
     }
@@ -3664,11 +3560,15 @@
 
     function finishPracticeStage() {
       const session = wordPracticeSession;
+      if (session.reviewQueues && !session.wrong.length) {
+        if (!session.reviewQueues.length) return finishWordPractice();
+        return beginPracticeQuiz(...session.reviewQueues.shift());
+      }
       if (session.stage === "meaning" || session.stage === "meaning-retest") {
         if (session.wrong.length) {
           const retryWords = [...new Map(session.wrong.map((word) => [word.number, word])).values()];
           beginPracticeQuiz("meaning-retest", retryWords);
-          setMessage($("#wordPracticeFeedback"), `2단계 사이클을 마쳤습니다. 틀린 ${retryWords.length}개 단어를 다시 시험합니다.`, "bad");
+          setMessage($("#wordPracticeFeedback"), `뜻을 다시 떠올려 볼까요? 틀린 ${retryWords.length}문항만 다시 풀어요.`);
           return;
         }
         if (session.skipSpelling) return finishWordPractice();
@@ -3678,7 +3578,7 @@
         if (session.wrong.length) {
           const retryWords = [...new Map(session.wrong.map((word) => [word.number, word])).values()];
           beginPracticeQuiz("spell-retest", retryWords);
-          setMessage($("#wordPracticeFeedback"), `3단계 사이클을 마쳤습니다. 틀린 ${retryWords.length}개 단어를 다시 시험합니다.`, "bad");
+          setMessage($("#wordPracticeFeedback"), `틀린 ${retryWords.length}문항만 다시 풀어요. 철자를 꼼꼼히 확인해 보세요.`);
           return;
         }
         if (session.skipSpelling) return finishWordPractice();
@@ -3689,7 +3589,7 @@
         if (session.wrong.length) {
           const retryWords = [...new Map(session.wrong.map((word) => [word.number, word])).values()];
           beginPracticeQuiz("spell-retest", retryWords);
-          setMessage($("#wordPracticeFeedback"), `재시험 사이클을 마쳤습니다. 다시 틀린 ${retryWords.length}개 단어를 또 시험합니다.`, "bad");
+          setMessage($("#wordPracticeFeedback"), `이제 ${retryWords.length}문항 남았어요. 천천히 다시 풀어 봐요.`);
           return;
         }
         if (session.skipSpelling) return finishWordPractice();
@@ -3701,7 +3601,7 @@
           const retryWords = [...new Map(session.wrong.map((word) => [word.number, word])).values()];
           session.soundAttempt += 1;
           beginPracticeQuiz("sound", retryWords);
-          setMessage($("#wordPracticeFeedback"), `사이클을 마쳤습니다. 틀린 ${retryWords.length}개 단어를 다시 시험합니다.`, "bad");
+          setMessage($("#wordPracticeFeedback"), `틀린 ${retryWords.length}문항만 다시 들어 볼게요. 소리에 집중해 보세요.`);
           return;
         }
         return finishWordPractice();
@@ -3712,40 +3612,46 @@
       const session = wordPracticeSession;
       if (!session || session.stage === "complete") return;
       session.stage = "complete";
-      const total = session.words.length * (session.skipSpelling ? 1 : 3);
+      const total = session.words.length * (session.reviewQueues || session.skipSpelling ? 1 : 3);
       const wrongCount = session.firstWrongAnswers.length;
       const correct = total - wrongCount;
       const score = Math.round((correct / total) * 100);
       const result = {
+        id: crypto.randomUUID(),
+        reviewOnly: Boolean(session.reviewQueues),
+        completedAt: Date.now(),
+        passedKeys: [...session.passedKeys],
         name: session.name,
         book: session.book,
         range: session.range,
-          total,
-          correct,
-          score,
-          mode: "Word Practice",
-          wrongAnswers: session.firstWrongAnswers,
+        total, correct, score,
+        mode: "Word Practice",
+        wrongAnswers: session.firstWrongAnswers,
         takenAt: new Date().toLocaleString("ko-KR")
       };
-      const stored = readJson(STORAGE.wordPracticeResults, []);
-      stored.unshift(result);
-      writeJson(STORAGE.wordPracticeResults, stored);
-      $("#wordPracticeQuestion").innerHTML = `<h3>Word Practice 완료</h3><p class="question-main">${score}점</p><p class="question-sub">${session.skipSpelling ? "영어→한국어 뜻 연습을 모두 마쳤습니다." : "영어→한국어, 한국어→영어, 듣기까지 모두 마쳤습니다."}</p>`;
+      if (window.englishAccount) window.englishAccount.write(STORAGE.wordPracticeResults, [result]);
+      else writeJson(STORAGE.wordPracticeResults, [result, ...readJson(STORAGE.wordPracticeResults, [])]);
+      session.resultId = result.id;
+      WordReviewUI.practiceControls(false);
+      WordReviewUI.refresh();
       $("#wordPracticeAnswerBox").classList.add("hidden");
       $("#wordPracticeSoundBox").classList.add("hidden");
       $("#nextWordPracticeBtn").disabled = true;
-      $("#wordPracticeProgress").textContent = `${session.queue.length} / ${session.queue.length}`;
+      $("#wordPracticeProgress").textContent = `${total} / ${total}`;
+      $("#wordPracticeStageTitle").textContent = session.reviewQueues ? "오답 연습" : "Word Practice";
       $("#wordPracticeStage").textContent = "완료";
-      setMessage($("#wordPracticeFeedback"), `모든 연습 단계를 완료했습니다. 최초 오답 ${wrongCount}개를 저장하고 전송 중입니다.`, "good");
+      setMessage($("#wordPracticeFeedback"), `끝까지 해냈어요! 연습 결과를 저장하고 있어요.`, "good");
       submitWordResult(result).then((status) => {
-        if (wordPracticeSession === session) setMessage($("#wordPracticeFeedback"), `최초 오답 ${wrongCount}개를 저장했습니다. ${status}`, "good");
+        if (wordPracticeSession === session) setMessage($("#wordPracticeFeedback"), status, status.includes("실패") ? "bad" : "good");
       });
     }
 
     function resetWordPractice() {
       wordPracticeSession = null;
+      WordReviewUI.practiceControls(false);
+      $("#wordPracticeChoices").classList.add("hidden");
       window.speechSynthesis?.cancel();
-      $("#wordPracticeQuestion").innerHTML = `<h3>단어 연습을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>`;
+      $("#wordPracticeQuestion").innerHTML = `<h3>단어 연습을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1·2단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>`;
       $("#wordPracticeAnswerBox").classList.add("hidden");
       $("#wordPracticeSoundBox").classList.add("hidden");
       $("#revealWordPracticeBtn").classList.add("hidden");
@@ -3765,7 +3671,6 @@
           main: word.en,
           sub: "",
           answer: word.ko,
-          answers: [word.ko, ...word.ko.split(/[,，/]/).map((item) => item.trim()).filter(Boolean)],
           mode: "short"
         };
       }
@@ -3792,24 +3697,12 @@
     }
 
     function startWordQuiz() {
-      const name = $("#studentName").value.trim();
-      const start = Number($("#wordStart").value);
-      const end = Number($("#wordEnd").value);
+      if (wordSession) return;
       const book = wordBookManifest[Number($("#wordBookSelect").value)];
-      if (!name) {
-        setMessage($("#wordNotice"), "이름을 먼저 입력하세요.", "bad");
-        return;
-      }
-      if (!Number.isInteger(start) || !Number.isInteger(end) || start > end) {
-        setMessage($("#wordNotice"), "시작 번호와 끝 번호를 올바르게 입력하세요.", "bad");
-        return;
-      }
-      const rangeWords = currentBookWords.filter((word) => word.number >= start && word.number <= end);
-      if (!rangeWords.length) {
-        setMessage($("#wordNotice"), "입력한 번호 범위에 해당하는 단어가 없습니다.", "bad");
-        return;
-      }
-      if (currentBookWords.length < 4) {
+      const range = readWordRange("word", currentBookWords, book);
+      if (!range) return;
+      const { name, start, end, selected: rangeWords } = range;
+      if (book?.category !== "교과서 단어" && currentBookWords.length < 4) {
         setMessage($("#wordNotice"), "객관식 문제를 만들려면 단어장에 단어가 4개 이상 필요합니다.", "bad");
         return;
       }
@@ -3828,7 +3721,15 @@
         answered: false
       };
       setMessage($("#wordNotice"), `${wordSession.book} ${wordSession.range}번: 총 ${wordSession.questions.length}문항을 시작했습니다.`, "good");
+      WordReviewUI.begin();
       renderWordQuestion();
+    }
+
+    function playTestSound() {
+      const question = wordSession?.questions[wordSession.index];
+      if (question?.typeLabel !== WordReview.sound) return;
+      if (window.speechSynthesis) speakEnglishWord(question.answer);
+      else setMessage($("#wordFeedback"), "이 브라우저에서는 음성 재생을 지원하지 않습니다.", "bad");
     }
 
     function renderWordQuestion() {
@@ -3844,6 +3745,7 @@
       }
       const question = wordSession.questions[wordSession.index];
       wordSession.answered = false;
+      wordSession.retried = false;
       $("#wordProgress").textContent = `${wordSession.index + 1} / ${wordSession.questions.length}`;
       $("#wordType").textContent = question.typeLabel;
       $("#wordNextBox").classList.remove("hidden");
@@ -3854,6 +3756,7 @@
         <p class="question-sub">${escapeHtml(question.sub)}</p>
       `;
       $("#shortAnswerBox").classList.toggle("hidden", question.mode !== "short");
+      if (question.mode === "short") $("#shortAnswer").focus({ preventScroll: true });
       if (question.mode === "choice") {
         question.choices.forEach((choice) => {
           const button = document.createElement("button");
@@ -3865,15 +3768,25 @@
         });
       }
       setMessage($("#wordFeedback"), "정답을 입력하거나 선택하세요.");
+      $("#wordTestSoundBox").classList.toggle("hidden", question.typeLabel !== WordReview.sound);
+      if (question.typeLabel === WordReview.sound) playTestSound();
     }
 
     function answerWord(value) {
       if (!wordSession || wordSession.answered) return;
       const question = wordSession.questions[wordSession.index];
-      const accepted = question.answers || [question.answer];
-      const isCorrect = accepted.some((answer) => answersMatch(value, answer));
+      const item = { book: question.book || wordSession.book, type: question.typeLabel,
+        question: question.main, userAnswer: value, answer: question.answer, choices: question.choices };
+      const grade = WordReview.grade(item, WordReviewUI.settings());
+      if (grade === "retry" && !wordSession.retried) {
+        wordSession.retried = true;
+        setMessage($("#wordFeedback"), "오타일 수 있어요. 채점 전에 한 번 더 입력해 보세요.", "retry");
+        $("#shortAnswer").select();
+        return;
+      }
+      const isCorrect = grade === "correct";
       if (isCorrect) wordSession.correct += 1;
-      wordSession.answers.push({ type: question.typeLabel, question: question.main, userAnswer: value, answer: question.answer, correct: isCorrect });
+      wordSession.answers.push({ ...item, correct: isCorrect });
       wordSession.answered = true;
       $("#shortAnswer").disabled = true;
       $("#nextWordBtn").disabled = false;
@@ -3882,7 +3795,10 @@
         if (normalizeAnswer(button.textContent) === normalizeAnswer(question.answer)) button.classList.add("correct");
         if (!isCorrect && normalizeAnswer(button.textContent) === normalizeAnswer(value)) button.classList.add("wrong");
       });
-      setMessage($("#wordFeedback"), isCorrect ? `정답입니다. 정답: ${question.answer}` : `오답입니다. 정답: ${question.answer}`, isCorrect ? "good" : "bad");
+      const pair = question.typeLabel === WordReview.meaning
+        ? `${question.main} · ${question.answer}` : `${question.answer} · ${question.main}`;
+      const praise = wordSession.retried ? "잘 고쳤어요!" : "맞았어요!";
+      setMessage($("#wordFeedback"), isCorrect ? `${praise} ${pair}` : `정답은 “${question.answer}”입니다. 오답노트에서 다시 풀어 봐요.`, isCorrect ? "good" : "bad");
     }
 
     function nextWordQuestion() {
@@ -3910,6 +3826,7 @@
     }
 
     async function submitWordResult(result) {
+      if (window.englishAccount) return await window.englishAccount.flush() ? "수고했어요! 결과를 내 학습 기록에 저장했어요." : "저장에 실패했어요. 내 학습 기록에서 다시 시도해 주세요.";
       const wordIntegration = googleIntegration.word || {};
       const fields = wordIntegration.fields || {};
       const requiredFields = [fields.takenAt, fields.nickname, fields.book, fields.range, fields.score, fields.correct, fields.type, fields.question, fields.userAnswer, fields.answer];
@@ -3946,8 +3863,11 @@
     function finishWordQuiz() {
       const total = wordSession.questions.length;
       const score = Math.round((wordSession.correct / total) * 100);
-      const results = readJson(STORAGE.results, []);
       const result = {
+        id: crypto.randomUUID(),
+        mode: wordSession.mode || "Word Test",
+        completedAt: Date.now(),
+        passedKeys: wordSession.answers.filter(answer => answer.correct).map(WordReview.key),
         name: wordSession.name,
         score,
         correct: wordSession.correct,
@@ -3957,22 +3877,29 @@
         wrongAnswers: wordSession.answers.filter((answer) => !answer.correct),
         takenAt: new Date().toLocaleString("ko-KR")
       };
-      results.unshift(result);
-      writeJson(STORAGE.results, results);
-      $("#wordQuestion").innerHTML = `<h3>시험 완료</h3><p class="question-main">${score}점</p><p class="question-sub">${escapeHtml(wordSession.name)}: ${wordSession.correct} / ${total}</p>`;
+      if (window.englishAccount) window.englishAccount.write(STORAGE.results, [result]);
+      else writeJson(STORAGE.results, [result, ...readJson(STORAGE.results, [])]);
       $("#choiceList").innerHTML = "";
       $("#shortAnswerBox").classList.add("hidden");
       $("#wordNextBox").classList.add("hidden");
       $("#wordProgress").textContent = `${total} / ${total}`;
-      $("#wordType").textContent = "완료";
-      setMessage($("#wordFeedback"), "결과를 저장하고 Google 설문지로 전송 중입니다.", "good");
+      $("#wordType").textContent = result.mode + " 완료";
+      $("#wordTestSoundBox").classList.add("hidden");
+      setMessage($("#wordFeedback"), "학습 결과를 저장하는 중입니다.", "good");
       wordSession = null;
+      WordReviewUI.finish(result);
       renderAdminData();
-      submitWordResult(result).then((status) => setMessage($("#wordFeedback"), `시험 결과를 저장했습니다. ${status}`, "good"));
+      submitWordResult(result).then(status => {
+        if (!wordSession && $("#wordNextBox").classList.contains("hidden")) {
+          setMessage($("#wordFeedback"), status, status.includes("실패") ? "bad" : "good");
+        }
+      });
     }
 
     function resetWordQuiz() {
       wordSession = null;
+      $("#wordTestSoundBox").classList.add("hidden");
+      WordReviewUI.reset();
       $("#wordQuestion").innerHTML = `<h3>단어 시험을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">범위 전체를 영어→한글 주관식으로 먼저 응시합니다. 한글→영어는 일반 단어장은 객관식, 교과서 단어는 주관식입니다.</p>`;
       $("#choiceList").innerHTML = "";
       $("#shortAnswerBox").classList.remove("hidden");
@@ -3983,114 +3910,72 @@
       setMessage($("#wordFeedback"), "아직 진행 중인 시험이 없습니다.");
     }
 
-    function adminLogin() {
-      if ($("#adminPassword").value.trim() !== localStorage.getItem(STORAGE.adminPassword)) {
-        setMessage($("#adminNotice"), "관리자 비밀번호가 맞지 않습니다.", "bad");
-        return;
-      }
-      adminUnlocked = true;
-      $("#adminPanel").classList.remove("hidden");
-      $("#adminDataPanel").classList.remove("hidden");
-      $("#adminState").textContent = "열림";
-      $("#studentPasswordInput").value = localStorage.getItem(STORAGE.studentPassword);
-      $("#adminPasswordInput").value = localStorage.getItem(STORAGE.adminPassword);
-      $("#passwordChangedAt").value = localStorage.getItem(STORAGE.passwordChangedAt);
-      setMessage($("#adminNotice"), "관리자 화면을 열었습니다.", "good");
-      renderAdminData();
-    }
-
     function renderAdminData() {
-      if (!adminUnlocked) return;
-      $("#dataStat").textContent = "시트 확인 중";
-      loadAdminSheetData();
-    }
-
-    async function loadAdminSheetData() {
-      if (!adminUnlocked) return;
-      $("#refreshAdminSheetBtn").disabled = true;
-      setMessage($("#adminSheetNotice"), "Google 스프레드시트 데이터를 불러오는 중입니다.");
-      try {
-        const today = new Date();
-        pruneLocalExamResults(today);
-        const { results, wrongAnswers, writingWrongAnswers: sharedWritingWrongAnswers, writingPracticeResults: sharedWritingPracticeResults, listeningWrongAnswers: sharedListeningWrongAnswers } = await fetchWordSheetData(today);
-        let writingWrongAnswers = sharedWritingWrongAnswers.length ? sharedWritingWrongAnswers : getLocalWritingWrongAnswers();
-        let writingSource = sharedWritingWrongAnswers.length ? "Google 스프레드시트의 Writing 기록" : "브라우저";
-        const listeningWrongAnswers = sharedListeningWrongAnswers.length ? sharedListeningWrongAnswers : getLocalListeningWrongAnswers();
-        const listeningSource = sharedListeningWrongAnswers.length ? "Google 스프레드시트" : "브라우저";
-        try {
-          writingWrongAnswers = await fetchWritingSheetData(today);
-          writingSource = "Writing 스프레드시트";
-        } catch {
-          // Writing Google 설정 전에는 별도 로컬 기록을 관리자 화면에 표시합니다.
-        }
-        const writingPracticeResults = sharedWritingPracticeResults.length ? sharedWritingPracticeResults : getLocalWritingPracticeResults();
-        $("#dataStat").textContent = `${results.length}결과`;
-        renderAdminDrilldown({ results, wrongAnswers, writingWrongAnswers, writingPracticeResults, listeningWrongAnswers });
-        setMessage($("#adminSheetNotice"), `단어 결과 ${results.length}개와 오답 ${wrongAnswers.length}개, ${writingSource} Writing 오답 ${writingWrongAnswers.length}개, ${listeningSource} Listening 오답 ${listeningWrongAnswers.length}개를 불러왔습니다.`, "good");
-      } catch {
-        $("#dataStat").textContent = "시트 오류";
-        const localWriting = getLocalWritingWrongAnswers();
-        const localListening = getLocalListeningWrongAnswers();
-        renderAdminDrilldown({ results: [], wrongAnswers: [], writingWrongAnswers: localWriting, writingPracticeResults: getLocalWritingPracticeResults(), listeningWrongAnswers: localListening });
-        setMessage($("#adminSheetNotice"), `단어 스프레드시트를 불러오지 못했습니다. Writing 로컬 오답 ${localWriting.length}개와 Listening 로컬 오답 ${localListening.length}개를 표시했습니다.`, "bad");
-      } finally {
-        $("#refreshAdminSheetBtn").disabled = false;
+      if (window.englishAccount) {
+        const words = WordReviewUI.results();
+        const results = words.map((result) => ({
+          ...result, nickname: result.name, correctText: result.correct + "/" + result.total
+        }));
+        renderAdminDrilldown({ results });
+        const admin = window.englishAccount.isAdmin();
+        $("#dataStat").textContent = admin ? "전체 기록" : "내 기록";
+        setMessage($("#adminSheetNotice"), admin ? "전체 학생의 학습 기록입니다." : "이 계정으로 저장한 학습 기록입니다.");
       }
     }
 
-    function renderAdminDrilldown({ results, wrongAnswers, writingWrongAnswers, writingPracticeResults, listeningWrongAnswers }) {
-      const attemptKey = (item) => `${item.nickname}\u0000${item.takenAt}`;
-      const wordWrongByAttempt = new Map();
-      wrongAnswers.forEach((answer) => {
-        const key = attemptKey(answer);
-        if (!wordWrongByAttempt.has(key)) wordWrongByAttempt.set(key, []);
-        wordWrongByAttempt.get(key).push(answer);
-      });
-
+    function renderAdminDrilldown({ results }) {
       const attempts = results.map((result) => {
-        const answers = wordWrongByAttempt.get(attemptKey(result)) || [];
+        const answers = result.wrongAnswers || [];
         const isPractice = result.mode === "Word Practice" || answers.some((answer) => String(answer.type).toLowerCase().includes("word practice"));
         return {
-          category: isPractice ? "Word Practice" : "Word",
+          category: isPractice ? "Word Practice" : result.mode === "오답 재시험" ? "Word 재시험" : "Word",
           nickname: result.nickname,
           takenAt: result.takenAt,
-          meta: [result.book, result.range, `${result.score}점`, result.correctText].filter(Boolean).join(" · "),
+          meta: [result.book, result.range, `${isPractice ? "첫 시도 " : ""}${result.score}점`, result.correctText,
+            result.credited ? `정답 인정 ${result.credited}건` : ""].filter(Boolean).join(" · "),
           headers: ["유형", "문항", "제출한 답", "실제 정답"],
-          rows: answers.map((answer) => [answer.type, answer.question, answer.userAnswer, answer.answer])
+          rows: answers.map((answer) => [answer.type, result.mode === "오답 재시험" || result.reviewOnly ? answer.book + " / " + answer.question : answer.question, answer.userAnswer, answer.answer])
         };
       });
 
-      const addGroupedAttempts = (items, category, headers, rowOf, metaOf) => {
-        const groups = new Map();
-        items.forEach((item) => {
-          const key = attemptKey(item);
-          if (!groups.has(key)) groups.set(key, []);
-          groups.get(key).push(item);
+      // Render one row per stored session, including perfect scores and attempts
+      // submitted in the same second. A wrong-answer list alone loses those cases.
+      function addPassageAttempt(result, category, headers, rows, status) {
+        attempts.push({
+          category, nickname: result.nickname || "이름 없음", takenAt: result.takenAt,
+          meta: [result.grade, result.textbook, result.lesson, result.part,
+            result.total ? result.total + "문항" : ""].filter(Boolean).join(" · "),
+          headers, rows, status
         });
-        groups.forEach((group) => attempts.push({
-          category,
-          nickname: group[0].nickname,
-          takenAt: group[0].takenAt,
-          meta: metaOf(group[0]),
-          headers,
-          rows: group.map(rowOf)
-        }));
-      };
-
-      const passageMeta = (item) => [item.grade, item.textbook, item.lesson, item.part].filter(Boolean).join(" · ");
-      addGroupedAttempts(writingWrongAnswers, "Writing", ["한글 문장", "제출한 답", "영어 정답"], (item) => [item.korean, item.userAnswer, item.answer], passageMeta);
-      addGroupedAttempts(writingPracticeResults, "Writing Practice", ["문장 번호", "정답 여부"], (item) => [item.questionNumber, item.correct ? "정답" : "오답"], passageMeta);
-      addGroupedAttempts(listeningWrongAnswers, "Listening", ["문장 번호", "제출한 답", "영어 정답"], (item) => [item.questionNumber, item.userAnswer, item.answer], passageMeta);
+      }
+      for (const result of readJson("exam.passageResults", [])) {
+        addPassageAttempt(result, result.mode === "한글 순서" ? "한글 순서" : "영어 순서",
+          ["제출한 순서", "정답 순서"], [[result.userAnswer, result.answer]], result.correct ? "정답" : "오답");
+      }
+      for (const result of readJson("exam.writingResults", [])) {
+        addPassageAttempt(result, "Writing", ["한글 문장", "제출한 답", "영어 정답"],
+          (result.wrongAnswers || []).map(item => [item.korean, item.userAnswer, item.answer]));
+      }
+      for (const result of readJson("exam.writingPracticeResults", [])) {
+        const answers = result.results || [];
+        addPassageAttempt(result, "Writing Practice", ["문장 번호", "첫 답안"],
+          answers.map(item => [item.questionNumber, item.correct ? "정답" : "오답"]),
+          "첫 정답 " + answers.filter(item => item.correct).length + "/" + answers.length);
+      }
+      for (const result of readJson("exam.listeningResults", [])) {
+        addPassageAttempt(result, result.mode || "Listening", ["문장 번호", "제출한 답", "영어 정답"],
+          (result.wrongAnswers || []).map(item => [item.questionNumber, item.userAnswer, item.answer]));
+      }
 
       readJson('exam.grammarResults', []).forEach((result) => attempts.push({
         category: 'Grammar', nickname: result.name, takenAt: result.takenAt,
-        meta: `${result.unit} · ${result.range || '전체 범위'} · ${result.score}점 · ${result.correct}/${result.total} · 재시험 ${result.retries}회 · 이 브라우저 기록`,
+        meta: `${result.unit} · ${result.range || '전체 범위'} · ${result.score}점 · ${result.correct}/${result.total} · 재시험 ${result.retries}회`,
         headers: ['단계', '현재형 / 예문', '틀린 항목', '내 답', '정답', '이유'],
         rows: result.wrongAnswers.map((answer) => [answer.stage, answer.present, answer.field, answer.userAnswer, answer.answer, answer.reason || ''])
       }));
       readJson('exam.definitionResults', []).forEach((result) => attempts.push({
         category: '영영풀이', nickname: result.name, takenAt: result.takenAt,
-        meta: `${result.unit} · ${result.completed ? '완료' : '진행 중'} · ${result.answered}/${result.total}문제 제출 · 정답 ${result.correct}개 · 이 브라우저 기록`,
+        meta: `${result.unit} · ${result.completed ? '완료' : '진행 중'} · ${result.answered}/${result.total}문제 제출 · 정답 ${result.correct}개`,
         headers: ['문항 번호', '영영풀이', '제출한 답', '정답'],
         rows: result.wrongAnswers.map(answer => [answer.number, answer.definition, answer.userAnswer, answer.answer])
       }));
@@ -4103,13 +3988,13 @@
       });
 
       const detail = (label, count, body, className = "") => `<details class="${className}"><summary><span>${escapeHtml(label)}</span><span class="drill-count">${escapeHtml(count)}</span></summary>${body}</details>`;
-      const categoryOrder = ["Word", "Word Practice", "영영풀이", "Grammar", "Writing", "Writing Practice", "Listening"];
+      const categoryOrder = ["Word", "Word 재시험", "Word Practice", "영영풀이", "Grammar", "영어 순서", "한글 순서", "Writing", "Writing Practice", "Listening", "Listening Practice (hard)", "Listening Practice (normal)"];
       const html = categoryOrder.filter((category) => categories.has(category)).map((category) => {
         const students = categories.get(category);
         const studentHtml = [...students.entries()].sort(([a], [b]) => a.localeCompare(b, "ko")).map(([nickname, studentAttempts]) => {
           const attemptHtml = studentAttempts.sort((a, b) => String(b.takenAt).localeCompare(String(a.takenAt))).map((attempt) => {
             const rows = attempt.rows.length ? table(attempt.headers, attempt.rows) : `<div class="notice good">오답이 없습니다.</div>`;
-            return detail(attempt.takenAt || "날짜 없음", attempt.rows.length ? `오답 ${attempt.rows.length}개` : "오답 없음", `<div class="admin-attempt-meta">${escapeHtml(attempt.meta || "상세 정보 없음")}</div><div class="admin-answer-list">${rows}</div>`, "admin-attempt");
+            return detail(attempt.takenAt || "날짜 없음", attempt.status || (attempt.rows.length ? `오답 ${attempt.rows.length}개` : "오답 없음"), `<div class="admin-attempt-meta">${escapeHtml(attempt.meta || "상세 정보 없음")}</div><div class="admin-answer-list">${rows}</div>`, "admin-attempt");
           }).join("");
           return detail(nickname || "이름 없음", `${studentAttempts.length}회 응시`, attemptHtml);
         }).join("");
@@ -4124,14 +4009,6 @@
       return `<table><thead><tr>${headers.map((head) => `<th>${escapeHtml(head)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
 
-    function savePasswords() {
-      localStorage.setItem(STORAGE.studentPassword, $("#studentPasswordInput").value.trim() || "english2026");
-      localStorage.setItem(STORAGE.adminPassword, $("#adminPasswordInput").value.trim() || "administer");
-      localStorage.setItem(STORAGE.passwordChangedAt, $("#passwordChangedAt").value || new Date().toISOString().slice(0, 10));
-      updatePasswordDue();
-      setMessage($("#adminWorkNotice"), "비밀번호를 저장했습니다. 변경일 기준 7일 뒤 다시 바꾸면 됩니다.", "good");
-    }
-
     function exportResults() {
       const results = readJson(STORAGE.results, []);
       const csv = ["takenAt,name,score,correct,total", ...results.map((r) => `"${r.takenAt}","${r.name}",${r.score},${r.correct},${r.total}`)].join("\n");
@@ -4144,29 +4021,119 @@
       URL.revokeObjectURL(url);
     }
 
-    initStorage();
-    updatePasswordDue();
+    WordReviewUI.init();
+    authenticate(account => account.restore());
     const setEnglishOrderEntries = createPassageQuiz("", "문장", async (meta) => {
-      const response = await fetch(encodeURI(meta.path), { cache: "no-store" });
-      if (!response.ok) throw new Error("passage not found");
-      const data = await response.json();
+      const data = await readPassageSource(meta.path);
       return (data.passages || []).flatMap((passage) => {
         const text = passage.orderChunks ?? passage.text;
         return Array.isArray(text) ? text.map((chunk) => chunk.trim()).filter(Boolean) : parseSentences(text || "");
       });
     });
-    const setKoreanOrderEntries = createPassageQuiz("korean", "조각", (meta) => meta.chunks.map((chunk) => chunk.trim()).filter(Boolean));
+    const setKoreanOrderEntries = createPassageQuiz("korean", "조각", async (meta) => {
+      const chunks = meta.chunks ?? (await readPassageSource(meta.path)).passages.flatMap(passage => passage.koreanText || []);
+      return chunks.map(chunk => chunk.trim()).filter(Boolean);
+    });
     loadManifest();
-    loadKoreanOrderManifest();
     loadWordBookManifest();
     resetWordQuiz();
     resetWordPractice();
 
-    $("#loginBtn").addEventListener("click", login);
-    $("#loginPassword").addEventListener("keydown", (event) => {
-      if (event.key === "Enter") login();
+    async function studentRequest(body) {
+      const account = window.englishAccount;
+      if (!account.isAdmin()) throw new Error("관리자 로그인이 필요합니다.");
+      const { data, error } = await account.client.functions.invoke("english-students", { body });
+      if (error?.context?.status === 409) throw new Error("이미 발급된 ID입니다. 다른 ID를 입력하세요.");
+      if (error) throw new Error("학생 정보를 처리하지 못했습니다. 연결과 관리자 로그인을 확인하세요.");
+      return data;
+    }
+
+    async function loadStudentRoster() {
+      try {
+        const { students } = await studentRequest({ action: "list" });
+        $("#studentCount").textContent = "학생 " + students.length + "명";
+        $("#studentRoster").innerHTML = students.length
+          ? table(["이름", "기록 식별번호", "등록일"], students.map(student => [
+              student.name, student.ref, new Date(student.created).toLocaleDateString("ko-KR")
+            ]))
+          : "등록된 학생이 없습니다.";
+      } catch (error) {
+        $("#studentRoster").textContent = error.message;
+      }
+    }
+
+    function generateStudentId() {
+      return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
+    }
+
+    $("#generateStudentId").addEventListener("click", () => {
+      $("#newStudentId").value = generateStudentId();
     });
-    $("#logoutBtn").addEventListener("click", () => $("#lockScreen").classList.remove("hidden"));
+    $("#issueStudentForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = $("#newStudentName").value.trim();
+      const id = $("#newStudentId").value.trim().toLowerCase() || generateStudentId();
+      if (!name || !/^[a-z0-9_-]{6,32}$/.test(id)) {
+        setMessage($("#issueNotice"), "학생 이름과 ID 형식을 확인하세요.", "bad");
+        return;
+      }
+      $("#newStudentId").value = id;
+      for (const control of form.elements) control.disabled = true;
+      setMessage($("#issueNotice"), "발급 중입니다.");
+      try {
+        await studentRequest({ action: "create", name, id });
+        form.reset();
+        $("#issuedStudentLabel").textContent = name + " 학생의 ID";
+        $("#issuedStudentId").value = id;
+        $("#issuedStudent").classList.remove("hidden");
+        setMessage($("#issueNotice"), "발급했습니다. ID는 목록에 표시되지 않으니 지금 복사해 학생에게 전달하세요.", "good");
+        await loadStudentRoster();
+      } catch (error) {
+        setMessage($("#issueNotice"), error.message, "bad");
+      } finally {
+        for (const control of form.elements) control.disabled = false;
+      }
+    });
+    $("#copyStudentId").addEventListener("click", async () => {
+      const field = $("#issuedStudentId");
+      try {
+        await navigator.clipboard.writeText(field.value);
+        setMessage($("#issueNotice"), "ID를 복사했습니다.", "good");
+      } catch {
+        field.select();
+        setMessage($("#issueNotice"), "선택된 ID를 직접 복사하세요.");
+      }
+    });
+    $("#closeStudentId").addEventListener("click", () => {
+      $("#issuedStudentId").value = "";
+      $("#issuedStudent").classList.add("hidden");
+      setMessage($("#issueNotice"), "");
+    });
+    $("#studentMode").addEventListener("click", () => selectLoginMode(false));
+    $("#adminMode").addEventListener("click", () => selectLoginMode(true));
+    $("#studentLoginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      authenticate(account => account.signIn($("#studentAccessId").value));
+    });
+    $("#adminLoginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      authenticate(account => account.signInAdmin($("#adminPassword").value));
+    });
+    $("#logoutBtn").addEventListener("click", async () => {
+      const account = window.englishAccount;
+      if (!account) {
+        $("#lockScreen").classList.remove("hidden");
+        return;
+      }
+      if (!await account.flush()) return;
+      const { error } = await account.client.auth.signOut({ scope: "local" });
+      if (error) {
+        $("#accountSyncStatus").textContent = error.message;
+        return;
+      }
+      location.reload();
+    });
     $$(".tab-btn").forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
     $("#reloadPassagesBtn").addEventListener("click", loadManifest);
     $("#koreanReloadPassagesBtn").addEventListener("click", loadKoreanOrderManifest);
@@ -4215,13 +4182,17 @@
     setupListeningPractice3DropZone($("#listeningPractice3Bank"), "bank");
     setupListeningPractice3DropZone($("#listeningPractice3Answer"), "answer");
     $("#startWordBtn").addEventListener("click", startWordQuiz);
+    $("#playWordTestBtn").addEventListener("click", playTestSound);
     $("#wordGradeSelect").addEventListener("change", () => renderWordTextbookOptions("word"));
     $("#wordTextbookSelect").addEventListener("change", () => renderWordLessonOptions("word"));
     $("#wordLessonSelect").addEventListener("change", () => selectWordLesson("word"));
     $("#resetWordBtn").addEventListener("click", resetWordQuiz);
     $("#nextWordBtn").addEventListener("click", nextWordQuestion);
     $("#shortAnswer").addEventListener("keydown", (event) => {
-      if (event.key === "Enter") nextWordQuestion();
+      if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229 && !event.repeat) {
+        event.preventDefault();
+        nextWordQuestion();
+      }
     });
     $("#wordPracticeGradeSelect").addEventListener("change", () => renderWordTextbookOptions("wordPractice"));
     $("#wordPracticeTextbookSelect").addEventListener("change", () => renderWordLessonOptions("wordPractice"));
@@ -4233,13 +4204,33 @@
     $("#showWordPracticeAnswerBtn").addEventListener("click", showWordPracticeAnswer);
     $("#nextWordPracticeBtn").addEventListener("click", advanceWordPractice);
     $("#wordPracticeAnswer").addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+      if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 || event.repeat) return;
       event.preventDefault();
       submitWordPracticeAnswer();
     });
-    $("#adminLoginBtn").addEventListener("click", adminLogin);
-    $("#refreshAdminSheetBtn").addEventListener("click", loadAdminSheetData);
-    $("#savePasswordsBtn").addEventListener("click", savePasswords);
+    $("#refreshAdminSheetBtn").addEventListener("click", async event => {
+      const account = window.englishAccount;
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        if (!account.isAdmin()) {
+          if (!await account.flush()) return;
+          await account.refreshWordRules();
+          WordReviewUI.refresh();
+          renderAdminData();
+          return;
+        }
+        if (await account.restore()) {
+          WordReviewUI.refresh();
+          renderAdminData();
+          await loadStudentRoster();
+        }
+      } catch {
+        setMessage($("#adminSheetNotice"), "기록을 다시 불러오지 못했습니다.", "bad");
+      } finally {
+        button.disabled = false;
+      }
+    });
   </script>
   <script src="grammar.js"></script>
   <script src="definitions.js"></script>

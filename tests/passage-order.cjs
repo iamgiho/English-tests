@@ -31,7 +31,12 @@ function getElementById(id) {
   return nodes.get(id);
 }
 
+const saved = new Map();
 const context = vm.createContext({
+  crypto: require('node:crypto').webcrypto,
+  STORAGE: { passageResults: 'exam.passageResults' },
+  readJson: (key, fallback) => saved.get(key) || fallback,
+  writeJson: (key, value) => saved.set(key, value),
   document: { getElementById },
   shuffle: (items) => [...items].reverse(),
   escapeHtml: (value) => String(value),
@@ -59,6 +64,9 @@ async function run() {
     assert.ok(list.innerHTML.includes('<span>' + first + '</span>'));
     assert.deepEqual(list.buttons.map((button) => button.dataset.passageLabel), ['A', 'B']);
     assert.equal(element('undoPassageBtn').disabled, true);
+    const count = saved.get('exam.passageResults')?.length || 0;
+    element('checkPassageBtn').click();
+    assert.equal(saved.get('exam.passageResults')?.length || 0, count);
     list.buttons[0].click();
     element('undoPassageBtn').click();
     assert.equal(element('undoPassageBtn').disabled, true);
@@ -66,13 +74,24 @@ async function run() {
     list.buttons[1].click();
     element('checkPassageBtn').click();
     assert.match(element('passageAnswer').innerHTML, /B → A/);
+    const attempt = saved.get('exam.passageResults')[0];
+    assert.equal(attempt.mode, prefix ? '한글 순서' : '영어 순서');
+    assert.equal(attempt.userAnswer, 'A → B');
+    assert.equal(attempt.answer, 'B → A');
+    assert.equal(attempt.correct, false);
     element('resetPassageOrderBtn').click();
     list.buttons[1].click();
     list.buttons[0].click();
     element('checkPassageBtn').click();
     assert.match(element('passageFeedback').textContent, /정답입니다/);
+    assert.equal(saved.get('exam.passageResults').length, count + 1);
     element('reshufflePassageBtn').click();
     assert.equal(element('checkPassageBtn').disabled, true);
+    list.buttons[1].click();
+    list.buttons[0].click();
+    element('checkPassageBtn').click();
+    assert.equal(saved.get('exam.passageResults').length, count + 2);
+    assert.equal(saved.get('exam.passageResults')[0].correct, true);
   }
   JSON.parse(fs.readFileSync(path.join(root, '영어 지문 DB', 'index.json'), 'utf8'));
   assert.ok(Array.isArray(JSON.parse(fs.readFileSync(path.join(root, 'korean-order.json'), 'utf8'))));

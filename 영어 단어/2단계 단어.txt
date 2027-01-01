@@ -1,0 +1,2100 @@
+1
+reason
+이유, 이성
+2
+recall
+기억해내다, 회수하다
+3
+recent
+최근의
+4
+recognize
+알아보다, 인정하다
+5
+reduce
+줄이다, 감소시키다
+6
+reform
+개선(하다), 개혁(하다)
+7
+refund
+환불(하다)
+8
+refuse
+거절하다
+9
+region
+지역
+10
+register
+등록하다
+11
+regular
+정기적인, 규칙적인
+12
+reject
+거절하다, 거부하다
+13
+related
+관계 있는
+14
+relative
+친척, 상대적인
+15
+relax
+긴장 풀다
+16
+relieve
+덜다, 안도하게 하다
+17
+remain
+남아 있다, 여전히 -이다
+18
+remind
+생각나게 하다, 상기시키다
+19
+remove
+제거하다, 치우다
+20
+renew
+갱신하다, 다시 시작하다
+21
+repair
+수리하다
+22
+replace
+교체하다
+23
+reply
+대답(하다), 답장(하다)
+24
+request
+요청(하다)
+25
+rescue
+구조(하다)
+26
+reserve
+예약하다, 남겨두다
+27
+resign
+사임하다
+28
+resource
+자원, 원천
+29
+respect
+존경(하다), 존중(하다)
+30
+response
+응답, 반응
+31
+restore
+회복하다, 복구하다
+32
+result
+결과
+33
+retire
+은퇴하다
+34
+review
+복습, 재검토(하다)
+35
+rough
+(표면이)거친, 대략적인
+36
+royal
+왕의, 왕실의
+37
+safety
+안전
+38
+scientific
+과학적인
+39
+secretary
+비서
+40
+secure
+안전한, 보안되는, 확보하다
+41
+seldom
+좀처럼 -않다
+42
+select
+선택하다
+43
+selfish
+이기적인
+44
+semester
+학기
+45
+sensitive
+민감한, 예민한, 세심한
+46
+sentence
+문장, 선고(하다)
+47
+settle
+정착하다, 해결하다
+48
+slight
+약간의
+49
+slope
+경사면, 비탈
+50
+sneeze
+재채기하다
+51
+society
+사회, 모임
+52
+solve
+풀다, 해결하다
+53
+spill
+엎지르다, 쏟다
+54
+spoil
+망치다, 버릇없게 만들다
+55
+spread
+퍼지다, 펴다
+56
+standard
+표준, 기준
+57
+stare
+응시하다
+58
+state
+상태, 진술하다
+59
+stem
+줄기
+60
+stick
+붙이다, 막대기
+61
+straight
+곧은, 일직선의, 똑바로, 곧바로
+62
+strength
+힘
+63
+succeed
+성공하다, 계승하다
+64
+suggest
+제안하다, 시사하다
+65
+suit
+적합하다,어울리다
+66
+sum
+합계, (- up) 요약하다
+67
+supply
+공급(하다)
+68
+suppose
+가정하다, 추측하다
+69
+survey
+조사(하다), 측량(하다)
+70
+swallow
+삼키다
+71
+swear
+맹세하다, 욕하다
+72
+tame
+길들이다
+73
+tease
+놀리다
+74
+temperature
+온도, 기온, 체온
+75
+tend to do
+하는 경향이 있다
+76
+tense
+긴장한, 긴박한, 팽팽한
+77
+term
+기간, 학기, 용어
+78
+threat
+협박, 위협
+79
+tidy
+잘 정돈된, 단정한
+80
+timid
+소심한, 용기와 확신이 없는
+81
+tool
+도구, 연장
+82
+tragedy
+비극
+83
+trail
+작은 길, 길게 난 흔적, 끌다
+84
+transfer
+이동(하다)
+85
+transport
+수송(하다), 운송(하다)
+86
+treasure
+보물
+87
+treatment
+처리, 치료
+88
+tribe
+부족, 종족
+89
+uneasy
+불안한, 불편한
+90
+unique
+독특한, 유일한
+91
+unite
+결합하다, 연합하다
+92
+unless
+-하지 않으면
+93
+upset
+속상하게 하다, 속상한
+94
+valuable
+가치 있는
+95
+vehicle
+탈 것, 차량
+96
+vet
+수의사
+97
+violent
+폭력적인
+98
+vital
+필수적인, 생명의
+99
+volunteer
+자원자, 자원하다
+100
+wage
+임금, 보수
+101
+wallet
+지갑
+102
+wander
+헤매다, 방황하다
+103
+weapon
+무기
+104
+whisper
+속삭이다, 속삭임
+105
+abandon
+버리다, 떠나다, 유기하다
+106
+accurate
+정확한
+107
+accuse
+비난하다, 고발하다
+108
+accustomed
+익숙한
+109
+acquire
+얻다, 획득하다
+110
+adapt
+적응하다, 조정하다
+111
+addicted
+중독된
+112
+adjust
+적응하다, (약간) 조정하다
+113
+adopt
+채택하다, 입양하다
+114
+advance
+진보(하다), 전진(하다)
+115
+affair
+일, 사건
+116
+afford
+-할 여유가 있다
+117
+alien
+외국인, 외계인, 이질적인
+118
+analysis
+분석
+119
+analyze
+분석하다
+120
+ancestor
+조상
+121
+ancient
+고대의
+122
+anniversary
+기념일
+123
+annual
+1년의, 해마다의
+124
+apparent
+명백한, 분명해 보이는
+125
+appetite
+식욕
+126
+apply
+바르다, 적용하다,지원하다
+127
+appreciate
+가치 인정하다, 감사하다
+128
+appropriate
+적절한
+129
+approve
+승인하다, (- of)찬성하다
+130
+architect
+건축가
+131
+architecture
+건축술, 건축학
+132
+arise
+발생하다
+133
+artificial
+인공적인
+134
+aspect
+부분, 측면, 양상
+135
+assign
+(책임, 임무를) 배정하다
+136
+associate
+연상하다, 관련시키다
+137
+assume
+추정하다
+138
+astronomy
+천문학
+139
+atmosphere
+분위기, 대기
+140
+attach
+붙이다, 첨부하다
+141
+attain
+달성하다, 이루다
+142
+attempt
+시도(하다)
+143
+award
+상(주다)
+144
+ban
+금지(하다)
+145
+be apt to do
+경향이 있다
+146
+betray
+배신[배반]하다, 기밀누설하다
+147
+biography
+전기
+148
+block
+덩어리, 막다
+149
+bond
+유대, 결속, 채권
+150
+burst
+터지다, 갑자기-하다
+151
+candidate
+후보자
+152
+capable
+할 수 있는, 유능한
+153
+chemical
+화학의, 화학물질
+154
+chore
+허드렛일, 지루한 일
+155
+circular
+원형의, 순환하는
+156
+circumstance
+환경, 분위기, 대기
+157
+civilize
+문명화하다, 교화하다
+158
+client
+고객
+159
+clone
+복제(하다)
+160
+colleague
+직장동료
+161
+commercial
+상업적인, 광고
+162
+companion
+동반자, (마음맞는) 친구
+163
+compassion
+연민, 동정심
+164
+compete
+경쟁하다
+165
+competition
+경쟁, 대회
+166
+complex
+복잡한, 신경증
+167
+complicated
+복잡한
+168
+compose
+구성하다, 작곡하다, 작문하다
+169
+concentrate
+집중하다
+170
+concern
+걱정, 관심
+171
+conclude
+결론 내리다
+172
+concrete
+구체적인
+173
+conduct
+지휘하다, 이끌다
+174
+confess
+고백하다
+175
+confident
+자신 있는, 확신하는
+176
+confirm
+확인하다, 확증하다
+177
+conflict
+갈등, 충돌
+178
+confront
+직면하다, 맞서다
+179
+confused
+혼란스러운, 혼동되는
+180
+conscious
+알고 있는, 의식 있는
+181
+conserve
+보존하다
+182
+consider
+고려하다, 여기다
+183
+consist of
+구성되다
+184
+constant
+끊임없는
+185
+construct
+건설하다, 구성하다
+186
+contemporary
+동시대의, 현대의
+187
+content
+내용, 만족하는
+188
+continent
+대륙
+189
+contract
+계약(하다), 수축하다
+190
+contrary
+반대(의)
+191
+contrast
+대조(하다)
+192
+convey
+운반하다, 전달하다
+193
+cooperate
+협력하다
+194
+criminal
+범죄의, 범죄자
+195
+cultivate
+경작하다, 재배하다
+196
+current
+현재의, 흐름
+197
+customs
+세관, 관세
+198
+deal with
+다루다, 처리하다
+199
+declare
+선언하다
+200
+decline
+감소(하다), 거절(하다)
+201
+defeat
+패배(시키다)
+202
+defect
+결점, 약점
+203
+defense
+방어
+204
+define
+정의하다
+205
+democracy
+민주주의
+206
+depart
+출발하다
+207
+descend
+내려가다
+208
+deserve
+가치가 있다, 그럴만하다
+209
+despair
+절망
+210
+detect
+찾아내다, 탐지하다
+211
+determine
+결정하다, 결심하다
+212
+devote
+바치다, 헌신하다, 전념하다
+213
+digest
+소화하다
+214
+direct
+직접적인, 지시하다
+215
+direction
+방향
+216
+display
+전시하다, 보여주다
+217
+dispute
+논쟁하다
+218
+disturb
+방해하다, 폐 끼치다
+219
+diversity
+다양성
+220
+divorce
+이혼(하다)
+221
+drain
+배수하다
+222
+drought
+가뭄
+223
+eager
+갈망하는
+224
+effective
+효과적인
+225
+efficient
+효율적인
+226
+effort
+노력
+227
+element
+요소, 성분
+228
+elementary
+초등의, 기초적인
+229
+emergency
+비상(사태)
+230
+emphasize
+강조하다
+231
+endure
+참다, 견디다
+232
+enormous
+거대한, 엄청난
+233
+equipment
+장비, 설비
+234
+essential
+필수적인
+235
+establish
+설립하다, 확립하다
+236
+esteem
+존중(하다)
+237
+estimate
+견적(하다), 추정(하다)
+238
+ethical
+윤리적인
+239
+evaluate
+평가하다
+240
+evidence
+증거
+241
+exclaim
+외치다, 소리치다
+242
+exclude
+제외하다
+243
+exotic
+이국적인
+244
+extraordinary
+비상한, 색다른
+245
+extreme
+극도의, 극단적인
+246
+fade
+차츰 사라지다, 희미해지다
+247
+fake
+가짜의, 위조의
+248
+faucet
+수도꼭지
+249
+figure
+모양, 수치, 인물
+250
+fluent
+유창한
+251
+fossil
+화석
+252
+found
+설립하다, 기반을 만들다
+253
+fragile
+잘 깨지는
+254
+fulfill
+성취하다, 완수하다
+255
+funeral
+장례(식)
+256
+gender
+성, 성별
+257
+genuine
+진짜의
+258
+geography
+지리(학)
+259
+glance
+흘끗 보다
+260
+grain
+곡물, 낟알
+261
+grasp
+꽉 쥐다, 완전 이해하다
+262
+grave
+무덤, 중대한
+263
+greedy
+탐욕스러운
+264
+grind
+빻다, 갈다
+265
+groan
+신음하다
+266
+guarantee
+보증(하다)
+267
+guilty
+유죄의
+268
+handicapped
+장애가 있는
+269
+harsh
+가혹한
+270
+hasty
+서두르는, 성급한
+271
+hostile
+적대적인
+272
+identical
+똑같은
+273
+ignorant
+무식한, 무지한
+274
+illegal
+불법의
+275
+illusion
+환상, 착각
+276
+imaginary
+상상의
+277
+imitate
+흉내 내다
+278
+imply
+내포하다, 암시하다
+279
+include
+포함하다
+280
+incredible
+믿을 수 없는
+281
+independent (of)
+(-로부터) 독립한
+282
+indifferent
+무관심한
+283
+infant
+유아
+284
+infect
+감염시키다
+285
+influence
+영향(주다)
+286
+inject
+주사하다, 주입하다
+287
+inspect
+조사하다
+288
+instinct
+본능
+289
+instrument
+도구, 악기
+290
+intelligent
+지능이 있는, 총명한
+291
+intense
+강렬한
+292
+intention
+의도
+293
+interact
+상호작용하다
+294
+interfere
+간섭하다, 개입하다
+295
+interrupt
+방해하다, 중단시키다
+296
+invade
+침입하다
+297
+invest
+투자하다
+298
+involved
+관련된, 포함된
+299
+irritated
+짜증난
+300
+journal
+전문잡지, 일기
+301
+justify
+정당화하다
+302
+lack
+부족(하다)
+303
+launch
+시작하다, 착수하다, 진수하다
+304
+layer
+층, 겹
+305
+license
+면허,허가
+306
+liquid
+액체
+307
+literature
+문학, 문헌
+308
+logic
+논리
+309
+loyal
+충성스러운
+310
+maintain
+유지하다, 주장하다
+311
+mature
+성숙한
+312
+mend
+수선하다, 개선하다
+313
+merchant
+상인
+314
+merely
+단지, 그저
+315
+military
+군대의
+316
+minister
+장관, 목사
+317
+moderate
+적당한
+318
+monotonous
+단조로운, 지루한
+319
+moral
+도덕적인
+320
+motivate
+동기 유발하다
+321
+necessary
+필요한
+322
+neglect
+무시하다, 태만하다
+323
+noble
+고상한, 귀족의
+324
+notion
+개념, 관념
+325
+nuclear
+핵의, 핵무기
+326
+object
+물체,목표, 반대하다
+327
+observe
+관찰하다
+328
+obtain
+얻다, 획득하다
+329
+obvious
+명백한
+330
+occasional
+가끔의
+331
+occupy
+차지하다
+332
+offend
+불쾌하게하다
+333
+omit
+생략하다
+334
+oppose
+반대하다
+335
+organization
+단체, 기관
+336
+outstanding
+뛰어난, 우수한
+337
+overlook
+간과하다, 눈감아주다
+338
+oxygen
+산소
+339
+participate in
+참가하다
+340
+performance
+실행,연주,공연
+341
+perish
+소멸하다, 죽다
+342
+permanent
+영구적인, 지속적인
+343
+persuade
+설득하다
+344
+phase
+단계, 국면
+345
+phenomenon
+현상
+346
+philosophy
+철학
+347
+political
+정치적인
+348
+portable
+휴대용의
+349
+portray
+묘사하다, 그리다
+350
+postpone
+연기하다, 미루다
+351
+potential
+잠재성(있는)
+352
+predator
+포식자
+353
+predict
+예언하다, 예측하다
+354
+prejudice
+선입견, 편견
+355
+prescription
+처방, 처방전
+356
+preserve
+보존하다
+357
+pretend
+-인 체하다, 가장하다
+358
+prey
+먹이
+359
+productive
+생산성 있는
+360
+progress
+진보(하다), 전진(하다)
+361
+prohibit
+금지하다
+362
+proof
+증거
+363
+property
+재산, 특성
+364
+prospect
+전망, 기대
+365
+prosper
+번영하다
+366
+protest
+항의(하다)
+367
+psychology
+심리학
+368
+publish
+출판하다
+369
+purchase
+구입(하다)
+370
+purify
+정화하다, 순화하다
+371
+rational
+합리적인, 이성적인
+372
+realism
+현실주의
+373
+reasonable
+합리적인
+374
+receipt
+영수증
+375
+recommend
+추천하다
+376
+refer to
+언급하다, 참고하다
+377
+refine
+정제하다, 다듬다
+378
+reflect
+반사하다, 반영하다
+379
+refuge
+피난처
+380
+regard A as B
+여기다, 간주하다
+381
+release
+풀어주다
+382
+religion
+종교
+383
+religious
+종교의, 신앙심 깊은
+384
+remote
+원격의, 먼
+385
+represent
+나타내다, 대표하다
+386
+require
+요구하다, 필요로하다
+387
+resemble
+닮다
+388
+resident
+거주자
+389
+responsible
+책임 있는
+390
+resume
+다시 시작하다, 이력서
+391
+revenge
+복수(하다)
+392
+reverse
+뒤집다, 거꾸로 된
+393
+reward
+보상(하다), 보답(하다)
+394
+robbery
+강도질
+395
+routine
+일과, 일상
+396
+rural
+시골의
+397
+sacrifice
+희생(하다)
+398
+satisfied
+만족하는
+399
+scale
+규모, 저울, 비늘
+400
+sculpture
+조각(품)
+401
+seize
+꽉 잡다, 쥐다
+402
+sentiment
+감정,정서
+403
+separate
+분리하다, 분리된
+404
+shelter
+피난처, 은신처
+405
+shift
+변경, 교대, 옮기다
+406
+shortage
+부족, 결핍
+407
+similar
+유사한, 비슷한
+408
+slavery
+노예제도, 노예신분
+409
+soak
+(액체에) 담그다, 담기다, 적시다
+410
+solar
+태양의
+411
+solid
+고체
+412
+solution
+해결(책), 답
+413
+sow
+씨를 뿌리다
+414
+species
+(생물)종
+415
+specific
+구체적인
+416
+sphere
+구형, 구체
+417
+spiritual
+영적인, 정신의, 종교적인
+418
+spit
+침(뱉다)
+419
+split
+쪼개다
+420
+spouse
+배우자
+421
+stable
+안정된
+422
+starve
+굶주리다, 굶어 죽다
+423
+status
+지위, 신분
+424
+steady
+꾸준한, 안정된
+425
+stomach
+위, 배
+426
+strict
+엄격한
+427
+string
+끈, 줄
+428
+structure
+구조, 조직
+429
+substance
+물질, 본질
+430
+subtle
+미묘한
+431
+suburb
+교외,도시주변
+432
+sue
+소송하다, 고소하다
+433
+summarize
+요약하다
+434
+superstition
+미신
+435
+suspect
+의심하다, 용의자
+436
+sympathy
+동정, 공감
+437
+symptom
+증상
+438
+tear
+찢다
+439
+temper
+(화 잘내는)성질, 기질
+440
+temporary
+일시적인, 임시의
+441
+temptation
+유혹
+442
+thread
+실, 실꿰다
+443
+threaten
+협박하다, 위협하다
+444
+tolerate
+참다, 관용하다
+445
+trace
+흔적, 추적하다
+446
+transform
+변형시키다
+447
+transmit
+전송하다
+448
+tremble
+떨다, 떨리다
+449
+trivial
+사소한
+450
+undergo
+겪다, 경험하다
+451
+urban
+도시의
+452
+urge
+충동, 강하게 권하다
+453
+vacant
+빈, 공석의
+454
+vanish
+사라지다
+455
+victim
+희생자
+456
+vivid
+생생한, 선명한
+457
+vow
+서약(하다), 맹세(하다)
+458
+welfare
+복지, 수당, 개인행복
+459
+wreck
+난파(선),잔해, 난파시키다
+460
+yearn
+갈망하다
+461
+absolute
+절대적인
+462
+absorb
+흡수하다, 몰입시키다
+463
+abstract
+추상적인
+464
+accompany
+동반하다
+465
+acknowledge
+인정하다
+466
+adequate
+적당한
+467
+adolescent
+청소년
+468
+adversity
+역경, 고난
+469
+aggressive
+공격적인, 난폭한
+470
+alter
+바꾸다, 변경하다
+471
+alternative
+대안(의)
+472
+anticipate
+예상하다, 기대하다
+473
+antique
+골동품
+474
+approach
+다가가다
+475
+ascend
+올라가다
+476
+assess
+평가하다
+477
+asset
+자산, 재산
+478
+assure
+보장하다, 확실하게 하다
+479
+astonish
+깜짝 놀라게 하다
+480
+authority
+권위, 권력
+481
+beneficial
+유익한, 유리한
+482
+budget
+예산
+483
+caution
+조심, 경고
+484
+cease
+중단되다, 중단시키다
+485
+censor
+검열관, 검열하다
+486
+charity
+자선(단체)
+487
+clarify
+명확하게 하다
+488
+classify
+분류하다
+489
+collapse
+붕괴(하다), 기절(하다)
+490
+collide
+충돌하다
+491
+colony
+식민지, 집단 거주지
+492
+committee
+위원회
+493
+compress
+압축하다
+494
+compromise
+타협(하다), 절충(하다)
+495
+conceal
+숨기다
+496
+conceive
+상상하다, 임신하다
+497
+conquer
+정복하다
+498
+conscience
+양심
+499
+consent
+동의(하다)
+500
+consequence
+결과
+501
+consistent
+일관된
+502
+contaminate
+오염시키다
+503
+contribute
+공헌하다, 기여하다, 기부하다
+504
+convention
+관습,인습, 집회
+505
+convince
+확신시키다, 설득하다
+506
+corrupt
+부패한, 타락시키다
+507
+criticize
+비판하다
+508
+crucial
+결정적인, 중대한
+509
+cynical
+냉소적인
+510
+deceive
+속이다
+511
+definition
+정의, 규정
+512
+delicate
+섬세한, 미묘한
+513
+demonstrate
+보여주다, 입증하다
+514
+depict
+묘사하다
+515
+desirable
+바람직한, 가치있는
+516
+despise
+경멸하다
+517
+dignity
+위엄, 존엄성, 품위
+518
+discipline
+훈육(하다), 절제(하다)
+519
+dismiss
+묵살하다, 해고하다
+520
+dispose of
+버리다, 처리하다
+521
+distinguish
+구별하다
+522
+distract
+주의를 흐트러뜨리다
+523
+domestic
+국내의, 가정내의
+524
+dominate
+지배하다
+525
+due
+할 때가 된, -할 예정인
+526
+ecology
+생태학
+527
+embrace
+포옹하다, 받아들이다
+528
+emerge
+나오다, 나타나다
+529
+enclose
+동봉하다, 둘러싸다
+530
+encounter
+우연히 마주치다
+531
+engage
+종사하다, 고용하다
+532
+enroll
+등록하다
+533
+entitle
+자격이나 권리를 주다
+534
+exaggerate
+과장하다
+535
+excessive
+과도한
+536
+exhibition
+전시, 전시회
+537
+expand
+확장하다, 팽창하다
+538
+explode
+폭발하다
+539
+extend
+확장하다, 연장하다
+540
+extent
+범위, 정도
+541
+extinct
+멸종된
+542
+famine
+기근
+543
+fate
+운명
+544
+fatigue
+피로감
+545
+feature
+특징
+546
+fertile
+비옥한
+547
+finance
+금융, 재정
+548
+flexible
+융통성 있는, 구부리기 쉬운
+549
+fluid
+액체, 유동체
+550
+generate
+발생시키다
+551
+get rid of
+제거하다
+552
+gradual
+점차적인
+553
+gravity
+중력
+554
+grieve
+애도하다
+555
+hardship
+고난,고생
+556
+hazard
+위험, 위험요소
+557
+heritage
+(국가,사회의) 유산, 전통문화
+558
+humble
+겸손한, 비천한
+559
+illiterate
+문맹의
+560
+illustrate
+설명하다, 예증하다
+561
+immigrate
+이민 오다
+562
+immune
+면역의
+563
+ingredient
+요리재료, 구성성분
+564
+inherit
+상속받다
+565
+initial
+초기의, 시작의, 이니셜
+566
+innovate
+혁신하다
+567
+inquire
+문의하다
+568
+institute
+기관, 협회
+569
+intellectual
+지적인, 지식인
+570
+interpret
+해석하다
+571
+intuition
+직관, 직감
+572
+investigate
+조사하다
+573
+isolate
+격리시키다, 고립시키다
+574
+lean
+기대다, 기울이다
+575
+liberty
+자유
+576
+magnify
+확대하다
+577
+manual
+손의,수동의, 설명서
+578
+mechanic
+기계공, 수리공
+579
+modify
+수정하다
+580
+mutual
+상호간의
+581
+negotiate
+협상하다
+582
+neutral
+중립의
+583
+nevertheless
+그럼에도 불구하고
+584
+notable
+주목할만한
+585
+nourish
+영양분을 주다, 육성하다
+586
+nutrition
+영양
+587
+objective
+객관적인, 목표
+588
+obligation
+의무
+589
+obstacle
+장애, 방해물
+590
+opponent
+적수, 반대자
+591
+optimistic
+낙관적인
+592
+partial
+부분적인, 편파적인
+593
+perceive
+지각하다, 인지하다
+594
+persist
+고집하다, 지속하다
+595
+pessimistic
+비관적인
+596
+preface
+서문
+597
+principal
+주요한, 장, 교장
+598
+principle
+원리, 원칙
+599
+privilege
+특혜, 특권
+600
+proclaim
+선언하다, 공포하다
+601
+prolong
+연장하다
+602
+prominent
+저명한, 눈에 잘 띄는
+603
+promote
+촉진하다, 승진시키다
+604
+punctual
+시간을 잘 지키는
+605
+quality
+질
+606
+quantity
+양
+607
+radical
+근본적인, 급진적인, 과격한
+608
+rebel
+반항하다, 반역자
+609
+regulation
+규제
+610
+reign
+(국왕이) 통치하다
+611
+relevant
+관련 있는
+612
+reliable
+믿을 수 있는
+613
+remark
+말, 논평(하다)
+614
+reputation
+명성, 평판
+615
+resent
+분개하다, 노하다
+616
+resist
+저항하다
+617
+resolve
+해결하다, 결심하다
+618
+restrict
+제한하다
+619
+reveal
+누설하다, 밝히다
+620
+revise
+수정하다, 개정하다
+621
+ritual
+의식, 의례
+622
+sacred
+신성한
+623
+satisfactory
+만족스러운
+624
+scatter
+흩뿌리다, 흩어지다
+625
+seal
+봉인(하다)
+626
+sensible
+분별 있는, 현명한
+627
+shrink
+줄(이)다, 오그라들다
+628
+simultaneous
+동시의
+629
+skeptical
+회의적인
+630
+statistics
+통계, 통계치, 통계학
+631
+stimulate
+자극하다
+632
+stir
+휘젓다
+633
+strategy
+전략
+634
+struggle
+애쓰다, 싸우다, 투쟁, 애씀
+635
+stubborn
+완고한
+636
+submit
+제출하다, 굴복하다
+637
+subscribe
+구독하다
+638
+substitute
+대신하다
+639
+sufficient
+충분한
+640
+suicide
+자살
+641
+superficial
+피상적인, 표면적인
+642
+supervise
+감독하다, 관리하다
+643
+suppress
+진압하다, 억누르다
+644
+surgery
+외과수술
+645
+surpass
+능가하다
+646
+translate
+번역하다
+647
+trigger
+방아쇠, 촉발하다
+648
+undertake
+떠맡다, 책임지다
+649
+utilize
+활용하다, 이용하다
+650
+vague
+애매한, 막연한
+651
+valid
+유효한, 타당한
+652
+vertical
+수직의
+653
+virtue
+미덕, 장점
+654
+weird
+이상한, 수상한
+655
+withdraw
+물러나다, 인출하다
+656
+wound
+상처(입히다)
+657
+yield
+산출(하다), 항복(하다)
+658
+abolish
+폐지하다
+659
+aptitude
+적성
+660
+awkward
+어색한
+661
+barrier
+장벽, 장애물
+662
+bias
+편견, 편향
+663
+confine
+한정하다, 가두다
+664
+context
+문맥, 상황
+665
+contradict
+반박하다,모순되다
+666
+controversial
+논란의 여지가 있는
+667
+convert
+변화[전환]시키다
+668
+dedicate
+헌신하다
+669
+deposit
+퇴적시키다, 예금하다
+670
+deprive
+빼앗다, 박탈하다
+671
+diminish
+줄이다, 줄다
+672
+discharge
+해임하다,내보내다,방출하다
+673
+discriminate
+차별하다, 식별하다
+674
+distort
+왜곡하다
+675
+distress
+고민, 곤란
+676
+distribute
+분배하다, 배분하다
+677
+eliminate
+제거하다, 탈락시키다
+678
+enhance
+향상시키다
+679
+enthusiasm
+열정,열광
+680
+evolution
+진화, 발전
+681
+expire
+만료되다, 끝나다
+682
+exploit
+착취하다
+683
+fundamental
+근본적인
+684
+hospitable
+환대하는, 친절한
+685
+impose
+(세금,의무 등)부과하다
+686
+inclined
+하고 싶어하는, 경향있는
+687
+induce
+유발하다, 유도하다
+688
+infer
+추론하다
+689
+infinite
+무한한
+690
+inhabit
+살다, 서식하다
+691
+literal
+문자 그대로의
+692
+monarch
+군주
+693
+overwhelm
+압도하다
+694
+real estate
+부동산
+695
+reinforce
+강화하다, 보강하다
+696
+render
+(어떤 상황이 되게) 만들다
+697
+retain
+보유하다, 기억하다
+698
+revolution
+혁명
+699
+sustain
+지속시키다, 지탱하게하다
+700
+transparent
+명백한, 투명한

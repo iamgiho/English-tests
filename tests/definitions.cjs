@@ -110,7 +110,7 @@ async function setup(data, ok = true) {
   const context = vm.createContext({ $: () => admin,
     readJson: (key, fallback) => stored.has(key) ? JSON.parse(stored.get(key)) : fallback,
     escapeHtml: value => String(value).replace(/</g, '&lt;').replace(/>/g, '&gt;') });
-  vm.runInContext(html.slice(html.indexOf('    function renderAdminDrilldown('), html.indexOf('    function savePasswords(')), context);
+  vm.runInContext(html.slice(html.indexOf('    function renderAdminDrilldown('), html.indexOf('    function exportResults(')), context);
   vm.runInContext('renderAdminDrilldown({results: [], wrongAnswers: [], writingWrongAnswers: [], writingPracticeResults: [], listeningWrongAnswers: []})', context);
   assert.match(admin.innerHTML, /영영풀이/);
   assert.match(admin.innerHTML, /테스트 학생/);

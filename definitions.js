@@ -18,7 +18,7 @@
     try {
       const saved = readJson(resultKey, []);
       writeJson(resultKey, [result, ...saved.filter(item => item.id !== result.id)]);
-      el('SaveNotice').textContent = '답안 기록을 이 브라우저에 저장했습니다. 관리자 탭에서 확인할 수 있습니다.';
+      el('SaveNotice').textContent = '답안 기록은 학습 기록에서 확인할 수 있습니다.';
     } catch {
       el('SaveNotice').textContent = '답안 기록을 저장하지 못했습니다. 브라우저 저장 공간이나 설정을 확인해 주세요.';
     }

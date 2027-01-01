@@ -80,305 +80,305 @@ slave
 piece
 작품
 28
-in contrast
-반대로
-29
 portray
 묘사하다, 표현하다
-30
+29
 observe
 관찰하다
-31
+30
 simple
 단순한
-32
+31
 capture
 담아내다
-33
+32
 complex
 복잡한
-34
+33
 freedom
 자유
-35
+34
 figure
 인물
-36
+35
 folk
 민속의
-37
+36
 renowned
 유명한, 명성 있는
-38
+37
 known for
 유명한
-39
+38
 suffer from
 시달리다
-40
+39
 weakness
 약점
-41
+40
 distorted
 뒤틀린
-42
+41
 mobility
 이동성
-43
+42
 drop out of
 중퇴하다
-44
+43
 make a living
 생계를 꾸리다
-45
+44
 pass away
 죽다
-46
+45
 rest
 나머지
-47
+46
 depict
 묘사하다
-48
+47
 landscape
 풍경
-49
+48
 mixture
 혼합
-50
+49
 bright
 밝은
-51
+50
 vivid
 선명한
-52
+51
 form
 형태
-53
+52
 generate
 만들어내다
-54
+53
 original
 독창적인
-55
+54
 innovative
 혁신적인
-56
+55
 limitation
 한계
-57
-confine
-가두다
-58
+56
 cottage
 오두막집
-59
+57
 talent
 재능
-60
+58
 imagination
 상상력
-61
+59
 limitless
 무한한
-62
+60
 decorated
 장식된
-63
+61
 magical
 마법 같은
-64
+62
 quality
 특성
-65
+63
 fairy tale
 동화
-66
+64
 gradually
 점차
-67
+65
 gain
 얻다
-68
+66
 popularity
 인기
-69
+67
 inspire
 영감을 주다
-70
-iconic
-상징적인
-71
+68
 notice
 알아차리다
-72
+69
 common
 공통의
-73
+70
 theme
 주제
-74
-attend
-다니다, 참석하다
-75
+71
 abroad
 해외에서
-76
-unusual
-특이한, 흔하지 않은
-77
+72
 encouragement
 격려
-78
-take advantage of
-이용하다, 활용하다
-79
+73
 opportunity
 기회
-80
+74
 get married
 결혼하다
-81
-persist in
-고집하다
-82
-object to
-반대하다
-83
+75
 social
 사회적인
-84
+76
 pressure
 압력, 부담
-85
+77
 solely
 오로지
-86
+78
 focus on
 집중하다
-87
+79
 household
 가정의
-88
+80
 duty
 의무
-89
-differ from
-다르다
-90
+81
 era
 시대
-91
+82
 still life
 정물화
-92
+83
 subject
 소재
-93
+84
 showcase
 선보이다
-94
+85
 active
 적극적인
-95
+86
 participant
 참여자, 참가자
-96
+87
 task
 과제
-97
+88
 skillfully
 능숙하게
-98
+89
 contribute to
 기여하다
-99
+90
 rich
 풍부한
-100
+91
 movement
 운동
-101
+92
 reflection
 반사
-102
+93
 stunningly
 눈부시게, 놀라울 정도로
-103
+94
 conventional
 전통적인
-104
+95
 role
 역할
-105
+96
 display
 보여주다
-106
-exceptional
-뛰어난, 예외적인
-107
+97
 explanation
 설명
-108
+98
 aid
 돕다
-109
-around
-~주위에, 대략
-110
+99
 until
 ~까지
-111
+100
 couple
 한 쌍
-112
-appear
-나타나다
-113
+101
 feature
 특징, 보여주다
-114
-persist
-계속하다
-115
+102
 contribute
 기여하다
-116
-impressionist
-인상주의 화가
-117
-appreciate
-감상하다
-118
+103
 quite
 꽤
-119
+104
 passion
 열정
-120
+105
 carry out
 수행하다, 실행하다
-121
+106
 take care of
 돌보다
-122
-determine
-결정하다
-123
+107
 engaging
 흥미로운, 매력적인
-124
+108
 possess
 소유하다
-125
-degree
-학위
-126
+109
 relate
 관련되다
-127
+110
 distinct
 뚜렷한
-128
+111
 enriching
 풍요롭게 하는
+112
+object to
+반대하다
+113
+appear
+나타나다
+114
+attend
+다니다, 참석하다
+115
+impressionist
+인상주의 화가
+116
+degree
+학위
+117
+persist in
+고집하다
+118
+determine
+결정하다
+119
+appreciate
+감상하다
+120
+around
+~주위에, 대략
+121
+confine
+가두다
+122
+in contrast
+반대로
+123
+iconic
+상징적인
+124
+take advantage of
+이용하다, 활용하다
+125
+exceptional
+뛰어난, 예외적인
+126
+persist
+계속하다
+127
+differ from
+다르다
+128
+unusual
+특이한, 흔하지 않은
