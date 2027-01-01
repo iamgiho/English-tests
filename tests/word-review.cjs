@@ -20,6 +20,9 @@ assert.equal(grade("increase", "증가하다", "감소하다"), "wrong");
 assert.equal(grade("구매", "purchase", "purchsae", review.spelling), "retry");
 assert.equal(grade("구매", "purchase", "purchsae", review.choice), "wrong");
 assert.equal(grade("practice", "관행", "연습"), "wrong");
+assert.equal(grade("amount", "총액, 총계가 ~이 되다", "총계가 이 되다!"), "correct");
+assert.equal(grade("prone", "~하는 경향이 있는", "하는 경향이 있는."), "correct");
+assert.equal(grade("prone", "~하는 경향이 있는", "～?!"), "wrong");
 
 const reverse = { ...base, type: review.choice, question: "구매", answer: "purchase",
   userAnswer: "plant", choices: ["plant", "purchase", "building", "call"] };

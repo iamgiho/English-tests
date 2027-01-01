@@ -144,6 +144,8 @@ Promise.resolve().then(() => {
     { title: '0단계 단어' },
     { title: '1단계 단어' },
     { title: '2단계 단어' },
+    { title: '3단계 단어' },
+    { title: '4단계 단어' },
     { category: '교과서 단어', title: '공통영어2 미래엔(김) 1과' },
     { category: '교과서 단어', title: '공통영어2 미래엔(김) 4과 딥러닝' }
   ]) {

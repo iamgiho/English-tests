@@ -80,1721 +80,1703 @@ avoid
 bark
 짖다
 28
-bear
-곰, 참다, 낳다
-29
 begin
 시작하다
-30
+29
 beside
 -옆에
-31
+30
 besides
 게다가
-32
+31
 bet
 내기하다, 장담하다
-33
+32
 bill
 계산서, 청구서, 지폐
-34
+33
 bind
 묶다
-35
-bite
-물다
-36
+34
 blank
 빈, 공백(의)
-37
+35
 blow
 불다
-38
+36
 boil
 끓다, 끓이다
-39
+37
 borrow
 빌리다
-40
+38
 branch
 나뭇가지, 지사
-41
+39
 breath
 호흡
-42
+40
 breathe
 호흡하다
-43
+41
 bright
 밝은, 영리한
-44
-bring
-가져오다, 데려오다
-45
+42
 burn
 타다, 태우다
-46
+43
 bury
 묻다
-47
+44
 calm
 고요한, 침착한
-48
+45
 capital
 수도, 자본
-49
+46
 career
 직업, 경력
-50
+47
 carry
 나르다, 가지고 다니다
-51
+48
 case
 경우, 사건
-52
+49
 cash
 현금
-53
+50
 certain
 확실한, 어떤
-54
+51
 chance
 기회, 가능성
-55
+52
 character
 특징, 성격, 등장인물
-56
+53
 cheap
 싼, 싸구려의
-57
+54
 chief
 우두머리, 주요한
-58
+55
 clerk
 점원,직원
-59
+56
 climate
 기후
-60
+57
 cloth
 천, 헝겊
-61
+58
 clothes
 옷
-62
+59
 clue
 실마리, 단서
-63
+60
 coast
 해안
-64
+61
 college
 대학(교)
-65
+62
 comfortable
 편안한
-66
+63
 comment
 논평(하다)
-67
+64
 common
 공통의, 흔한, 평범한
-68
+65
 community
 공동체
-69
+66
 compare
 비교하다, 비유하다
-70
+67
 connect
 연결하다, 관련시키다
-71
+68
 contain
 포함하다, 들어있다
-72
+69
 copy
 복사(하다)
-73
+70
 correct
 올바른, 교정하다
-74
+71
 cost
 비용(들다)
-75
+72
 country
 나라, 시골
-76
+73
 courage
 용기
-77
+74
 create
 창조하다
-78
+75
 crime
 범죄
-79
+76
 crowd
 군중, 인파
-80
+77
 cruel
 잔인한
-81
+78
 culture
 문화,문명
-82
+79
 cure
 치료(법), 치료하다
-83
+80
 custom
 풍습, 관습
-84
+81
 damage
 손해(입히다), 피해(끼치다)
-85
+82
 decide
 결심하다, 결정하다
-86
+83
 develop
 개발하다, 발전하다[시키다]
-87
+84
 diet
 식사,음식물,식이요법
-88
+85
 dig
 파다
-89
+86
 discover
 발견하다
-90
+87
 discuss
 토론하다, 의논하다
-91
+88
 disease
 질병
-92
+89
 dislike
 싫어하다
-93
+90
 distance
 거리
-94
+91
 dozen
 1다스, 12개
-95
+92
 draw
 그리다, 당기다
-96
+93
 dull
 무딘, 우둔한
-97
+94
 dumb
 벙어리의, 우둔한
-98
+95
 duty
 의무
-99
+96
 earn
 (돈)벌다, (자격이 되어) 얻다
-100
+97
 earth
 지구, 땅
-101
+98
 elect
 선거하다, 선출하다
-102
+99
 emotion
 감정
-103
+100
 employ
 고용하다
-104
+101
 empty
 비어 있는
-105
+102
 escape
 탈출(하다)
-106
+103
 examine
 조사하다, 검사하다
-107
+104
 exchange
 교환하다
-108
+105
 excuse
 용서하다, 변명(하다)
-109
+106
 exercise
 운동(하다), 연습
-110
+107
 expect
 기대하다, 예상하다
-111
+108
 expensive
 비싼
-112
+109
 experience
 경험(하다)
-113
+110
 explain
 설명하다
-114
+111
 express
 표현하다
-115
+112
 extra
 추가의, 여분의
-116
+113
 fair
 공평한
-117
+114
 faith
 믿음, 신념
-118
+115
 false
 거짓의
-119
+116
 favor
 호의, 친절
-120
+117
 feed
 먹이다
-121
+118
 female
 여성(의), 암컷(의)
-122
+119
 fever
 열
-123
+120
 field
 들판, 분야
-124
+121
 fit
 꼭 맞다, 적합하다, 적합한
-125
+122
 fix
 수리하다, 고정시키다
-126
+123
 flood
 홍수, 물에 잠기(게 하)다
-127
+124
 focus
 초점, 집중하다[시키다]
-128
+125
 forest
 숲
-129
+126
 forget
 잊다
-130
+127
 forgive
 용서하다
-131
+128
 fortune
 운, 큰 재산
-132
+129
 fountain
 분수, 샘
-133
+130
 freedom
 자유
-134
+131
 gain
 얻다
-135
+132
 gate
 대문
-136
+133
 gather
 모으다, 모이다
-137
+134
 general
 일반적인, 전체적인
-138
+135
 generous
 관대한
-139
+136
 global
 지구의, 세계적인
-140
+137
 glory
 영광
-141
+138
 goal
 목표, 골
-142
+139
 grace
 은혜
-143
+140
 guard
 지키다, 보초(서다)
-144
+141
 gym
 체육관
-145
+142
 headache
 두통
-146
+143
 height
 높이,고도,신장
-147
-hide
-숨기다, 숨다
-148
+144
 honesty
 정직
-149
+145
 honor
 명예, 영광
-150
+146
 host
 주최자, 진행자, 주최하다
-151
+147
 hurt
 다치게 하다, 상처 주다, 아프다
-152
+148
 improve
 개선하다[되다], 향상시키다
-153
+149
 income
 소득, 수입
-154
+150
 instance
 예
-155
+151
 instead
 그 대신에
-156
+152
 international
 국제적인
-157
+153
 introduce
 소개하다, 도입하다
-158
+154
 invent
 발명하다
-159
+155
 iron
 철,쇠, 다리미
-160
+156
 join
 참여하다, 가입하다
-161
+157
 judge
 판사, 심사위원, 판단하다
-162
+158
 labor
 노동
-163
+159
 ladder
 사다리
-164
+160
 language
 언어
-165
+161
 lead
 이끌다
-166
+162
 lend
 빌려주다
-167
+163
 lift
 들어 올리다
-168
+164
 limit
 제한, 한계, 제한하다
-169
+165
 lock
 잠그다, 자물쇠
-170
+166
 loudly
 큰소리로
-171
+167
 manner
 방식, 태도
-172
+168
 meal
 식사
-173
+169
 mean
 의미하다, 의도하다, 치사한
-174
+170
 medicine
 약, 의학
-175
+171
 melt
 녹다, 녹이다
-176
+172
 mess
 엉망
-177
+173
 metal
 금속
-178
+174
 moment
 순간, 찰나
-179
+175
 myth
 신화, 거짓
-180
+176
 native
 태생의, 태생인 사람
-181
+177
 natural
 자연의, 당연한
-182
+178
 nature
 자연, 본성
-183
+179
 neat
 깔끔한, 단정한
-184
+180
 nervous
 긴장한, 신경(계)의
-185
+181
 notice
 주목, 알아차리다
-186
+182
 novel
 소설, 새로운, 진기한
-187
+183
 obey
 복종하다
-188
+184
 offer
 제공(하다), 제안(하다)
-189
+185
 opinion
 의견
-190
+186
 order
 주문(하다), 명령(하다), 순서
-191
+187
 pace
 속도, 보폭, 다니다
-192
+188
 path
 작은 길, 통로, 경로
-193
+189
 patient
 인내하는, 환자
-194
+190
 pay
 지불하다
-195
+191
 perhaps
 아마도
-196
+192
 pick
 따다,뜯다,골라잡다
-197
+193
 pity
 동정
-198
+194
 please
 기쁘게 하다, 제발
-199
+195
 pleasure
 즐거움, 기쁨
-200
+196
 poet
 시인
-201
+197
 poison
 독(을 넣다)
-202
+198
 polite
 예의 바른
-203
+199
 popular
 인기 있는, 대중적인,대중의
-204
+200
 population
 인구, 개체군
-205
+201
 pour
 붓다, 따르다
-206
+202
 praise
 칭찬(하다), 찬양(하다)
-207
+203
 prepare
 준비하다
-208
+204
 president
 회장, 의장, 대통령
-209
+205
 pressure
 압력, 압박
-210
+206
 price
 가격
-211
+207
 pride
 자존심, 자만
-212
+208
 prison
 감옥
-213
+209
 private
 사적인, 개인적인
-214
+210
 prize
 상, 경품
-215
+211
 produce
 생산하다
-216
+212
 protect
 보호하다
-217
+213
 quarrel
 싸우다, 싸움
-218
+214
 quite
 꽤, 아주
-219
+215
 raise
 올리다, 기르다
-220
+216
 rate
 비율, 속도, 요금
-221
+217
 reach
 도착하다, 닿다
-222
+218
 react
 반응하다
-223
+219
 receive
 받다
-224
+220
 recipe
 조리법, 비법
-225
+221
 recover
 회복하다
-226
+222
 regret
 후회(하다)
-227
+223
 rent
 임차하다, 임대하다
-228
+224
 repeat
 반복하다, 따라 하다
-229
+225
 riddle
 수수께끼
-230
-ride
-타다
-231
+226
 rise
 오르다, 올라가다
-232
+227
 route
 길, 노정
-233
+228
 row
 줄, 열
-234
+229
 rude
 무례한
-235
+230
 ruin
 망치다, 파괴
-236
+231
 rule
 규칙, 지배하다
-237
+232
 salary
 봉급
-238
+233
 scared
 겁에 질린, 두려운
-239
+234
 scene
 장면, 경치
-240
+235
 schedule
 일정, 예정
-241
+236
 scold
 꾸짖다
-242
+237
 search
 검색(하다)
-243
+238
 seed
 씨, 종자
-244
+239
 senior
 손위의, 연장자
-245
+240
 serious
 진지한, 중대한, 심각한
-246
+241
 servant
 하인
-247
+242
 shade
 그늘, 색조
-248
+243
 shadow
 그림자
-249
+244
 shape
 모양
-250
+245
 share
 공유하다, 몫
-251
+246
 shore
 바닷가, 해안
-252
+247
 shout
 소리지르다
-253
+248
 sigh
 한숨(쉬다)
-254
+249
 sight
 시력, 시야
-255
+250
 signal
 신호(보내다)
-256
+251
 sin
 죄
-257
+252
 sink
 가라앉다
-258
+253
 situation
 상황
-259
+254
 skill
 기술
-260
+255
 slip
 미끄러지다
-261
+256
 social
 사회의, 사교의
-262
+257
 soil
 흙, 토양
-263
+258
 source
 원천, 근원, 출처
-264
+259
 speech
 말, 연설
-265
+260
 spirit
 정신,영혼,사기
-266
+261
 stair
 계단,층계
-267
+262
 stand
 서다, 참다
-268
+263
 stay
 머물다, 남다
-269
+264
 steel
 강철
-270
+265
 stream
 흐름, 시냇물, 계속흐르다
-271
+266
 suffer
 (고통)겪다
-272
+267
 support
 지지(하다), 부양(하다)
-273
+268
 surface
 표면
-274
+269
 survive
 살아남다
-275
+270
 talent
 재능
-276
+271
 task
 직무, 과제
-277
+272
 tax
 세금
-278
+273
 theater
 극장
-279
+274
 thief
 도둑
-280
+275
 throat
 목구멍
-281
+276
 tight
 꽉 조이는
-282
+277
 tongue
 혀, 말
-283
+278
 tough
 힘든, 강인한, 질긴
-284
+279
 tour
 관광(하다)
-285
+280
 traditional
 전통적인
-286
+281
 traffic
 교통, 교통량
-287
+282
 trash
 쓰레기
-288
+283
 tray
 쟁반
-289
+284
 treat
 다루다, 대하다, 치료하다
-290
+285
 trick
 속임수, 장난, 속이다
-291
+286
 universe
 우주, 세계
-292
+287
 university
 종합대학
-293
+288
 unusual
 이상한, 보통이 아닌
-294
+289
 valley
 계곡
-295
+290
 value
 가치
-296
+291
 village
 마을,촌락
-297
+292
 voice
 목소리
-298
+293
 vote
 투표(하다)
-299
+294
 warn
 경고하다
-300
+295
 waste
 낭비(하다), 폐기물
-301
+296
 wave
 파도, (손) 흔들다
-302
+297
 wealth
 부, 재산
-303
+298
 weather
 날씨
-304
+299
 weight
 무게, 체중
-305
+300
 whether
 -인지 아닌지
-306
+301
 whole
 전체의, 온전한
-307
+302
 wonder
 궁금히 여기다, 놀라움
-308
+303
 worry
 걱정(하다, 시키다)
-309
+304
 worth
 가치, - 가치가 있는
-310
+305
 wrap
 싸다
-311
+306
 abuse
 남용하다,학대하다
-312
+307
 access
 접근(하다)
-313
+308
 accomplish
 성취하다
-314
+309
 account
 계좌, 설명
-315
+310
 achieve
 성취하다
-316
+311
 acid
 산성(의)
-317
+312
 actual
 실제의, 사실상의
-318
+313
 address
 주소, 연설, (문제를) 다루다
-319
+314
 advertise
 광고하다
-320
+315
 affect
 영향 주다
-321
+316
 aim
 목표(로 삼다), 겨누다
-322
+317
 alarm
 경보, 놀라게 하다
-323
+318
 amazing
 놀라운
-324
+319
 amusing
 즐거운, 재미있는
-325
+320
 announce
 발표하다
-326
+321
 annoy
 짜증나게 하다, 귀찮게 하다
-327
+322
 anxious
 걱정하는, 갈망하는
-328
+323
 apologize
 사과하다
-329
+324
 appear
 나타나다, -인 듯하다
-330
+325
 arrange
 정리하다, 배열하다
-331
+326
 arrest
 체포(하다)
-332
+327
 article
 기사, 품목
-333
+328
 assemble
 조립하다
-334
+329
 assistant
 조수, 보조자
-335
+330
 athlete
 운동선수
-336
+331
 attitude
 태도, 자세
-337
+332
 attract
 끌다, 유인하다
-338
+333
 audience
 청중, 관객
-339
+334
 author
 작가
-340
+335
 available
 이용 가능한
-341
+336
 average
 평균
-342
+337
 aware
 인식하는
-343
+338
 baggage
 (여행)짐, 수하물
-344
+339
 bankrupt
 파산한, 부도난
-345
+340
 beat
 때리다, 이기다
-346
+341
 beg
 구걸하다, 간청하다
-347
+342
 behavior
 행동
-348
+343
 belong to
 속하다, 소유다
-349
+344
 bend
 구부리다
-350
+345
 benefit
 이익(되다)
-351
+346
 beverage
 음료
-352
+347
 biology
 생물학
-353
+348
 blame
 비난하다
-354
+349
 bless
 축복하다
-355
+350
 bloom
 꽃(피다)
-356
+351
 board
 판자, 게시판, 위원회
-357
+352
 bother
 괴롭히다
-358
+353
 bottom
 바닥
-359
+354
 bully
 괴롭히다, 괴롭히는 가해자
-360
+355
 burden
 짐, 부담
-361
+356
 cancel
 취소하다
-362
+357
 cause
 원인, 이유, 유발하다
-363
+358
 cave
 동굴
-364
+359
 celebrate
 축하하다, 기념하다
-365
+360
 ceremony
 의식
-366
+361
 charge
 책임, 요금
-367
+362
 chase
 추적(하다), 추격(하다)
-368
+363
 cheat
 속이다, 사기 치다
-369
+364
 claim
 주장(하다)
-370
+365
 communicate
 의사소통하다
-371
+366
 company
 회사,동행
-372
+367
 complain
 불평하다
-373
+368
 complete
 완전한, 완성하다
-374
+369
 concept
 개념
-375
+370
 confidence
 자신감, 확신
-376
+371
 consume
 소비하다
-377
+372
 consumer
 소비자
-378
+373
 contact
 접촉, 연락(하다)
-379
+374
 continue
 계속하다
-380
+375
 convenient
 편리한
-381
+376
 cough
 기침하다
-382
+377
 coward
 겁쟁이
-383
+378
 creative
 창조적인, 창의적인
-384
+379
 credit
 신용, 신뢰
-385
+380
 crisis
 위기
-386
+381
 crop
 농작물
-387
+382
 curse
 욕(하다), 저주(하다)
-388
+383
 customer
 손님
-389
+384
 dawn
 새벽, 동이 틀 무렵
-390
+385
 debate
 토론(하다)
-391
+386
 debt
 빚, 부채
-392
+387
 decade
 10년
-393
+388
 decay
 부패(시키다), 썩(게 하)다
-394
+389
 decrease
 감소(하다/시키다)
-395
+390
 degree
 정도, 도, 학위
-396
+391
 delay
 지연(하다), 연기(하다)
-397
+392
 delight
 기쁨, 기쁘게 하다
-398
+393
 deliver
 배달하다
-399
+394
 demand
 요구(하다), 수요
-400
+395
 dense
 밀집한, 빽빽한
-401
+396
 deny
 부정하다, 부인하다
-402
+397
 department
 부문, 부서
-403
+398
 depend on
 의지하다, 좌우되다
-404
+399
 depressed
 우울한
-405
+400
 describe
 묘사하다
-406
+401
 desire
 욕망, 욕망하다
-407
+402
 destroy
 파괴하다
-408
+403
 detail
 세부사항
-409
+404
 device
 장치
-410
-differ
-다르다
-411
+405
 diligent
 부지런한
-412
+406
 disappear
 사라지다
-413
+407
 disappointed
 실망스러운
-414
+408
 disaster
 재해, 재난, 큰 불행
-415
+409
 disorder
 무질서, 장애
-416
+410
 divide
 나누다
-417
+411
 donate
 기부하다, 기증하다
-418
+412
 doubt
 의심(하다)
-419
+413
 drag
 질질 끌다
-420
+414
 dump
 버리다
-421
+415
 earthquake
 지진
-422
+416
 economy
 경제
-423
+417
 edit
 편집하다
-424
+418
 education
 교육
-425
+419
 effect
 효과, 영향, 결과
-426
+420
 electric
 전기의
-427
+421
 embarrassed
 당황한, 창피한
-428
+422
 emperor
 황제
-429
+423
 enable
 가능하게 하다
-430
+424
 encourage
 격려하다, 용기주다
-431
+425
 enemy
 적, 경쟁상대
-432
+426
 enlarge
 확대하다
-433
+427
 entertainment
 오락, 연예
-434
+428
 entire
 전체의
-435
+429
 environment
 환경
-436
+430
 envy
 질투, 부러워하다
-437
+431
 equal
 같은, 평등한
-438
+432
 erase
 지우다
-439
+433
 especially
 특히
-440
+434
 exact
 정확한
-441
+435
 excellent
 훌륭한
-442
+436
 except
 제외하고
-443
+437
 exhaust
 지치게 하다, 고갈시키다
-444
+438
 exist
 존재하다
-445
+439
 expense
 지출
-446
+440
 experiment
 실험
-447
+441
 expert
 전문가
-448
+442
 explore
 탐험하다
-449
+443
 export
 수출(하다)
-450
+444
 expose
 노출시키다, 전시하다
-451
+445
 fable
 우화
-452
+446
 factor
 요인, 요소
-453
+447
 failure
 실패
-454
+448
 familiar
 친숙한, 잘아는
-455
+449
 fare
 운임, 요금
-456
+450
 fault
 결점, 잘못
-457
+451
 feather
 깃털
-458
+452
 flame
 불꽃, 화염
-459
+453
 flat
 평평한
-460
+454
 flatter
 아부하다, 아첨하다
-461
+455
 flavor
 맛,향
-462
+456
 flight
 비행, 항공편
-463
+457
 float
 (물위에)뜨다, 떠다니다
-464
+458
 flour
 밀가루
-465
+459
 fold
 접다
-466
+460
 forbid
 금지하다
-467
+461
 force
 힘, 강제로 시키다
-468
+462
 forward
 앞으로
-469
+463
 freeze
 얼다, 얼리다
-470
+464
 frequent
 빈번한, 자주 일어나는
-471
+465
 frighten
 겁먹게 하다
-472
+466
 fuel
 연료
-473
+467
 function
 기능(하다), 역할(하다)
-474
+468
 fund
 자금, 자본
-475
+469
 garbage
 쓰레기
-476
+470
 gene
 유전자
-477
+471
 genius
 천재
-478
+472
 government
 정부
-479
+473
 grab
 확 움켜쥐다, 잡아채다
-480
+474
 grade
 등급, 계급, 성적
-481
+475
 graduate from
 졸업하다, 졸업생
-482
+476
 greet
 인사하다
-483
+477
 harbor
 항구
-484
+478
 harm
 해, 해치다
-485
+479
 harvest
 수확, 추수
-486
+480
 hesitate
 망설이다
-487
+481
 horizon
 지평선, 수평선
-488
+482
 huge
 거대한
-489
+483
 ideal
 이상적인, 이상
-490
+484
 ignore
 무시하다
-491
+485
 immediate
 즉시의, 직접적인
-492
+486
 import
 수입(하다)
-493
+487
 impress
 인상을 주다
-494
+488
 increase
 증가(하다/시키다)
-495
+489
 indicate
 가리키다, 나타내다
-496
+490
 individual
 개인(의)
-497
+491
 industry
 산업
-498
+492
 inform
 알리다
-499
+493
 injured
 부상당한
-500
+494
 innocent
 무죄의, 순수한
-501
+495
 insight
 통찰력
-502
+496
 insist
 주장하다, 고집하다
-503
+497
 inspire
 영감 주다, 감동시키다
-504
+498
 instruct
 가르치다, 지시하다
-505
+499
 insult
 모욕(하다)
-506
+500
 intend
 의도하다
-507
+501
 janitor
 관리인, 잡역부
-508
+502
 jealous
 질투하는
-509
+503
 journey
 여행, 여정
-510
+504
 justice
 정의, 공정성
-511
+505
 knowledge
 지식
-512
+506
 laboratory
 실험실
-513
+507
 laundry
 세탁, 세탁물
-514
+508
 lay
 놓다, 눕히다
-515
+509
 legal
 법률의, 합법적인
-516
+510
 legend
 전설
-517
+511
 length
 길이, 기간
-518
+512
 lie
 놓이다, 눕다
-519
+513
 load
 짐, 짐 싣다
-520
+514
 local
 지역의, 지방의
-521
+515
 locate
 위치시키다, 위치 찾다
-522
+516
 location
 위치, 장소
-523
+517
 loose
 느슨한
-524
+518
 lump
 덩어리
-525
+519
 luxury
 사치
-526
+520
 major
 주요한,전공,전공하다
-527
+521
 manage
 관리하다
-528
+522
 manufacture
 제조(하다)
-529
+523
 mass
 대중, 덩어리
-530
+524
 material
 재료,자료, 물질적인
-531
+525
 measure
 측정(하다), 조치, 정책
-532
+526
 medical
 의학의, 의료의
-533
+527
 mental
 마음의, 정신의
-534
+528
 mention
 언급(하다)
-535
+529
 mercy
 자비
-536
+530
 method
 방법
-537
+531
 miserable
 비참한
-538
+532
 mock
 놀리다, 조롱하다
-539
+533
 movement
 운동, 움직임
-540
+534
 multiply
 증가하다, 곱하다
-541
+535
 murder
 살해(하다)
-542
+536
 muscle
 근육
-543
+537
 needle
 바늘
-544
+538
 negative
 부정적인
-545
+539
 nod
 끄덕이다
-546
+540
 normal
 보통의, 정상의
-547
+541
 occupation
 직업
-548
+542
 occur
 발생하다, (생각)떠오르다
-549
+543
 operate
 작동하다, 수술하다
-550
+544
 opportunity
 기회
-551
+545
 opposite
 반대편의, 정반대의
-552
+546
 ordinary
 보통의, 평범한
-553
+547
 origin
 기원, 유래
-554
+548
 otherwise
 그렇지 않으면
-555
+549
 outcome
 결과, 결론
-556
+550
 output
 생산(량)
-557
+551
 overcome
 극복하다
-558
+552
 owe
 빚지다, 은혜 입다
-559
+553
 painful
 고통스러운
-560
+554
 palace
 궁전, 궁궐
-561
+555
 pardon
 용서(하다), 사면(하다)
-562
+556
 particular
 특정한, 특별한
-563
+557
 passion
 열정, 열망
-564
+558
 peer
 또래
-565
+559
 perform
 수행하다, 공연하다
-566
+560
 perfume
 향수, 향기
-567
+561
 period
 기간, 시대
-568
+562
 permit
 허락하다, 허가증
-569
+563
 physical
 신체의, 물리적인
-570
+564
 plain
 평범한, 평원
-571
+565
 planet
 행성
-572
+566
 policy
 정책
-573
+567
 pollute
 오염시키다
-574
+568
 pollution
 오염
-575
+569
 positive
 긍정적인
-576
+570
 possess
 소유하다
-577
+571
 poverty
 가난
-578
+572
 pray
 기도하다
-579
+573
 prefer
 더 좋아하다
-580
+574
 present
 선물,현재,출석한, 제공하다
-581
+575
 prevent
 막다, 방해하다
-582
+576
 previous
 이전의
-583
+577
 prime
 주요한, 최상의
-584
+578
 probably
 아마도
-585
+579
 process
 과정, 처리, 처리하다
-586
+580
 professor
 교수
-587
+581
 profit
 이익
-588
+582
 proper
 적당한, 적절한
-589
+583
 propose
 제안하다, 청혼하다
-590
+584
 prove
 증명하다
-591
+585
 provide
 제공하다
-592
+586
 public
 공공의, 대중의
-593
+587
 punish
 처벌하다
-594
+588
 purpose
 목적
-595
+589
 pursue
 추구하다, 뒤쫓다
-596
+590
 quarter
 4분의 1
-597
+591
 random
 무작위의
-598
+592
 range
 범위
-599
+593
 raw
 날것의, 가공되지 않은
-600
+594
 realize
 깨닫다, 실현하다

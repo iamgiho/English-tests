@@ -1202,7 +1202,7 @@
             <div class="question" id="wordPracticeQuestion">
               <h3>단어 연습을 시작하세요.</h3>
               <p class="question-main">Ready</p>
-              <p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1·2단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>
+              <p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0~4단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>
             </div>
             <div class="toolbar hidden" id="wordPracticeSoundBox">
               <button class="sound-button" id="playWordPracticeBtn" type="button" aria-label="단어 듣기">🔊</button>
@@ -3327,7 +3327,7 @@
       const range = readWordRange("wordPractice", currentPracticeWords, book);
       if (!range) return;
       const { name, start, end, selected: words } = range;
-      const skipSpelling = book?.category === "모의고사 단어" || /^\s*[012]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || "");
+      const skipSpelling = book?.category === "모의고사 단어" || /^\s*[0-4]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || "");
       launchWordPractice(name, book?.title || "단어장", `${start}~${end}`, words, skipSpelling);
     }
 
@@ -3651,7 +3651,7 @@
       WordReviewUI.practiceControls(false);
       $("#wordPracticeChoices").classList.add("hidden");
       window.speechSynthesis?.cancel();
-      $("#wordPracticeQuestion").innerHTML = `<h3>단어 연습을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0·1·2단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>`;
+      $("#wordPracticeQuestion").innerHTML = `<h3>단어 연습을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0~4단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>`;
       $("#wordPracticeAnswerBox").classList.add("hidden");
       $("#wordPracticeSoundBox").classList.add("hidden");
       $("#revealWordPracticeBtn").classList.add("hidden");
