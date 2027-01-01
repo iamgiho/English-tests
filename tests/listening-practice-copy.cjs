@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
 assert.doesNotMatch(html, /listeningPractice2|ListeningPractice2|Listening Practice [23]/);
-assert.ok(html.includes('data-tab="listeningPracticeTab">Listening Practice (hard)'));
-assert.ok(html.includes('data-tab="listeningPractice3Tab">Listening Practice (normal)'));
+assert.equal(html.match(/data-tab="listening[^"]*"/g).length, 1);
+assert.match(html, /data-tab="listeningTab">.*Listening<\/button>/);
 const nodes = new Map();
 const context = vm.createContext({
   $: id => {

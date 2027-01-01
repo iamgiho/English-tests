@@ -2,11 +2,8 @@
 const WordReviewUI = (() => {
   let state = WordReview.history({ attempts: [] });
   let active = [], selected = [];
-  let weekTimer;
-  let finishedId;
   let visibleReviews = 12;
-  let practice = false;
-  const busy = () => practice ? wordPracticeSession && wordPracticeSession.stage !== "complete" : wordSession;
+  const busy = () => wordPracticeSession && wordPracticeSession.stage !== "complete";
   const isAdmin = () => window.englishAccount?.isAdmin();
 
   function refresh() {
@@ -22,14 +19,10 @@ const WordReviewUI = (() => {
       $("#noteCount").textContent = `남은 오답 ${active.length}문항`;
       $("#noteSummary").textContent = notes.length
         ? `1회 정답 ${notes.filter(n => n.streak === 1).length}문항 · 학습 완료 ${notes.length - active.length}문항. 다른 회차에서 같은 유형을 두 번 연속 맞히면 완료됩니다. 연습 중 따라 쓰기와 반복 풀이는 제외합니다.`
-        : "시험과 연습의 오답이 여기에 모입니다. 이후 두 회차 연속으로 맞히면 학습 완료됩니다.";
+        : "단어 연습에서 틀린 문항이 여기에 모입니다. 이후 두 회차 연속으로 맞히면 학습 완료됩니다.";
       $("#noteRows").innerHTML = noteTable(notes);
       $("#noteDetails").classList.toggle("hidden", !notes.length);
       showBook();
-      if (finishedId) {
-        const result = state.results.find(r => !WordReview.isPractice(r) && r.attemptId === finishedId);
-        if (result) showFinish(result);
-      }
       if (wordPracticeSession?.stage === "complete") {
         const result = state.results.find(r => WordReview.isPractice(r) && r.attemptId === wordPracticeSession.resultId);
         if (result) showPracticeFinish(result);
@@ -44,16 +37,10 @@ const WordReviewUI = (() => {
           ["미해결", "1회 정답", "학습 완료"][streak], last, source]));
   }
 
-  function mount(tabId) {
-    practice = tabId === "wordPracticeTab";
-    $("#" + tabId).append($("#wordNotebook"));
-    showBook();
-  }
-
-  function showRecent(forPractice) {
-    const prefix = forPractice ? "#wordPractice" : "#word";
+  function showRecent() {
+    const prefix = "#wordPractice";
     const book = wordBookManifest[Number($(prefix + "BookSelect").value)]?.title;
-    const tests = state.results.filter(r => WordReview.isPractice(r) === forPractice &&
+    const tests = state.results.filter(r => WordReview.isPractice(r) &&
       !r.reviewOnly && r.mode !== "오답 재시험" && r.book && r.range);
     const last = tests.find(r => r.book === book);
     const latest = tests[0];
@@ -61,33 +48,26 @@ const WordReviewUI = (() => {
       ? `<strong>${escapeHtml(last.range)}번</strong><br><span>${escapeHtml(last.takenAt)} · ${escapeHtml(last.score)}점</span>`
       : "<span>이 단어장의 기록이 없습니다.</span>";
     const other = latest && latest.book !== book
-      ? `<br><span>직전 ${forPractice ? "연습" : "시험"} · ${escapeHtml(latest.book)} ${escapeHtml(latest.range)}번</span>` : "";
-    $(prefix + "Recent").innerHTML = (forPractice ? "최근 연습 범위 · " : "최근 응시 범위 · ") + range + other;
+      ? `<br><span>직전 연습 · ${escapeHtml(latest.book)} ${escapeHtml(latest.range)}번</span>` : "";
+    $(prefix + "Recent").innerHTML = "최근 연습 범위 · " + range + other;
     return book;
   }
 
   function showBook() {
-    const testInfo = showRecent(false);
-    const practiceInfo = showRecent(true);
-    const book = practice ? practiceInfo : testInfo;
+    const book = showRecent();
     $("#wordNotebook").classList.toggle("hidden", Boolean(busy()));
     selected = active.filter(item => item.book === book);
-    const weekly = WordReview.weeklyMisses(state.results, selected, practice);
-    clearTimeout(weekTimer);
-    weekTimer = setTimeout(showBook, weekly.nextMonday - Date.now() + 100);
-    $("#weeklyRange").textContent = `이번 주 오답 · ${weekly.range} · 한국 시간 기준`;
     for (const [id, label, items] of [
-      ["#retryWeekly", practice ? "선택 단어장 이번 주 연습" : "선택 단어장 이번 주 시험", weekly.items],
       ["#retryBook", "선택 단어장 누적", selected],
       ["#retryAll", "전체 누적", active]
     ]) {
-      $(id).textContent = `${label} 오답 ${items.length}문항 ${practice ? "연습" : "재시험"}`;
+      $(id).textContent = `${label} 오답 ${items.length}문항 연습`;
       $(id).disabled = !items.length || Boolean(busy());
     }
-    return weekly;
   }
 
   function practiceControls(running) {
+    $("#wordPracticeTab").classList.toggle("practice-running", running);
     $("#practiceFinishActions").classList.add("hidden");
     for (const control of $$("#wordPracticeTab .grid > section:first-child input, #wordPracticeTab .grid > section:first-child select, #startWordPracticeBtn")) control.disabled = running;
     syncWordRangeControls("wordPractice");
@@ -113,54 +93,10 @@ const WordReviewUI = (() => {
     };
   }
 
-  function begin() {
-    finishedId = null;
-    $("#finishReview").replaceChildren();
-    $("#noteDetails").open = false;
-    $("#wordNotebook").classList.add("hidden");
-    for (const control of $$("#wordTab .grid > section:first-child input, #wordTab .grid > section:first-child select, #startWordBtn")) control.disabled = true;
-    if (window.matchMedia("(max-width: 920px)").matches) $("#wordQuestion").scrollIntoView({ block: "center" });
-  }
-
-  function reset() {
-    finishedId = null;
-    $("#finishReview").replaceChildren();
-    $("#wordNotebook").classList.remove("hidden");
-    for (const control of $$("#wordTab .grid > section:first-child input, #wordTab .grid > section:first-child select, #startWordBtn")) control.disabled = false;
-    syncWordRangeControls("word");
-    showBook();
-  }
-
-  function finish(result) {
-    reset();
-    finishedId = result.id;
-    refresh();
-  }
-
-  function showFinish(result) {
-    $("#wordQuestion").innerHTML = `<h3>시험 완료</h3><p class="question-main">${result.score}점</p><p class="question-sub">${escapeHtml(result.name)} · ${result.correct} / ${result.total}</p>`;
-    $("#finishReview").replaceChildren();
-    const pending = new Set(active.map(WordReview.key));
-    const missed = result.wrongAnswers.filter(item => pending.has(WordReview.key(item)));
-    const summary = document.createElement("p");
-    summary.className = "question-sub";
-    summary.textContent = `이번 오답 ${result.wrongAnswers.length}문항 · 누적 미해결 ${active.length}문항`;
-    $("#wordQuestion").append(summary);
-    for (const [items, text] of [[missed, "이번 오답"], [active, "전체 누적 오답"]]) {
-      if (!items.length || (items === active && missed.length === active.length)) continue;
-      const button = document.createElement("button");
-      button.textContent = `${text} ${items.length}문항 다시 풀기`;
-      if (items === active) button.className = "secondary";
-      button.onclick = () => retry(items, text);
-      $("#finishReview").append(button);
-    }
-  }
-
   async function retry(items, label) {
     if (busy() || !items.length) return;
-    const forPractice = practice;
-    const nameField = $(practice ? "#wordPracticeName" : "#studentName");
-    const notice = $(practice ? "#wordPracticeNotice" : "#wordNotice");
+    const nameField = $("#wordPracticeName");
+    const notice = $("#wordPracticeNotice");
     const name = nameField.value.trim() || state.results[0]?.name;
     if (!name) {
       nameField.focus();
@@ -179,23 +115,14 @@ const WordReviewUI = (() => {
           }
           const words = books.get(item.book);
           if (words.length < 4) throw new Error();
-          const { choices } = buildWordQuestion({ en: item.answer, ko: item.question }, "ko-to-en", words);
+          const choices = shuffle([item.answer, ...shuffle(words.filter(w => w.en !== item.answer)).slice(0, 3).map(w => w.en)]);
           prepared.push({ ...item, choices });
         } else prepared.push(item);
       }
-      if (busy() || practice !== forPractice) return;
+      if (busy()) return;
       const titles = new Set(items.map(i => i.book));
       const book = titles.size === 1 ? items[0].book : `단어장 ${titles.size}개`;
-      if (practice) {
-        const queues = WordReview.practiceQueues(prepared);
-        return launchWordPractice(name, book, label, prepared, false, queues);
-      }
-      const questions = prepared.map(WordReview.asQuestion);
-      wordSession = { name, mode: "오답 재시험", book,
-        range: label, questions, answers: [], index: 0, correct: 0, answered: false };
-      setMessage($("#wordNotice"), `${label} · ${questions.length}문항 재시험을 시작했습니다.`, "good");
-      begin();
-      renderWordQuestion();
+      launchWordPractice(name, book, label, prepared, false, WordReview.practiceQueues(prepared));
     } catch {
       setMessage(notice, "오답 문항을 불러오지 못했습니다. 원래 단어장을 확인하세요.", "bad");
     }
@@ -300,12 +227,7 @@ const WordReviewUI = (() => {
   }
 
   function init() {
-    $("#retryWeekly").onclick = () => {
-      const weekly = showBook();
-      retry(weekly.items, `${weekly.range} ${practice ? "연습" : "시험"} 오답`);
-    };
-    window.addEventListener("focus", () => { if (!isAdmin()) showBook(); });
-    $("#retryBook").onclick = () => retry(selected, "선택 단어장 오답");
+    $("#retryBook").onclick = () => retry(selected, "선택 단어장 누적 오답");
     $("#retryAll").onclick = () => retry(active, "전체 누적 오답");
     $("#reviewStudent").onchange = $("#reviewStatus").onchange = () => { visibleReviews = 12; renderCards(); };
     $("#moreReviews").onclick = () => { visibleReviews += 12; renderCards(); };
@@ -314,5 +236,5 @@ const WordReviewUI = (() => {
       if (button) decide(button);
     });
   }
-  return { init, refresh, mount, showBook, begin, finish, reset, practiceControls, results: () => state.results, settings: () => state.settings };
+  return { init, refresh, showBook, practiceControls, results: () => state.results, settings: () => state.settings };
 })();

@@ -29,7 +29,7 @@ const ctx = vm.createContext({
 vm.runInContext(
   fs.readFileSync(path.join(__dirname, '../word-review.js'), 'utf8') +
   html.slice(html.indexOf('    function normalizeAnswer(value)'), html.indexOf('    function getWordBookMeta(')) +
-  html.slice(html.indexOf('    function speakPracticeWord('), html.indexOf('    function buildWordQuestion(')) +
+  html.slice(html.indexOf('    function speakPracticeWord('), html.indexOf('    async function submitWordResult(')) +
   html.slice(html.indexOf('    $("#startWordPracticeBtn").addEventListener'), html.indexOf('    $("#refreshAdminSheetBtn").addEventListener')),
   ctx
 );

@@ -3,59 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart English Training</title>
+  <title>명품영수학원 | Smart English Training</title>
+  <meta name="theme-color" content="#102746">
+  <link rel="icon" href="assets/study-book.svg" type="image/svg+xml">
   <style>
-    :root {
-      --bg: #f4f6f1;
-      --panel: #ffffff;
-      --ink: #20241f;
-      --muted: #687168;
-      --line: #d7ddd1;
-      --soft: #eef3ed;
-      --accent: #256f5f;
-      --accent-dark: #174f44;
-      --gold: #a86718;
-      --good: #247447;
-      --bad: #a33d35;
-      --shadow: 0 18px 44px rgba(32, 36, 31, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        linear-gradient(140deg, rgba(37, 111, 95, 0.13), transparent 36%),
-        linear-gradient(315deg, rgba(168, 103, 24, 0.11), transparent 32%),
-        var(--bg);
-      color: var(--ink);
-      font-family: Arial, "Noto Sans KR", sans-serif;
-    }
-
-    main {
-      width: min(1220px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0;
-    }
-
-    header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
     h2, h3 {
       margin: 0;
       letter-spacing: 0;
@@ -96,26 +47,6 @@
       font-weight: 700;
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-    }
-
-    .tab-btn {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      color: #ffffff;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
     .tab-panel {
       display: none;
     }
@@ -141,7 +72,7 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -261,8 +192,8 @@
       border-radius: 8px;
       padding: 10px 12px;
       color: var(--ink);
-      background: #fbfcfa;
-      font: 15px/1.45 Arial, "Noto Sans KR", sans-serif;
+      background: var(--surface);
+      font: 15px/1.45 var(--sans);
       outline: none;
     }
 
@@ -303,7 +234,7 @@
       padding: 12px;
       border: 2px dashed var(--line);
       border-radius: 10px;
-      background: #fbfcfa;
+      background: var(--surface);
     }
 
     .word-answer-zone {
@@ -323,7 +254,7 @@
     }
 
     .word-chip:active { cursor: grabbing; }
-    .drop-active { outline: 3px solid rgba(45, 109, 72, .25); }
+    .drop-active { outline: 3px solid rgba(46, 86, 152, .24); }
 
     .meaning-line {
       margin: 10px 0 0;
@@ -343,7 +274,7 @@
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: #fbfcfa;
+      background: var(--surface);
       line-height: 1.55;
       white-space: pre-wrap;
     }
@@ -352,11 +283,13 @@
     select:focus,
     textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 111, 95, 0.16);
+      box-shadow: 0 0 0 3px rgba(46, 86, 152, 0.14);
     }
 
     button {
-      min-height: 40px;
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 42px;
       border: 1px solid transparent;
       border-radius: 8px;
       padding: 0 14px;
@@ -366,22 +299,22 @@
       cursor: pointer;
     }
 
-    button:hover {
+    button:where(:hover:not(:disabled)) {
       background: var(--accent-dark);
     }
 
     button.secondary {
       color: var(--ink);
-      background: #f4f6f1;
+      background: var(--soft);
       border-color: var(--line);
     }
 
-    button.secondary:hover {
-      background: #e8eee4;
+    button.secondary:where(:hover:not(:disabled)) {
+      background: #e7edf7;
     }
 
     button.gold {
-      background: var(--gold);
+      background: var(--accent);
     }
 
     button:disabled {
@@ -410,7 +343,7 @@
       min-height: 370px;
       border: 1px dashed var(--line);
       border-radius: 8px;
-      background: #fbfcfa;
+      background: var(--surface);
       padding: 12px;
     }
 
@@ -457,7 +390,7 @@
     .sentence:hover,
     .choice:hover {
       border-color: var(--accent);
-      background: #e4efe8;
+      background: #e6eefb;
     }
 
     .num {
@@ -554,7 +487,7 @@
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 8px;
-      background: #f4f6f1;
+      background: var(--soft);
       color: var(--muted);
       line-height: 1.45;
     }
@@ -585,7 +518,7 @@
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: #fbfcfa;
+      background: var(--surface);
     }
 
     .question-main {
@@ -614,7 +547,7 @@
 
     .admin-drilldown { display: grid; gap: 10px; }
     .admin-drilldown details { border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
-    .admin-drilldown details details { margin: 0 12px 10px; background: #fafbf8; }
+    .admin-drilldown details details { margin: 0 12px 10px; background: var(--surface); }
     .admin-drilldown summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; cursor: pointer; font-weight: 750; list-style: none; }
     .admin-drilldown summary::-webkit-details-marker { display: none; }
     .admin-drilldown summary::after { content: "＋"; color: var(--muted); font-size: 18px; }
@@ -642,28 +575,6 @@
       font-size: 12px;
     }
 
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background:
-        linear-gradient(140deg, rgba(37, 111, 95, 0.24), transparent 40%),
-        linear-gradient(315deg, rgba(168, 103, 24, 0.20), transparent 38%),
-        #edf1ea;
-    }
-
-    .login-box {
-      width: min(440px, 100%);
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      padding: 22px;
-    }
-
     .recent-range {
       margin-top: 16px;
       padding: 12px 14px;
@@ -681,30 +592,27 @@
     .review-scroll { overflow-x: auto; max-height: 380px; margin-top: 10px; }
     .review-scroll table { min-width: 590px; }
     .review-scroll th { position: sticky; top: 0; background: var(--soft); }
-    #wordReviewPanel, #wordNotebook, #wordTab section, #wordTab .grid { min-width: 0; }
+    #wordReviewPanel, #wordNotebook, #wordPracticeTab section, #wordPracticeTab .grid { min-width: 0; }
     #wordReviewPanel, #wordNotebook, .recent-range { overflow-wrap: anywhere; }
     .review-card { border-top: 1px solid var(--line); padding: 16px 0; line-height: 1.6; }
     .review-card button { min-height: 36px; }
     .review-card strong { color: var(--accent-dark); }
-    #reviewNotice:empty, #finishReview:empty { display: none; }
-    #wordFeedback.retry, #wordPracticeFeedback.retry { color: #81520c; background: #fff5db; }
-    .login-modes, .login-box form { display: grid; gap: 10px; }
-    .login-modes { grid-template-columns: 1fr 1fr; margin: 22px 0; }
-    .login-box label { font-weight: 700; }
-    .login-box input { width: 100%; min-width: 0; }
-    .login-box .notice:empty { display: none; }
+    #reviewNotice:empty { display: none; }
+    #wordPracticeFeedback.retry { color: #81520c; background: #fff5db; }
     #issueStudentForm, #issuedStudent { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
     #issueStudentForm label, #issuedStudent label { flex: 1 1 190px; margin: 0; min-width: 0; }
     #studentManager input { margin-top: 6px; width: 100%; }
     #studentManager .notice:empty { display: none; }
     #studentManager details, #issuedStudent { margin-top: 16px; }
     #studentRoster { overflow-x: auto; }
+    #studentRoster td:nth-child(2) { font-family: monospace; overflow-wrap: anywhere; }
+    #studentRoster button { white-space: nowrap; margin: 3px; }
+    #studentRoster select { min-width: 110px; }
     .hidden {
       display: none !important;
     }
 
     @media (max-width: 920px) {
-      header,
       .grid,
       .quiz-grid,
       .order-quiz-list {
@@ -734,60 +642,115 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="academy.css">
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icon-defs" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11v5q6 5 12 0v-5M22 9v7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 8 3.5V11c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5.5C6 5 9 4 12 2Z"/><path d="m8.5 11.5 2.5 2.6 4.7-4.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a7.5 6 0 0 1 15 0v1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5V17"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="i-abc" viewBox="0 0 24 24"><rect x="3" y="3" width="17" height="18" rx="2.5"/><path d="M20 17H5.5A2.5 2.5 0 0 0 3 19.5M8 13l3-6h1l3 6m-6-2h5"/></symbol>
+    <symbol id="i-grammar" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6M8 12l4 4L22 5"/></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><path d="M3 4h1v5M3 9h2M3 15q2-2 3 0c1 2-3 3-3 5h3M10 6h11M10 12h11M10 18h11"/></symbol>
+    <symbol id="i-korean" viewBox="0 0 24 24"><path d="M2 6h8q0 8-8 12M15 3v18m0-9h6"/></symbol>
+    <symbol id="i-writing" viewBox="0 0 24 24"><path d="M14 5 19 10M4 15 16.5 2.5a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L9 20l-6 1 1-6ZM14 21h7"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h4"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-.5q3 3.5 0 7m3-10q6 6.5 0 13"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 1 1 14 0v1m-1-16q6 3 0 7m3 4q4 1 4 5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeOff" viewBox="0 0 24 24"><path d="m3 3 18 18M9.5 5q7-2 12.5 7-1.5 2.5-3 3.5M6 6.5 2 12q6 9 14 6m-6-8q-2 5 4 4"/></symbol>
+  </svg>
   <div class="lock-screen" id="lockScreen">
-    <div class="login-box">
-      <h1>Smart English Training</h1>
-      <div class="login-modes" role="group" aria-label="로그인 방식">
-        <button id="studentMode" aria-pressed="true">학생 로그인</button>
-        <button id="adminMode" class="secondary" aria-pressed="false">관리자 로그인</button>
+    <div class="login-shell">
+      <div class="academy-cover">
+        <div class="academy-brand">
+          <span class="academy-seal" aria-hidden="true"><img src="assets/academy-original.png" alt="" width="1050" height="1400"></span>
+          <div><strong>명품영수학원</strong><span lang="en">Prestige English &amp; Math Academy</span></div>
+        </div>
+        <div class="cover-title">
+          <h1 lang="en">Smart English<br><em>Training<span>.</span></em></h1>
+          <p>명품교육은 가치교육입니다.</p>
+        </div>
       </div>
-      <form id="studentLoginForm">
-        <label for="studentAccessId">학생 ID</label>
-        <input id="studentAccessId" placeholder="배정받은 학생 ID 입력" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-        <button id="loginBtn" type="submit" disabled>로그인</button>
-      </form>
-      <form id="adminLoginForm" class="hidden">
-        <label for="adminPassword">관리자 비밀번호</label>
-        <input id="adminPassword" type="password" placeholder="관리자 비밀번호 입력" autocomplete="current-password" required>
-        <button id="adminLoginBtn" type="submit" disabled>관리자 로그인</button>
-      </form>
-      <div class="notice" id="loginNotice" role="status"></div>
+      <div class="login-box">
+        <h2>로그인</h2>
+        <p id="loginGuide">학원에서 발급받은 학생 ID를 입력해 주세요.</p>
+        <div class="login-modes" role="group" aria-label="로그인 방식">
+          <button id="studentMode" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>학생</button>
+          <button id="adminMode" class="secondary" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>관리자</button>
+        </div>
+        <form id="studentLoginForm">
+          <label for="studentAccessId">학생 ID</label>
+          <div class="login-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+            <input id="studentAccessId" placeholder="학생 ID 입력" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <button id="loginBtn" type="submit" disabled>로그인<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <form id="adminLoginForm" class="hidden">
+          <label for="adminPassword">관리자 비밀번호</label>
+          <div class="login-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input id="adminPassword" type="password" placeholder="비밀번호 입력" autocomplete="current-password" required>
+            <button id="passwordToggle" type="button" aria-label="비밀번호 보기" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+          <button id="adminLoginBtn" type="submit" disabled>관리자 로그인<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="notice" id="loginNotice" role="status"></div>
+        <p class="login-help"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="loginHelp">ID를 잊으셨다면 담당 선생님께 문의해 주세요.</span></p>
+      </div>
     </div>
+    <small class="login-footer" lang="en">© Prestige English &amp; Math Academy</small>
   </div>
 
   <main class="hidden">
     <header>
-      <div>
-        <h1>Smart English Training</h1>
-        <p class="sub">단어, Grammar, 순서 맞추기, Writing, Listening 학습을 한곳에서 관리합니다.</p>
-      </div>
-      <div class="top-actions">
-        <span id="accountSyncStatus" role="status"></span>
-        <span class="pill" id="accountRole">계정 확인 중</span>
-        <button class="secondary" id="logoutBtn">잠금</button>
+      <div class="header-inner">
+        <div class="academy-brand">
+          <span class="academy-seal" aria-hidden="true"><img src="assets/academy-original.png" alt="" width="1050" height="1400"></span>
+          <div><strong>명품영수학원</strong><span lang="en">Prestige English &amp; Math Academy</span></div>
+        </div>
+        <div class="top-actions">
+          <span id="accountSyncStatus" role="status"></span>
+          <div class="account-summary"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="accountRole">계정 확인 중</span></div>
+          <button class="secondary" id="logoutBtn" aria-label="로그아웃"><svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg><span>로그아웃</span></button>
+        </div>
       </div>
     </header>
 
     <nav class="tabs" aria-label="기능 선택">
-      <button class="tab-btn active" data-tab="adminTab">내 학습 기록</button>
-      <button class="tab-btn" data-tab="wordTab">Word Test</button>
-      <button class="tab-btn" data-tab="wordPracticeTab">Word Practice</button>
-      <button class="tab-btn" data-tab="definitionTab">영영풀이</button>
-      <button class="tab-btn" data-tab="grammarTab">Grammar</button>
-      <button class="tab-btn" data-tab="passageTab">순서 맞추기</button>
-      <button class="tab-btn" data-tab="koreanOrderTab">한글 순서</button>
-      <button class="tab-btn" data-tab="writingTab">Writing Test</button>
-      <button class="tab-btn" data-tab="writingPracticeTab">Writing Practice</button>
-      <button class="tab-btn" data-tab="listeningTab">Listening Test</button>
-      <button class="tab-btn" data-tab="listeningPracticeTab">Listening Practice (hard)</button>
-      <button class="tab-btn" data-tab="listeningPractice3Tab">Listening Practice (normal)</button>
+      <button id="subjectsToggle" aria-expanded="false" aria-controls="subjectTabs" aria-label="전체 학습 메뉴">
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="tab-list" id="subjectTabs">
+        <button class="tab-btn" data-tab="wordPracticeTab"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Word Practice</button>
+        <button class="tab-btn" data-tab="definitionTab"><svg class="icon" aria-hidden="true"><use href="#i-abc"/></svg>영영풀이</button>
+        <button class="tab-btn" data-tab="grammarTab"><svg class="icon" aria-hidden="true"><use href="#i-grammar"/></svg>Grammar</button>
+        <button class="tab-btn" data-tab="passageTab"><svg class="icon" aria-hidden="true"><use href="#i-order"/></svg>순서 맞추기</button>
+        <button class="tab-btn" data-tab="koreanOrderTab"><svg class="icon" aria-hidden="true"><use href="#i-korean"/></svg>한글 순서</button>
+        <button class="tab-btn" data-tab="writingTab"><svg class="icon" aria-hidden="true"><use href="#i-writing"/></svg>Writing Test</button>
+        <button class="tab-btn" data-tab="writingPracticeTab"><svg class="icon" aria-hidden="true"><use href="#i-notebook"/></svg>Writing Practice</button>
+        <button class="tab-btn" data-tab="listeningTab"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Listening</button>
+        <button class="tab-btn" data-tab="adminTab"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>내 학습 기록</button>
+      </div>
     </nav>
 
     <div class="tab-panel" id="definitionTab">
       <section>
-        <div class="section-head"><h2>영영풀이</h2><span class="pill" id="definitionProgress">0 / 0</span></div>
+        <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-abc"/></svg>영영풀이</h2><span class="pill" id="definitionProgress">0 / 0</span></div>
         <div class="body">
           <p class="sub">영어로 된 풀이를 읽고 알맞은 영어 단어를 입력하세요.</p>
           <div class="field"><label for="definitionUnit">단원</label><select id="definitionUnit" disabled></select></div>
@@ -810,7 +773,7 @@
     <div class="tab-panel" id="grammarTab">
       <section>
         <div class="section-head">
-          <h2>Grammar</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-grammar"/></svg>Grammar</h2>
         </div>
         <div class="body">
           <div class="field-row">
@@ -872,7 +835,7 @@
     <div class="tab-panel" id="passageTab">
       <section>
         <div class="section-head">
-          <h2>지문 순서 맞추기</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-order"/></svg>지문 순서 맞추기</h2>
           <div class="top-actions">
             <span class="pill" id="sentenceStat">0문장</span>
             <button class="secondary" id="reloadPassagesBtn">DB 새로고침</button>
@@ -923,7 +886,7 @@
     <div class="tab-panel" id="koreanOrderTab">
       <section>
         <div class="section-head">
-          <h2>한글 순서 맞추기</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-korean"/></svg>한글 순서 맞추기</h2>
           <div class="top-actions">
             <span class="pill" id="koreanSentenceStat">0조각</span>
             <button class="secondary" id="koreanReloadPassagesBtn">DB 새로고침</button>
@@ -974,7 +937,7 @@
     <div class="tab-panel" id="writingTab">
       <section>
         <div class="section-head">
-          <h2>Writing Test</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-writing"/></svg>Writing Test</h2>
           <span class="pill" id="writingProgress">0 / 0</span>
         </div>
         <div class="body">
@@ -1024,7 +987,7 @@
 
     <div class="tab-panel" id="writingPracticeTab">
       <section>
-        <div class="section-head"><h2>Writing Practice</h2><span class="pill" id="writingPracticeProgress">0 / 0</span></div>
+        <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-notebook"/></svg>Writing Practice</h2><span class="pill" id="writingPracticeProgress">0 / 0</span></div>
         <div class="body">
           <div class="field-row">
             <div class="field"><label for="writingPracticeNickname">이름</label><input id="writingPracticeNickname" placeholder="예: 김민준"></div>
@@ -1045,9 +1008,11 @@
     </div>
 
     <div class="tab-panel" id="listeningTab">
+      <div id="listeningStatus" class="notice hidden" role="status"></div>
+      <div data-listening-level="Hard" class="hidden">
       <section>
         <div class="section-head">
-          <h2>Listening Test</h2>
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Listening · Hard</h2>
           <span class="pill" id="listeningProgress">0 / 0</span>
         </div>
         <div class="body">
@@ -1072,10 +1037,10 @@
               <label for="listeningPartSelect">파트</label>
               <select id="listeningPartSelect"></select>
             </div>
-            <button id="startListeningBtn">Listening Test 시작</button>
+            <button id="startListeningBtn">Listening · Hard 시작</button>
           </div>
           <div class="question listening-prompt" style="margin-top: 12px;">
-            <button class="sound-button" id="playListeningBtn" type="button" disabled aria-label="영어 문장 듣기" title="영어 문장 듣기">🔊</button>
+            <button class="sound-button" id="playListeningBtn" type="button" disabled aria-label="영어 문장 듣기" title="영어 문장 듣기"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
             <div>
               <h3>아이콘을 눌러 문장을 들으세요.</h3>
               <p class="question-sub" id="listeningWordCount">(0단어)</p>
@@ -1098,9 +1063,9 @@
       </section>
     </div>
 
-    <div class="tab-panel" id="listeningPracticeTab">
+    <div data-listening-level="Normal" class="hidden">
       <section>
-        <div class="section-head"><h2>Listening Practice (hard)</h2><span class="pill" id="listeningPracticeProgress">0 / 0</span></div>
+        <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Listening · Normal</h2><span class="pill" id="listeningPracticeProgress">0 / 0</span></div>
         <div class="body">
           <div class="field-row">
             <div class="field"><label for="listeningPracticeNickname">이름</label><input id="listeningPracticeNickname" placeholder="예: 김민준"></div>
@@ -1108,23 +1073,23 @@
             <div class="field"><label for="listeningPracticeTextbookSelect">교과서</label><select id="listeningPracticeTextbookSelect"></select></div>
             <div class="field"><label for="listeningPracticeLessonSelect">단원</label><select id="listeningPracticeLessonSelect"></select></div>
             <div class="field"><label for="listeningPracticePartSelect">파트</label><select id="listeningPracticePartSelect"></select></div>
-            <button id="startListeningPracticeBtn">Listening Practice (hard) 시작</button>
+            <button id="startListeningPracticeBtn">Listening · Normal 시작</button>
           </div>
           <div class="question listening-prompt" style="margin-top: 12px; flex-direction: column;">
-            <div style="display:flex; align-items:center; gap:14px;"><button class="sound-button" id="playListeningPracticeBtn" type="button" disabled aria-label="영어 문장 듣기">🔊</button><div><h3>아이콘을 눌러 문장을 들으세요.</h3><p class="question-sub" id="listeningPracticeWordCount">(0단어)</p></div></div>
+            <div style="display:flex; align-items:center; gap:14px;"><button class="sound-button" id="playListeningPracticeBtn" type="button" disabled aria-label="영어 문장 듣기"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button><div><h3>아이콘을 눌러 문장을 들으세요.</h3><p class="question-sub" id="listeningPracticeWordCount">(0단어)</p></div></div>
             <p class="meaning-line" id="listeningPracticeMeaning">문장의 뜻이 여기에 표시됩니다.</p>
           </div>
           <div class="field" style="margin-top: 12px;"><label for="listeningPracticeAnswer">받아쓰기 답안</label><textarea class="listening-answer" id="listeningPracticeAnswer" placeholder="들은 영어 문장을 입력하세요." disabled></textarea></div>
           <div class="toolbar"><button id="submitListeningPracticeBtn" disabled>답안 확인</button><button class="secondary" id="nextListeningPracticeBtn" disabled>다음</button></div>
-          <div class="feedback" id="listeningPracticeFeedback">학습 범위를 선택하고 Listening Practice (hard)를 시작하세요.</div>
+          <div class="feedback" id="listeningPracticeFeedback">학습 범위를 선택하고 Listening · Normal을 시작하세요.</div>
           <div class="answer-comparison hidden" id="listeningPracticeComparison"><div><strong>내 답안</strong><div id="listeningPracticeUserAnswer" style="margin-top:7px;"></div></div><div><strong>정답</strong><div id="listeningPracticeCorrectAnswer" style="margin-top:7px;"></div></div></div>
         </div>
       </section>
     </div>
 
-    <div class="tab-panel" id="listeningPractice3Tab">
+    <div data-listening-level="Basic" class="hidden">
       <section>
-        <div class="section-head"><h2>Listening Practice (normal)</h2><span class="pill" id="listeningPractice3Progress">0 / 0</span></div>
+        <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Listening · Basic</h2><span class="pill" id="listeningPractice3Progress">0 / 0</span></div>
         <div class="body">
           <div class="field-row">
             <div class="field"><label for="listeningPractice3Nickname">이름</label><input id="listeningPractice3Nickname" placeholder="예: 김민준"></div>
@@ -1132,10 +1097,10 @@
             <div class="field"><label for="listeningPractice3TextbookSelect">교과서</label><select id="listeningPractice3TextbookSelect"></select></div>
             <div class="field"><label for="listeningPractice3LessonSelect">단원</label><select id="listeningPractice3LessonSelect"></select></div>
             <div class="field"><label for="listeningPractice3PartSelect">파트</label><select id="listeningPractice3PartSelect"></select></div>
-            <button id="startListeningPractice3Btn">Listening Practice (normal) 시작</button>
+            <button id="startListeningPractice3Btn">Listening · Basic 시작</button>
           </div>
           <div class="question listening-prompt" style="margin-top: 12px; flex-direction: column;">
-            <div style="display:flex; align-items:center; gap:14px;"><button class="sound-button" id="playListeningPractice3Btn" type="button" disabled aria-label="영어 문장 듣기">🔊</button><div><h3>아이콘을 눌러 문장을 들은 뒤 단어를 배열하세요.</h3><p class="question-sub" id="listeningPractice3WordCount">(0단어)</p></div></div>
+            <div style="display:flex; align-items:center; gap:14px;"><button class="sound-button" id="playListeningPractice3Btn" type="button" disabled aria-label="영어 문장 듣기"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button><div><h3>아이콘을 눌러 문장을 들은 뒤 단어를 배열하세요.</h3><p class="question-sub" id="listeningPractice3WordCount">(0단어)</p></div></div>
             <p class="meaning-line" id="listeningPractice3Meaning">문장의 뜻이 여기에 표시됩니다.</p>
           </div>
           <div class="field" style="margin-top: 12px;"><label>섞인 단어 — 터치하거나 드래그하세요</label><div class="word-bank" id="listeningPractice3Bank"></div></div>
@@ -1147,11 +1112,13 @@
       </section>
     </div>
 
+    </div>
+
     <div class="tab-panel" id="wordPracticeTab">
       <div class="grid">
         <section>
           <div class="section-head">
-            <h2>Word Practice 설정</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>연습 설정</h2>
             <span class="pill" id="wordPracticeProgress">0 / 0</span>
           </div>
           <div class="body">
@@ -1174,7 +1141,7 @@
               </div>
               <select class="hidden" id="wordPracticeBookSelect" aria-hidden="true" tabindex="-1"></select>
             </div>
-            <div class="recent-range" id="wordPracticeRecent" aria-live="polite">최근 연습 범위를 확인하고 있습니다.</div>
+            <div class="recent-range"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><div id="wordPracticeRecent" aria-live="polite">최근 연습 범위를 확인하고 있습니다.</div></div>
             <div class="field-row" style="margin-top: 12px;">
               <div class="field">
                 <label for="wordPracticeStart">시작 단어 번호</label>
@@ -1186,8 +1153,8 @@
               </div>
             </div>
             <div class="toolbar">
-              <button id="startWordPracticeBtn">연습 시작</button>
-              <button class="secondary" id="resetWordPracticeBtn">처음으로</button>
+              <button id="startWordPracticeBtn">연습 시작<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button class="secondary" id="resetWordPracticeBtn"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>처음으로</button>
             </div>
             <div class="notice" id="wordPracticeNotice">단어장을 선택하면 사용할 수 있는 번호 범위를 알려드립니다.</div>
           </div>
@@ -1195,17 +1162,13 @@
 
         <section>
           <div class="section-head">
-            <h2 id="wordPracticeStageTitle">Word Practice</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span id="wordPracticeStageTitle">Word Practice</span></h2>
             <span class="pill" id="wordPracticeStage">대기</span>
           </div>
           <div class="body">
-            <div class="question" id="wordPracticeQuestion">
-              <h3>단어 연습을 시작하세요.</h3>
-              <p class="question-main">Ready</p>
-              <p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0~4단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>
-            </div>
+            <div class="question" id="wordPracticeQuestion" aria-live="polite"></div>
             <div class="toolbar hidden" id="wordPracticeSoundBox">
-              <button class="sound-button" id="playWordPracticeBtn" type="button" aria-label="단어 듣기">🔊</button>
+              <button class="sound-button" id="playWordPracticeBtn" type="button" aria-label="단어 듣기"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
               <span class="pill" id="wordPracticeReplayCount">음성 0 / 3</span>
             </div>
             <div class="choice-list hidden" id="wordPracticeChoices"></div>
@@ -1225,89 +1188,13 @@
           </div>
         </section>
       </div>
-    </div>
-
-    <div class="tab-panel" id="wordTab">
-      <div class="grid">
-        <section>
-          <div class="section-head">
-            <h2>응시 정보</h2>
-            <span class="pill" id="wordProgress">0 / 0</span>
-          </div>
-          <div class="body">
-            <div class="field-row">
-              <div class="field">
-                <label for="studentName">이름</label>
-                <input id="studentName" placeholder="예: 김민준">
-              </div>
-              <div class="field">
-                <label for="wordGradeSelect">학년</label>
-                <select id="wordGradeSelect"></select>
-              </div>
-              <div class="field">
-                <label for="wordTextbookSelect">교과서</label>
-                <select id="wordTextbookSelect"></select>
-              </div>
-              <div class="field">
-                <label for="wordLessonSelect">단원</label>
-                <select id="wordLessonSelect"></select>
-              </div>
-              <select class="hidden" id="wordBookSelect" aria-hidden="true" tabindex="-1"></select>
-            </div>
-            <div class="recent-range" id="wordRecent" aria-live="polite">최근 응시 범위를 확인하고 있습니다.</div>
-            <div class="field-row" style="margin-top: 12px;">
-              <div class="field">
-                <label for="wordStart">시작 단어 번호 (포함)</label>
-                <input id="wordStart" type="number" min="1" step="1" placeholder="예: 1">
-              </div>
-              <div class="field">
-                <label for="wordEnd">끝 단어 번호 (포함)</label>
-                <input id="wordEnd" type="number" min="1" step="1" placeholder="예: 50">
-              </div>
-            </div>
-            <div class="toolbar">
-              <button id="startWordBtn">단어 시험 시작</button>
-              <button class="secondary" id="resetWordBtn">처음으로</button>
-            </div>
-            <div class="notice" id="wordNotice">단어장을 선택하면 사용할 수 있는 번호 범위를 알려드립니다.</div>
-          </div>
-        </section>
-
-        <section>
-          <div class="section-head">
-            <h2>문제</h2>
-            <span class="pill" id="wordType">대기</span>
-          </div>
-          <div class="body">
-            <div class="question" id="wordQuestion">
-              <h3>단어 시험을 시작하세요.</h3>
-              <p class="question-main">Ready</p>
-              <p class="question-sub">범위 전체를 영어→한글 주관식으로 먼저 응시합니다. 한글→영어는 일반 단어장은 객관식, 교과서 단어는 주관식입니다.</p>
-            </div>
-            <div class="choice-list" id="choiceList"></div>
-            <div class="toolbar hidden" id="wordTestSoundBox">
-              <button type="button" class="secondary" id="playWordTestBtn">다시 듣기</button>
-            </div>
-            <div class="toolbar" id="shortAnswerBox">
-              <input id="shortAnswer" placeholder="정답 입력" aria-label="단어 시험 정답" autocomplete="off" spellcheck="false" autocapitalize="none">
-            </div>
-            <div class="toolbar" id="wordNextBox">
-              <button id="nextWordBtn" disabled>다음</button>
-            </div>
-            <div class="feedback" id="wordFeedback" role="status">아직 진행 중인 시험이 없습니다.</div>
-            <div class="toolbar" id="finishReview"></div>
-          </div>
-        </section>
-      </div>
       <section id="wordNotebook">
-        <div class="section-head"><h2>통합 단어 오답노트</h2><span class="pill" id="noteCount">0문항</span></div>
+        <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-notebook"/></svg>누적 오답노트</h2><span class="pill" id="noteCount">0문항</span></div>
         <div class="body">
           <div id="noteSummary" class="review-meta"></div>
-          <p id="weeklyRange" class="review-meta"></p>
           <div class="toolbar">
-            <button id="retryWeekly" class="secondary" disabled>이번 주 시험 오답</button>
-            <button id="retryBook" class="secondary" disabled>선택 단어장 오답</button>
-            <button id="retryAll" disabled>전체 오답</button>
+            <button id="retryBook" class="secondary" disabled>선택 단어장 누적 오답</button>
+            <button id="retryAll" disabled>전체 누적 오답</button>
           </div>
           <details id="noteDetails"><summary>문항별 오답 보기</summary><div class="review-scroll" id="noteRows"></div></details>
         </div>
@@ -1318,13 +1205,14 @@
       <div class="admin-stack">
         <section id="studentManager" class="hidden">
           <div class="section-head">
-            <h2>학생 ID 발급</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>학생 ID 발급</h2>
             <span class="pill" id="studentCount">학생 목록</span>
           </div>
           <div class="body">
             <form id="issueStudentForm" autocomplete="off">
               <label>학생 이름<input id="newStudentName" maxlength="40" placeholder="이름 입력" required></label>
               <label>학생 ID<input id="newStudentId" maxlength="32" autocapitalize="none" spellcheck="false" placeholder="비워 두면 자동 생성"></label>
+              <label>Listening 난이도<select id="newListeningLevel"><option>Basic</option><option>Normal</option><option>Hard</option></select></label>
               <button type="button" class="secondary" id="generateStudentId">자동 생성</button>
               <button type="submit" id="issueStudentBtn">ID 발급</button>
             </form>
@@ -1335,14 +1223,16 @@
               <button class="secondary" id="closeStudentId">닫기</button>
             </div>
             <div class="notice" role="status" id="issueNotice"></div>
-            <details><summary>등록 학생 목록 · 계정 삭제</summary>
-              <p>로그인 ID는 발급 직후에만 표시됩니다. 기록 식별번호는 학습 기록에서 학생을 구분하는 번호입니다.</p>
+            <details><summary>등록 학생 목록 · Listening 난이도 및 ID 관리</summary>
+              <p>난이도를 바꾸면 자동으로 저장됩니다. Basic은 단어 배열, Normal은 뜻을 보고 받아쓰기, Hard는 듣고 받아쓰기입니다.</p>
+              <div class="notice" id="levelNotice" role="status"></div>
+              <p>학생 ID는 본인에게만 알려 주세요. ID가 보이지 않으면 ‘ID 재지정’에서 기존 ID나 새 ID를 입력하세요. 학습 기록은 유지됩니다.</p>
               <div id="studentRoster"></div><div id="deleteNotice" class="notice" role="status"></div>
             </details>
           </div>
         </section>
         <section class="hidden" id="wordReviewPanel">
-          <div class="section-head"><h2>단어 시험·연습 오답 관리</h2><span class="pill" id="reviewCount"></span></div>
+          <div class="section-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>단어 오답 관리</h2><span class="pill" id="reviewCount"></span></div>
           <div class="body">
             <div id="reviewStudents"></div>
             <div class="field-row" style="margin-top:16px">
@@ -1360,7 +1250,7 @@
         </section>
         <section class="hidden" id="adminDataPanel">
           <div class="section-head">
-            <h2>시험 결과</h2>
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>학습 기록</h2>
             <div class="top-actions">
               <span class="pill" id="dataStat">0개</span>
               <button class="secondary" id="refreshAdminSheetBtn">시트 새로고침</button>
@@ -1397,10 +1287,8 @@
 
     let passageManifest = [];
 
-    let wordSession = null;
     let wordPracticeSession = null;
     let wordBookManifest = [];
-    let currentBookWords = [];
     let currentPracticeWords = [];
     let writingSession = null;
     let writingPracticeSession = null;
@@ -1490,29 +1378,32 @@
     function showEnglishAccount(user) {
       if (!user) return;
       const admin = window.englishAccount.isAdmin();
+      setPasswordVisible(false);
       $("#studentLoginForm").reset();
       $("#adminLoginForm").reset();
-      $("#accountRole").textContent = admin ? "관리자" : "학생 계정";
-      $("#logoutBtn").textContent = "로그아웃";
+      $("#accountRole").textContent = admin ? "관리자" : user.app_metadata?.student_name || "학생 계정";
       $("nav.tabs").classList.toggle("hidden", admin);
       $("#studentManager").classList.toggle("hidden", !admin);
       $("#wordReviewPanel").classList.toggle("hidden", !admin);
       if (!admin) {
-        for (const input of $$('#studentName, #wordPracticeName, input[id$="Nickname"]')) {
+        displayListeningLevel(user);
+        for (const input of $$('#wordPracticeName, input[id$="Nickname"]')) {
           input.value = user.app_metadata?.student_name || "";
         }
       }
       WordReviewUI.refresh();
       if (admin) loadStudentRoster();
-      $('.tab-btn[data-tab="adminTab"]').textContent = "내 학습 기록";
       $("#adminDataPanel").classList.remove("hidden");
       $("#refreshAdminSheetBtn").textContent = admin ? "기록 새로고침" : "저장 및 판정 새로고침";
-      switchTab(admin ? "adminTab" : "wordTab");
+      switchTab(admin ? "adminTab" : "wordPracticeTab");
       $("main").classList.remove("hidden");
       $("#lockScreen").classList.add("hidden");
     }
 
     function selectLoginMode(admin) {
+      $("#loginGuide").textContent = admin ? "관리자 비밀번호를 입력해 주세요." : "학원에서 발급받은 학생 ID를 입력해 주세요.";
+      $("#loginHelp").textContent = admin ? "관리자 전용 계정으로만 접속할 수 있습니다." : "ID를 잊으셨다면 담당 선생님께 문의해 주세요.";
+      setPasswordVisible(false);
       $("#studentLoginForm").classList.toggle("hidden", admin);
       $("#adminLoginForm").classList.toggle("hidden", !admin);
       for (const [button, active] of [[$("#studentMode"), !admin], [$("#adminMode"), admin]]) {
@@ -1538,11 +1429,73 @@
       }
     }
 
+    const listeningLevels = ["Basic", "Normal", "Hard"];
+    function displayListeningLevel(user) {
+      const saved = user.app_metadata?.english_listening;
+      const level = listeningLevels.includes(saved) ? saved : "Basic";
+      for (const panel of $$("[data-listening-level]")) {
+        panel.classList.toggle("hidden", panel.dataset.listeningLevel !== level);
+      }
+      return level;
+    }
+
+    function listeningHistoryLabel(mode) {
+      if (mode === "Listening Practice (normal)") return "Listening · Basic";
+      if (mode === "Listening Practice (hard)") return "Listening · Normal";
+      if (!mode || mode === "Listening" || mode === "Listening Test") return "Listening · Hard";
+      return mode;
+    }
+
+    let listeningRequest = 0;
+    async function refreshListeningLevel() {
+      const request = ++listeningRequest;
+      const notice = $("#listeningStatus");
+      try {
+        const { data, error } = await window.englishAccount.client.auth.getUser();
+        if (request !== listeningRequest) return;
+        if (error || !data?.user || window.englishAccount.isAdmin()) throw new Error();
+        notice.classList.add("hidden");
+        return displayListeningLevel(data.user);
+      } catch {
+        if (request !== listeningRequest) return;
+        notice.classList.remove("hidden");
+        setMessage(notice, "Listening 난이도를 확인하지 못했습니다. 연결을 확인한 뒤 다시 시작하세요.", "bad");
+      }
+    }
+
+    async function canStartListening(expected) {
+      const level = await refreshListeningLevel();
+      if (!level || !$("#listeningTab").classList.contains("active")) return;
+      if (level === expected) return true;
+      $("#listeningStatus").classList.remove("hidden");
+      setMessage($("#listeningStatus"), "난이도가 " + level + "으로 변경됐습니다. 범위를 확인한 뒤 시작하세요.");
+    }
+
+    function centerActiveTab() {
+      const current = $("#subjectTabs .active");
+      const list = $("#subjectTabs");
+      if (current && list.scrollWidth > list.clientWidth) {
+        list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+      }
+    }
+
+    function setSubjectMenu(open) {
+      $("#subjectsToggle").setAttribute("aria-expanded", String(open));
+      if (!open) centerActiveTab();
+    }
+
     function switchTab(tabId) {
-      if (tabId === "wordTab" || tabId === "wordPracticeTab") WordReviewUI.mount(tabId);
+      if (tabId === "wordPracticeTab") WordReviewUI.showBook();
       if (tabId === 'adminTab') renderAdminData();
-      if (!["listeningTab", "listeningPracticeTab", "listeningPractice3Tab", "wordPracticeTab"].includes(tabId)) window.speechSynthesis?.cancel();
-      $$(".tab-btn").forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
+      if (tabId === "listeningTab") refreshListeningLevel();
+      if (!$("#" + tabId).classList.contains("active")) window.speechSynthesis?.cancel();
+      for (const button of $$(".tab-btn")) {
+        const active = button.dataset.tab === tabId;
+        button.classList.toggle("active", active);
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      }
+      setSubjectMenu(false);
       $$(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === tabId));
     }
 
@@ -2381,6 +2334,7 @@
     }
 
     async function startListeningQuiz() {
+      if (!await canStartListening("Hard")) return;
       const nickname = $("#listeningNickname").value.trim();
       const meta = passageManifest.find((item) => item.path === $("#listeningPartSelect").value);
       if (!nickname) {
@@ -2483,6 +2437,7 @@
       const finished = listeningSession;
       const total = finished.sentences.length;
       const result = {
+        mode: "Listening · Hard",
         takenAt: new Date().toLocaleString("ko-KR"),
         nickname: finished.nickname,
         grade: finished.meta.grade,
@@ -2547,6 +2502,7 @@
     }
 
     async function startListeningPractice() {
+      if (!await canStartListening("Normal")) return;
       const nickname = $("#listeningPracticeNickname").value.trim();
       const meta = passageManifest.find((item) => item.path === $("#listeningPracticePartSelect").value);
       if (!nickname) return setMessage($("#listeningPracticeFeedback"), "이름을 먼저 입력하세요.", "bad");
@@ -2625,15 +2581,16 @@
     function nextListeningPracticeQuestion() {
       const session = listeningPracticeSession; if (!session || !session.awaitingNext) return;
       if (session.index < session.questions.length - 1) { session.index += 1; return renderListeningPracticeQuestion(); }
-      const result = { takenAt: new Date().toLocaleString("ko-KR"), nickname: session.nickname, grade: session.meta.grade, textbook: session.meta.textbook, lesson: session.meta.lessonLabel, part: session.meta.partLabel, total: session.questions.length, wrongAnswers: session.wrongAnswers, mode: "Listening Practice (hard)" };
+      const result = { takenAt: new Date().toLocaleString("ko-KR"), nickname: session.nickname, grade: session.meta.grade, textbook: session.meta.textbook, lesson: session.meta.lessonLabel, part: session.meta.partLabel, total: session.questions.length, wrongAnswers: session.wrongAnswers, mode: "Listening · Normal" };
       const stored = readJson(STORAGE.listeningResults, []); stored.unshift(result); writeJson(STORAGE.listeningResults, stored);
       listeningPracticeSession = null; window.speechSynthesis?.cancel();
       $("#listeningPracticeProgress").textContent = `${result.total} / ${result.total}`; $("#listeningPracticeWordCount").textContent = "(완료)"; $("#listeningPracticeMeaning").textContent = "학습을 완료했습니다.";
       $("#listeningPracticeAnswer").value = ""; $("#listeningPracticeAnswer").disabled = true; $("#playListeningPracticeBtn").disabled = true; $("#submitListeningPracticeBtn").disabled = true; $("#nextListeningPracticeBtn").disabled = true; $("#listeningPracticeComparison").classList.add("hidden");
-      renderListeningWrongAnswers(getLocalListeningWrongAnswers()); setMessage($("#listeningPracticeFeedback"), `Listening Practice (hard) ${result.total}문장을 완료했습니다. 결과를 저장했습니다.`, "good"); submitListeningResult(result);
+      renderListeningWrongAnswers(getLocalListeningWrongAnswers()); setMessage($("#listeningPracticeFeedback"), `Listening · Normal ${result.total}문장을 완료했습니다. 결과를 저장했습니다.`, "good"); submitListeningResult(result);
     }
 
     async function startListeningPractice3() {
+      if (!await canStartListening("Basic")) return;
       const nickname = $("#listeningPractice3Nickname").value.trim();
       const meta = passageManifest.find((item) => item.path === $("#listeningPractice3PartSelect").value);
       if (!nickname) return setMessage($("#listeningPractice3Feedback"), "이름을 먼저 입력하세요.", "bad");
@@ -2763,7 +2720,7 @@
         renderListeningPractice3Question();
         return setMessage($("#listeningPractice3Feedback"), `사이클 ${session.cycle - 1}을 마쳤습니다. 틀린 ${retryQuestions.length}문장만 다시 시험합니다.`, "bad");
       }
-      const result = { takenAt: new Date().toLocaleString("ko-KR"), nickname: session.nickname, grade: session.meta.grade, textbook: session.meta.textbook, lesson: session.meta.lessonLabel, part: session.meta.partLabel, total: session.allQuestions.length, wrongAnswers: session.firstWrongAnswers, mode: "Listening Practice (normal)" };
+      const result = { takenAt: new Date().toLocaleString("ko-KR"), nickname: session.nickname, grade: session.meta.grade, textbook: session.meta.textbook, lesson: session.meta.lessonLabel, part: session.meta.partLabel, total: session.allQuestions.length, wrongAnswers: session.firstWrongAnswers, mode: "Listening · Basic" };
       const stored = readJson(STORAGE.listeningResults, []); stored.unshift(result); writeJson(STORAGE.listeningResults, stored);
       listeningPractice3Session = null;
       window.speechSynthesis?.cancel();
@@ -3178,9 +3135,7 @@
     }
 
     function getWordSelectorIds(prefix) {
-      return prefix === "wordPractice"
-        ? { grade: "#wordPracticeGradeSelect", textbook: "#wordPracticeTextbookSelect", lesson: "#wordPracticeLessonSelect", book: "#wordPracticeBookSelect" }
-        : { grade: "#wordGradeSelect", textbook: "#wordTextbookSelect", lesson: "#wordLessonSelect", book: "#wordBookSelect" };
+      return { grade: "#wordPracticeGradeSelect", textbook: "#wordPracticeTextbookSelect", lesson: "#wordPracticeLessonSelect", book: "#wordPracticeBookSelect" };
     }
 
     function renderWordBookSelectors(prefix) {
@@ -3220,11 +3175,8 @@
     }
 
     function syncWordRangeControls(prefix) {
-      const practice = prefix === "wordPractice";
-      const words = practice ? currentPracticeWords : currentBookWords;
-      const inProgress = practice ? wordPracticeSession && wordPracticeSession.stage !== "complete" : wordSession;
-      const disabled = !words.length || Boolean(inProgress);
-      $(practice ? "#startWordPracticeBtn" : "#startWordBtn").disabled = disabled;
+      const disabled = !currentPracticeWords.length || Boolean(wordPracticeSession && wordPracticeSession.stage !== "complete");
+      $("#startWordPracticeBtn").disabled = disabled;
       $("#" + prefix + "Start").disabled = disabled;
       $("#" + prefix + "End").disabled = disabled;
     }
@@ -3234,26 +3186,22 @@
         const manifest = await readWordSource("words.json", JSON.parse);
         wordBookManifest = manifest.map(getWordBookMeta);
       } catch {
-        for (const prefix of ["word", "wordPractice"]) {
-          syncWordRangeControls(prefix);
-          setMessage($("#" + prefix + "Notice"), "단어장 목록을 열 수 없습니다. word-bundle.js가 있는지 확인하고 새로고침하세요.", "bad");
-        }
+        syncWordRangeControls("wordPractice");
+        setMessage($("#wordPracticeNotice"), "단어장 목록을 열 수 없습니다. word-bundle.js가 있는지 확인하고 새로고침하세요.", "bad");
         return;
       }
-      renderWordBookSelectors("word");
       renderWordBookSelectors("wordPractice");
     }
 
-    const bookRequests = { word: 0, wordPractice: 0 };
+    let bookRequest = 0;
     async function loadSelectedWordBook(prefix) {
       const book = wordBookManifest[Number($(getWordSelectorIds(prefix).book).value)];
-      const request = ++bookRequests[prefix];
+      $("#wordPracticeTab").classList.toggle("meaning-only", skipsSpelling(book));
+      const request = ++bookRequest;
       const start = $("#" + prefix + "Start");
       const end = $("#" + prefix + "End");
       const notice = $("#" + prefix + "Notice");
-      const practice = prefix === "wordPractice";
-      if (practice) currentPracticeWords = [];
-      else currentBookWords = [];
+      currentPracticeWords = [];
       start.value = end.value = "";
       syncWordRangeControls(prefix);
       WordReviewUI.showBook();
@@ -3261,9 +3209,8 @@
       setMessage(notice, book.title + " 단어장을 불러오는 중입니다.");
       try {
         const words = await readWordSource(book.path, parseWordBook);
-        if (request !== bookRequests[prefix]) return;
-        if (practice) currentPracticeWords = words;
-        else currentBookWords = words;
+        if (request !== bookRequest) return;
+        currentPracticeWords = words;
         const min = words[0].number;
         const max = words[words.length - 1].number;
         start.min = end.min = min;
@@ -3273,7 +3220,7 @@
         syncWordRangeControls(prefix);
         setMessage(notice, book.title + ": " + words.length + "개 단어, 선택 가능 번호 " + min + "~" + max, "good");
       } catch {
-        if (request !== bookRequests[prefix]) return;
+        if (request !== bookRequest) return;
         setMessage(notice, book.title + " 단어장을 열 수 없습니다. 파일을 확인한 뒤 단어장을 다시 선택하세요.", "bad");
       }
     }
@@ -3305,7 +3252,7 @@
     function readWordRange(prefix, words, book) {
       if (!book || !words.length) return null; // Keep the loading or file error visible.
       const notice = $("#" + prefix + "Notice");
-      const name = $(prefix === "word" ? "#studentName" : "#wordPracticeName").value.trim();
+      const name = $("#wordPracticeName").value.trim();
       const start = Number($("#" + prefix + "Start").value);
       const end = Number($("#" + prefix + "End").value);
       const min = words[0].number, max = words[words.length - 1].number;
@@ -3325,13 +3272,17 @@
       return { name, start, end, selected };
     }
 
+    function skipsSpelling(book) {
+      return book?.category === "모의고사 단어" || /^\s*[0-4]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || "");
+    }
+
     function startWordPractice() {
       if (wordPracticeSession && wordPracticeSession.stage !== "complete") return;
       const book = wordBookManifest[Number($("#wordPracticeBookSelect").value)];
       const range = readWordRange("wordPractice", currentPracticeWords, book);
       if (!range) return;
       const { name, start, end, selected: words } = range;
-      const skipSpelling = book?.category === "모의고사 단어" || /^\s*[0-4]\s*단계\s*단어\s*$/.test(book?.title || "") || /^공통영어2\s+미래엔\(김\)\s/.test(book?.title || "");
+      const skipSpelling = skipsSpelling(book);
       launchWordPractice(name, book?.title || "단어장", `${start}~${end}`, words, skipSpelling);
     }
 
@@ -3655,7 +3606,12 @@
       WordReviewUI.practiceControls(false);
       $("#wordPracticeChoices").classList.add("hidden");
       window.speechSynthesis?.cancel();
-      $("#wordPracticeQuestion").innerHTML = `<h3>단어 연습을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">세 번의 단계적 노출 후 영어→한국어, 한국어→영어, 듣기 순서로 연습합니다. 모의고사 단어, 공통 0~4단계 단어, 공통영어2 미래엔(김) 단어는 영어 철자 입력 단계를 모두 생략하고 한국어 뜻 맞추기까지 진행합니다.</p>`;
+      $("#wordPracticeQuestion").innerHTML = `<div class="word-intro">
+        <img src="assets/study-book.svg" width="202" height="126" alt="">
+        <h3>단어 연습을 시작해 볼까요?</h3>
+        <p>단어장과 범위를 선택하고 <strong>연습 시작</strong>을 눌러 주세요.</p>
+        <div class="practice-steps"><span>단어 익히기</span><span>뜻 맞추기</span><span class="spell-step">철자와 듣기</span></div>
+      </div>`;
       $("#wordPracticeAnswerBox").classList.add("hidden");
       $("#wordPracticeSoundBox").classList.add("hidden");
       $("#revealWordPracticeBtn").classList.add("hidden");
@@ -3665,168 +3621,6 @@
       $("#wordPracticeStage").textContent = "대기";
       $("#wordPracticeStageTitle").textContent = "Word Practice";
       setMessage($("#wordPracticeFeedback"), "아직 진행 중인 연습이 없습니다.");
-    }
-
-    function buildWordQuestion(word, type, allWords) {
-      if (type === "en-to-ko") {
-        return {
-          typeLabel: "영어 → 한글",
-          prompt: "뜻을 한글로 입력하세요.",
-          main: word.en,
-          sub: "",
-          answer: word.ko,
-          mode: "short"
-        };
-      }
-      if (type === "ko-to-en-short") {
-        return {
-          typeLabel: "한글 → 영어 (주관식)",
-          prompt: "뜻에 맞는 영어 단어를 입력하세요.",
-          main: word.ko,
-          sub: "",
-          answer: word.en,
-          mode: "short"
-        };
-      }
-      const choices = shuffle([word.en, ...shuffle(allWords.filter((item) => item.en !== word.en)).slice(0, 3).map((item) => item.en)]);
-      return {
-        typeLabel: "한글 → 영어",
-        prompt: "뜻에 맞는 영어 단어를 고르세요.",
-        main: word.ko,
-        sub: "",
-        answer: word.en,
-        choices,
-        mode: "choice"
-      };
-    }
-
-    function startWordQuiz() {
-      if (wordSession) return;
-      const book = wordBookManifest[Number($("#wordBookSelect").value)];
-      const range = readWordRange("word", currentBookWords, book);
-      if (!range) return;
-      const { name, start, end, selected: rangeWords } = range;
-      if (book?.category !== "교과서 단어" && currentBookWords.length < 4) {
-        setMessage($("#wordNotice"), "객관식 문제를 만들려면 단어장에 단어가 4개 이상 필요합니다.", "bad");
-        return;
-      }
-
-      const englishToKorean = shuffle(rangeWords).map((word) => buildWordQuestion(word, "en-to-ko", currentBookWords));
-      const koreanToEnglishType = book?.category === "교과서 단어" ? "ko-to-en-short" : "ko-to-en";
-      const koreanToEnglish = shuffle(rangeWords).map((word) => buildWordQuestion(word, koreanToEnglishType, currentBookWords));
-      wordSession = {
-        name,
-        book: book?.title || "단어장",
-        range: `${start}~${end}`,
-        index: 0,
-        correct: 0,
-        questions: [...englishToKorean, ...koreanToEnglish],
-        answers: [],
-        answered: false
-      };
-      setMessage($("#wordNotice"), `${wordSession.book} ${wordSession.range}번: 총 ${wordSession.questions.length}문항을 시작했습니다.`, "good");
-      WordReviewUI.begin();
-      renderWordQuestion();
-    }
-
-    function playTestSound() {
-      const question = wordSession?.questions[wordSession.index];
-      if (question?.typeLabel !== WordReview.sound) return;
-      if (window.speechSynthesis) speakEnglishWord(question.answer);
-      else setMessage($("#wordFeedback"), "이 브라우저에서는 음성 재생을 지원하지 않습니다.", "bad");
-    }
-
-    function renderWordQuestion() {
-      $("#choiceList").innerHTML = "";
-      $("#shortAnswer").value = "";
-      $("#shortAnswer").disabled = false;
-      if (!wordSession) {
-        $("#wordProgress").textContent = "0 / 0";
-        $("#wordType").textContent = "대기";
-        $("#shortAnswerBox").classList.remove("hidden");
-        $("#nextWordBtn").disabled = true;
-        return;
-      }
-      const question = wordSession.questions[wordSession.index];
-      wordSession.answered = false;
-      wordSession.retried = false;
-      $("#wordProgress").textContent = `${wordSession.index + 1} / ${wordSession.questions.length}`;
-      $("#wordType").textContent = question.typeLabel;
-      $("#wordNextBox").classList.remove("hidden");
-      $("#nextWordBtn").disabled = question.mode === "choice";
-      $("#wordQuestion").innerHTML = `
-        <h3>${escapeHtml(question.prompt)}</h3>
-        <p class="question-main">${escapeHtml(question.main)}</p>
-        <p class="question-sub">${escapeHtml(question.sub)}</p>
-      `;
-      $("#shortAnswerBox").classList.toggle("hidden", question.mode !== "short");
-      if (question.mode === "short") $("#shortAnswer").focus({ preventScroll: true });
-      if (question.mode === "choice") {
-        question.choices.forEach((choice) => {
-          const button = document.createElement("button");
-          button.className = "choice";
-          button.type = "button";
-          button.textContent = choice;
-          button.addEventListener("click", () => answerWord(choice));
-          $("#choiceList").append(button);
-        });
-      }
-      setMessage($("#wordFeedback"), "정답을 입력하거나 선택하세요.");
-      $("#wordTestSoundBox").classList.toggle("hidden", question.typeLabel !== WordReview.sound);
-      if (question.typeLabel === WordReview.sound) playTestSound();
-    }
-
-    function answerWord(value) {
-      if (!wordSession || wordSession.answered) return;
-      const question = wordSession.questions[wordSession.index];
-      const item = { book: question.book || wordSession.book, type: question.typeLabel,
-        question: question.main, userAnswer: value, answer: question.answer, choices: question.choices };
-      const grade = WordReview.grade(item, WordReviewUI.settings());
-      if (grade === "retry" && !wordSession.retried) {
-        wordSession.retried = true;
-        setMessage($("#wordFeedback"), "오타일 수 있어요. 채점 전에 한 번 더 입력해 보세요.", "retry");
-        $("#shortAnswer").select();
-        return;
-      }
-      const isCorrect = grade === "correct";
-      if (isCorrect) wordSession.correct += 1;
-      wordSession.answers.push({ ...item, correct: isCorrect });
-      wordSession.answered = true;
-      $("#shortAnswer").disabled = true;
-      $("#nextWordBtn").disabled = false;
-      $$("#choiceList .choice").forEach((button) => {
-        button.disabled = true;
-        if (normalizeAnswer(button.textContent) === normalizeAnswer(question.answer)) button.classList.add("correct");
-        if (!isCorrect && normalizeAnswer(button.textContent) === normalizeAnswer(value)) button.classList.add("wrong");
-      });
-      const pair = question.typeLabel === WordReview.meaning
-        ? `${question.main} · ${question.answer}` : `${question.answer} · ${question.main}`;
-      const praise = wordSession.retried ? "잘 고쳤어요!" : "맞았어요!";
-      setMessage($("#wordFeedback"), isCorrect ? `${praise} ${pair}` : `정답은 “${question.answer}”입니다. 오답노트에서 다시 풀어 봐요.`, isCorrect ? "good" : "bad");
-    }
-
-    function nextWordQuestion() {
-      if (!wordSession) return;
-      const question = wordSession.questions[wordSession.index];
-      if (!wordSession.answered) {
-        if (question.mode === "short") {
-          const value = $("#shortAnswer").value.trim();
-          if (!value) {
-            setMessage($("#wordFeedback"), "답을 입력한 뒤 다음 버튼을 누르세요.", "bad");
-            return;
-          }
-          answerWord(value);
-        } else {
-          setMessage($("#wordFeedback"), "보기를 먼저 선택하세요.", "bad");
-        }
-        return;
-      }
-      wordSession.index += 1;
-      if (wordSession.index >= wordSession.questions.length) {
-        finishWordQuiz();
-      } else {
-        renderWordQuestion();
-      }
     }
 
     async function submitWordResult(result) {
@@ -3862,56 +3656,6 @@
       } catch {
         return "로컬에는 저장했지만 Google 설문지 전송에 실패했습니다.";
       }
-    }
-
-    function finishWordQuiz() {
-      const total = wordSession.questions.length;
-      const score = Math.round((wordSession.correct / total) * 100);
-      const result = {
-        id: crypto.randomUUID(),
-        mode: wordSession.mode || "Word Test",
-        completedAt: Date.now(),
-        passedKeys: wordSession.answers.filter(answer => answer.correct).map(WordReview.key),
-        name: wordSession.name,
-        score,
-        correct: wordSession.correct,
-        total,
-        book: wordSession.book,
-        range: wordSession.range,
-        wrongAnswers: wordSession.answers.filter((answer) => !answer.correct),
-        takenAt: new Date().toLocaleString("ko-KR")
-      };
-      if (window.englishAccount) window.englishAccount.write(STORAGE.results, [result]);
-      else writeJson(STORAGE.results, [result, ...readJson(STORAGE.results, [])]);
-      $("#choiceList").innerHTML = "";
-      $("#shortAnswerBox").classList.add("hidden");
-      $("#wordNextBox").classList.add("hidden");
-      $("#wordProgress").textContent = `${total} / ${total}`;
-      $("#wordType").textContent = result.mode + " 완료";
-      $("#wordTestSoundBox").classList.add("hidden");
-      setMessage($("#wordFeedback"), "학습 결과를 저장하는 중입니다.", "good");
-      wordSession = null;
-      WordReviewUI.finish(result);
-      renderAdminData();
-      submitWordResult(result).then(status => {
-        if (!wordSession && $("#wordNextBox").classList.contains("hidden")) {
-          setMessage($("#wordFeedback"), status, status.includes("실패") ? "bad" : "good");
-        }
-      });
-    }
-
-    function resetWordQuiz() {
-      wordSession = null;
-      $("#wordTestSoundBox").classList.add("hidden");
-      WordReviewUI.reset();
-      $("#wordQuestion").innerHTML = `<h3>단어 시험을 시작하세요.</h3><p class="question-main">Ready</p><p class="question-sub">범위 전체를 영어→한글 주관식으로 먼저 응시합니다. 한글→영어는 일반 단어장은 객관식, 교과서 단어는 주관식입니다.</p>`;
-      $("#choiceList").innerHTML = "";
-      $("#shortAnswerBox").classList.remove("hidden");
-      $("#wordNextBox").classList.remove("hidden");
-      $("#nextWordBtn").disabled = true;
-      $("#wordProgress").textContent = "0 / 0";
-      $("#wordType").textContent = "대기";
-      setMessage($("#wordFeedback"), "아직 진행 중인 시험이 없습니다.");
     }
 
     function renderAdminData() {
@@ -3967,7 +3711,7 @@
           "첫 정답 " + answers.filter(item => item.correct).length + "/" + answers.length);
       }
       for (const result of readJson("exam.listeningResults", [])) {
-        addPassageAttempt(result, result.mode || "Listening", ["문장 번호", "제출한 답", "영어 정답"],
+        addPassageAttempt(result, listeningHistoryLabel(result.mode), ["문장 번호", "제출한 답", "영어 정답"],
           (result.wrongAnswers || []).map(item => [item.questionNumber, item.userAnswer, item.answer]));
       }
 
@@ -3992,7 +3736,7 @@
       });
 
       const detail = (label, count, body, className = "") => `<details class="${className}"><summary><span>${escapeHtml(label)}</span><span class="drill-count">${escapeHtml(count)}</span></summary>${body}</details>`;
-      const categoryOrder = ["Word", "Word 재시험", "Word Practice", "영영풀이", "Grammar", "영어 순서", "한글 순서", "Writing", "Writing Practice", "Listening", "Listening Practice (hard)", "Listening Practice (normal)"];
+      const categoryOrder = ["Word", "Word 재시험", "Word Practice", "영영풀이", "Grammar", "영어 순서", "한글 순서", "Writing", "Writing Practice", "Listening · Basic", "Listening · Normal", "Listening · Hard"];
       const html = categoryOrder.filter((category) => categories.has(category)).map((category) => {
         const students = categories.get(category);
         const studentHtml = [...students.entries()].sort(([a], [b]) => a.localeCompare(b, "ko")).map(([nickname, studentAttempts]) => {
@@ -4013,18 +3757,6 @@
       return `<table><thead><tr>${headers.map((head) => `<th>${escapeHtml(head)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
 
-    function exportResults() {
-      const results = readJson(STORAGE.results, []);
-      const csv = ["takenAt,name,score,correct,total", ...results.map((r) => `"${r.takenAt}","${r.name}",${r.score},${r.correct},${r.total}`)].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "word-results.csv";
-      link.click();
-      URL.revokeObjectURL(url);
-    }
-
     WordReviewUI.init();
     authenticate(account => account.restore());
     const setEnglishOrderEntries = createPassageQuiz("", "문장", async (meta) => {
@@ -4040,7 +3772,6 @@
     });
     loadManifest();
     loadWordBookManifest();
-    resetWordQuiz();
     resetWordPractice();
 
     async function studentRequest(body) {
@@ -4057,13 +3788,42 @@
         const { students } = await studentRequest({ action: "list" });
         $("#studentCount").textContent = "학생 " + students.length + "명";
         $("#studentRoster").innerHTML = students.length
-          ? table(["이름", "기록 식별번호", "등록일", "관리"], students.map(student => [
-              student.name, student.ref, new Date(student.created).toLocaleDateString("ko-KR"), ""
+          ? table(["이름", "로그인 ID", "기록 식별번호", "Listening 난이도", "등록일", "관리"], students.map(student => [
+              student.name, student.loginId || "기존 ID 미보관", student.ref, "", new Date(student.created).toLocaleDateString("ko-KR"), ""
             ]))
           : "등록된 학생이 없습니다.";
+        const headings = $$("#studentRoster th").map(cell => cell.textContent);
         $$("#studentRoster tbody tr").forEach((row, index) => {
+          Array.from(row.cells).forEach((cell, column) => { cell.dataset.label = headings[column]; });
           const student = students[index];
           if (!student.userId) return;
+          const level = document.createElement("select");
+          level.setAttribute("aria-label", student.name + " " + student.ref + " Listening 난이도");
+          for (const value of listeningLevels) level.add(new Option(value, value));
+          level.value = student.level || "Basic";
+          level.addEventListener("change", async () => {
+            const notice = $("#levelNotice");
+            level.disabled = true;
+            setMessage(notice, "난이도를 저장하고 있습니다.");
+            try {
+              const result = await studentRequest({ action: "listening", userId: student.userId, level: level.value });
+              if (result?.level !== level.value) throw new Error();
+              student.level = result.level;
+              setMessage(notice, student.name + " 학생의 Listening 난이도를 " + result.level + "으로 저장했습니다.", "good");
+            } catch {
+              level.value = student.level || "Basic";
+              setMessage(notice, "난이도 저장을 확인하지 못했습니다. 목록을 새로고침해 주세요.", "bad");
+            } finally {
+              level.disabled = false;
+            }
+          });
+          row.cells[3].append(level);
+          const reissue = document.createElement("button");
+          reissue.type = "button";
+          reissue.className = "secondary";
+          reissue.textContent = "ID 재지정";
+          reissue.addEventListener("click", () => reissueStudentId(student, reissue));
+          row.lastElementChild.append(reissue);
           const button = document.createElement("button");
           button.type = "button";
           button.className = "secondary";
@@ -4074,6 +3834,32 @@
         });
       } catch (error) {
         $("#studentRoster").textContent = error.message;
+      }
+    }
+
+    async function reissueStudentId(student, button) {
+      const notice = $("#deleteNotice");
+      const label = student.name + " (" + student.ref + ")";
+      const input = window.prompt(label + " 학생의 로그인 ID를 입력하세요. 영문, 숫자, 밑줄, 하이픈을 사용해 6~32자로 지정하세요.", generateStudentId());
+      if (input === null) return;
+      const id = input.trim().toLowerCase();
+      if (!/^[a-z0-9_-]{6,32}$/.test(id)) {
+        setMessage(notice, "ID 형식을 확인하세요. 변경하지 않았습니다.", "bad");
+        return;
+      }
+      if (!window.confirm(label + " 학생의 로그인 ID를 “" + id + "”로 지정할까요? 기존과 다르면 이전 ID로는 다시 로그인할 수 없습니다. 학습 기록은 유지됩니다.")) return;
+      button.disabled = true;
+      setMessage(notice, "ID를 지정하고 있습니다.");
+      try {
+        const result = await studentRequest({ action: "reissue", userId: student.userId, confirmRef: student.ref, id });
+        if (!result?.reissued) throw new Error("ID 변경 여부를 확인하려면 목록을 새로고침하세요.");
+        showIssuedId(student.name, id);
+        setMessage(notice, "로그인 ID를 지정했습니다. 학습 기록은 유지됩니다.", "good");
+        await loadStudentRoster();
+      } catch (error) {
+        setMessage(notice, error.message, "bad");
+      } finally {
+        button.disabled = false;
       }
     }
 
@@ -4108,6 +3894,12 @@
       }
     }
 
+    function showIssuedId(name, id) {
+      $("#issuedStudentLabel").textContent = name + " 학생의 ID";
+      $("#issuedStudentId").value = id;
+      $("#issuedStudent").classList.remove("hidden");
+    }
+
     function generateStudentId() {
       return crypto.randomUUID().replaceAll("-", "").slice(0, 12);
     }
@@ -4128,12 +3920,10 @@
       for (const control of form.elements) control.disabled = true;
       setMessage($("#issueNotice"), "발급 중입니다.");
       try {
-        await studentRequest({ action: "create", name, id });
+        await studentRequest({ action: "create", name, id, level: $("#newListeningLevel").value });
         form.reset();
-        $("#issuedStudentLabel").textContent = name + " 학생의 ID";
-        $("#issuedStudentId").value = id;
-        $("#issuedStudent").classList.remove("hidden");
-        setMessage($("#issueNotice"), "발급했습니다. ID는 목록에 표시되지 않으니 지금 복사해 학생에게 전달하세요.", "good");
+        showIssuedId(name, id);
+        setMessage($("#issueNotice"), "발급했습니다. 등록 학생 목록에서 로그인 ID를 다시 확인할 수 있습니다.", "good");
         await loadStudentRoster();
       } catch (error) {
         setMessage($("#issueNotice"), error.message, "bad");
@@ -4156,6 +3946,14 @@
       $("#issuedStudent").classList.add("hidden");
       setMessage($("#issueNotice"), "");
     });
+    function setPasswordVisible(visible) {
+      $("#adminPassword").type = visible ? "text" : "password";
+      const button = $("#passwordToggle");
+      button.setAttribute("aria-pressed", String(visible));
+      button.setAttribute("aria-label", visible ? "비밀번호 숨기기" : "비밀번호 보기");
+      button.querySelector("use").setAttribute("href", visible ? "#i-eyeOff" : "#i-eye");
+    }
+    $("#passwordToggle").addEventListener("click", () => setPasswordVisible($("#adminPassword").type === "password"));
     $("#studentMode").addEventListener("click", () => selectLoginMode(false));
     $("#adminMode").addEventListener("click", () => selectLoginMode(true));
     $("#studentLoginForm").addEventListener("submit", event => {
@@ -4180,6 +3978,16 @@
       }
       location.reload();
     });
+    $("#subjectsToggle").addEventListener("click", event => {
+      setSubjectMenu(event.currentTarget.getAttribute("aria-expanded") !== "true");
+    });
+    $("nav.tabs").addEventListener("keydown", event => {
+      if (event.key === "Escape" && $("#subjectsToggle").getAttribute("aria-expanded") === "true") {
+        setSubjectMenu(false);
+        $("#subjectsToggle").focus();
+      }
+    });
+    window.addEventListener("resize", centerActiveTab);
     $$(".tab-btn").forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
     $("#reloadPassagesBtn").addEventListener("click", loadManifest);
     $("#koreanReloadPassagesBtn").addEventListener("click", loadKoreanOrderManifest);
@@ -4227,19 +4035,6 @@
     $("#nextListeningPractice3Btn").addEventListener("click", nextListeningPractice3Question);
     setupListeningPractice3DropZone($("#listeningPractice3Bank"), "bank");
     setupListeningPractice3DropZone($("#listeningPractice3Answer"), "answer");
-    $("#startWordBtn").addEventListener("click", startWordQuiz);
-    $("#playWordTestBtn").addEventListener("click", playTestSound);
-    $("#wordGradeSelect").addEventListener("change", () => renderWordTextbookOptions("word"));
-    $("#wordTextbookSelect").addEventListener("change", () => renderWordLessonOptions("word"));
-    $("#wordLessonSelect").addEventListener("change", () => selectWordLesson("word"));
-    $("#resetWordBtn").addEventListener("click", resetWordQuiz);
-    $("#nextWordBtn").addEventListener("click", nextWordQuestion);
-    $("#shortAnswer").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229 && !event.repeat) {
-        event.preventDefault();
-        nextWordQuestion();
-      }
-    });
     $("#wordPracticeGradeSelect").addEventListener("change", () => renderWordTextbookOptions("wordPractice"));
     $("#wordPracticeTextbookSelect").addEventListener("change", () => renderWordLessonOptions("wordPractice"));
     $("#wordPracticeLessonSelect").addEventListener("change", () => selectWordLesson("wordPractice"));

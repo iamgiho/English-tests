@@ -14,8 +14,9 @@ async function verifyDirectWordBooks(page) {
   await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
   await page.fill('#studentAccessId', 'ABC_123');
   await page.click('#loginBtn');
-  await page.waitForSelector('#wordTab.active');
-  for (const prefix of ['word', 'wordPractice']) {
+  await page.waitForSelector('#wordPracticeTab.active');
+  {
+    const prefix = 'wordPractice';
     await page.click('[data-tab="' + prefix + 'Tab"]');
     await page.waitForSelector('#' + prefix + 'Notice.good');
     const found = await page.evaluate(async prefix => {
@@ -45,9 +46,8 @@ async function verifyDirectWordBooks(page) {
       return Object.values(books);
     }, prefix);
     assert.deepEqual(found, expected);
-    const practice = prefix === 'wordPractice';
-    const button = practice ? '#startWordPracticeBtn' : '#startWordBtn';
-    await page.fill(practice ? '#wordPracticeName' : '#studentName', '단어장 확인');
+    const button = '#startWordPracticeBtn';
+    await page.fill('#wordPracticeName', '단어장 확인');
     await page.fill('#' + prefix + 'Start', '1');
     await page.fill('#' + prefix + 'End', '99999');
     await page.click(button);
@@ -55,9 +55,9 @@ async function verifyDirectWordBooks(page) {
     assert.match(await page.textContent('#' + prefix + 'Notice'), /1~\d+/);
     await page.fill('#' + prefix + 'End', '5');
     await page.click(button);
-    assert.equal(await page.textContent('#' + prefix + 'Progress'), practice ? '1 / 5' : '1 / 10');
+    assert.equal(await page.textContent('#' + prefix + 'Progress'), '1 / 5');
   }
-  console.log('PASS direct file opening, both tabs, ' + expected.length + ' books and range checks');
+  console.log('PASS direct file opening, Word Practice, ' + expected.length + ' books and range checks');
 }
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome' });
@@ -81,6 +81,12 @@ async function verifyDirectWordBooks(page) {
             invoke(endpoint, { body }) {
               if (endpoint !== 'english-students') throw Error('unexpected endpoint');
               if (body.action === 'list') return { data: { students: [...students.values()] } };
+              if (body.action === 'listening') {
+                const target = [...students.values()].find(s => s.userId === body.userId);
+                if (!target) throw Error('unknown student');
+                target.level = body.level;
+                return { data: { level: body.level } };
+              }
               if (body.action === 'delete') {
                 for (const [key, student] of students) {
                   if (student.userId === body.userId && student.ref === body.confirmRef) {
@@ -91,8 +97,18 @@ async function verifyDirectWordBooks(page) {
                 return { error: { context: { status: 403 } } };
               }
               if (students.has(body.id)) return { error: { context: { status: 409 } } };
+              if (body.action === 'reissue') {
+                for (const [key, student] of students) {
+                  if (student.userId === body.userId && student.ref === body.confirmRef) {
+                    students.delete(key);
+                    students.set(body.id, { ...student, loginId: body.id });
+                    return { data: { reissued: true } };
+                  }
+                }
+                throw Error('unknown student');
+              }
               const userId = crypto.randomUUID();
-              students.set(body.id, { name: body.name, userId, ref: userId.slice(0, 8), created: new Date().toISOString() });
+              students.set(body.id, { name: body.name, loginId: body.id, level: body.level, userId, ref: userId.slice(0, 8), created: new Date().toISOString() });
               return { data: { created: true } };
             }
           },
@@ -131,9 +147,14 @@ async function verifyDirectWordBooks(page) {
         };
       }.toString() + ' }'
     }));
-    await page.clock.setFixedTime(new Date('2027-01-01T12:00:00+09:00'));
     await page.goto('http://127.0.0.1:8877/');
+    await page.waitForFunction(() => document.querySelector('.academy-seal img').naturalWidth > 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     await page.click('#adminMode');
+    await page.click('#passwordToggle');
+    assert.equal(await page.getAttribute('#adminPassword', 'type'), 'text');
+    await page.click('#passwordToggle');
+    assert.equal(await page.getAttribute('#adminPassword', 'type'), 'password');
     for (const password of ['wrong','student']) {
       await page.fill('#adminPassword', password);
       await page.press('#adminPassword','Enter');
@@ -143,59 +164,33 @@ async function verifyDirectWordBooks(page) {
     await page.click('#studentMode');
     await page.fill('#studentAccessId','ABC_123');
     await page.click('#loginBtn');
-    await page.waitForSelector('#wordTab.active');
-    await page.waitForSelector('#wordNotice.good');
-    await page.fill('#studentName', '학생 가');
-    await page.fill('#wordStart', '1');
-    await page.fill('#wordEnd', '1');
-    await page.click('#startWordBtn');
-    const question = await page.textContent('#wordQuestion .question-main');
-    const submit = async answer => {
-      await page.fill('#shortAnswer', answer);
-      await page.press('#shortAnswer', 'Enter');
-    };
-    await submit('검토할답안');
-    await page.click('#nextWordBtn');
-    await page.getByRole('button', { name: question, exact: true }).click();
-    await page.click('#nextWordBtn');
-    await page.waitForSelector('#wordFeedback.good');
-    assert.match(await page.textContent('#wordRecent'), /1~1번.*50점/);
-    assert.match(await page.textContent('#noteCount'), /1문항/);
-    const correct = await page.locator('#noteRows td').nth(4).textContent();
+    await page.waitForSelector('#wordPracticeTab.active');
+    assert.equal(await page.locator('#wordTab, [data-tab="wordTab"]').count(), 0);
+    assert.equal(await page.locator('[data-tab^="listening"]').count(), 1);
+    await page.click('#subjectsToggle');
+    assert.equal(await page.getAttribute('#subjectsToggle', 'aria-expanded'), 'true');
+    await page.click('#subjectsToggle');
+    assert.equal(await page.getAttribute('#subjectsToggle', 'aria-expanded'), 'false');
+    await page.click('#subjectsToggle');
+    await page.click('[data-tab="listeningTab"]');
+    assert.equal(await page.getAttribute('#subjectsToggle', 'aria-expanded'), 'false');
+    await page.waitForSelector('[data-listening-level="Basic"]:visible');
+    await page.evaluate(async () => {
+      await startListeningQuiz();
+      await startListeningPractice();
+      if (listeningSession || listeningPracticeSession) throw Error('Unassigned listening session started');
+    });
+    assert.equal(await page.locator('[data-listening-level]:visible').count(), 1);
+    assert.equal(await page.locator('#listeningTab select[id*="Level"]').count(), 0);
+    // Historical tests remain reviewable without a Word Test tab.
+    await page.evaluate(() => localStorage.setItem('english_attempts', JSON.stringify([{
+      id: 'old', user_id: 'student1', kind: 'exam.results',
+      payload: { name: '학생 가', book: '0단계 단어', mode: 'Word Test', total: 2, correct: 0, takenAt: '2026-10-02',
+        wrongAnswers: ['able','abroad'].map(question => ({question, type:'영어 → 한글', answer:'뜻', userAnswer:'검토할답안'})) }
+    }])));
     await page.reload();
-    await page.waitForSelector('#wordTab.active');
-    await page.waitForSelector('#retryWeekly:enabled');
-    assert.match(await page.textContent('#weeklyRange'), /2026\.12\.28\(월\) ~ 2027\.01\.01\(금\)/);
-    await page.click('#retryWeekly');
-    assert.equal(await page.textContent('#wordProgress'), '1 / 1');
-    await submit(correct);
-    await page.click('#nextWordBtn');
-    assert.match(await page.textContent('#noteSummary'), /1회 정답 1문항/);
-    await page.click('#retryAll');
-    await submit(correct);
-    await page.click('#nextWordBtn');
-    assert.match(await page.textContent('#noteSummary'), /학습 완료 1문항/);
-    assert.match(await page.textContent('#wordRecent'), /1~1번.*50점/);
-    assert.equal(await page.isDisabled('#retryAll'), true);
-    await page.selectOption('#wordGradeSelect','고1');
-    await page.selectOption('#wordTextbookSelect','미래엔(김) / 공통영어2');
-    await page.selectOption('#wordLessonSelect',{ label: '2과' });
-    await page.waitForFunction(() => document.querySelector('#wordNotice').textContent.includes('2과:'));
-    await page.fill('#studentName', '학생 가');
-    await page.fill('#wordStart', '20');
-    await page.fill('#wordEnd', '20');
-    await page.click('#startWordBtn');
-    await submit('구입');
-    await page.waitForSelector('#wordFeedback.good');
-    await page.click('#nextWordBtn');
-    await submit('purchsae');
-    await page.waitForSelector('#wordFeedback.retry');
-    assert.doesNotMatch(await page.textContent('#wordFeedback'), /purchase/);
-    await submit('purchsae');
-    await page.waitForSelector('#wordFeedback.bad');
-    await page.click('#nextWordBtn');
-    await page.waitForSelector('#wordFeedback.good');
-    assert.match(await page.textContent('#wordRecent'), /20~20번.*50점/);
+    await page.waitForSelector('#wordPracticeTab.active');
+    assert.match(await page.textContent('#noteCount'), /2문항/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     await page.click('[data-tab="adminTab"]');
     assert.equal(await page.isVisible('#studentManager'), false);
@@ -237,16 +232,32 @@ async function verifyDirectWordBooks(page) {
     await page.waitForSelector('#issueNotice.good');
     assert.equal(await page.textContent('#studentCount'), '학생 2명');
     await page.click('#studentManager summary');
-    const target = page.locator('#studentRoster tbody tr').first();
-    const ref = await target.locator('td').nth(1).innerText();
+    const target = page.locator('#studentRoster tbody tr').filter({ hasText: '테스트 학생' });
+    assert.ok(await page.locator('#studentRoster').evaluate(node => node.scrollWidth <= node.clientWidth));
+    assert.equal(await target.locator('td').nth(1).innerText(), 'test-123');
+    const ref = await target.locator('td').nth(2).innerText();
+    assert.equal(await target.locator('select').inputValue(), 'Basic');
+    await target.locator('select').selectOption('Hard');
+    await page.waitForSelector('#levelNotice.good');
+    await page.click('#refreshAdminSheetBtn');
+    await page.waitForFunction(() => document.querySelector('#studentRoster select')?.value === 'Hard');
+    assert.equal(await page.locator('#studentRoster select').nth(1).inputValue(), 'Basic');
+    page.once('dialog', d => {
+      page.once('dialog', confirmation => confirmation.accept());
+      return d.accept('new-1234');
+    });
+    await target.getByText('ID 재지정').click();
+    await page.waitForSelector('#studentRoster td:text("new-1234")');
+    assert.equal(await target.locator('td').nth(2).innerText(), ref);
+    const remove = target.getByText('계정 삭제');
     page.once('dialog', d => d.dismiss());
-    await target.locator('button').click();
+    await remove.click();
     page.once('dialog', d => d.accept('wrong'));
-    await target.locator('button').click();
+    await remove.click();
     await page.waitForSelector('#deleteNotice.bad');
     assert.equal(await page.textContent('#studentCount'), '학생 2명');
     page.once('dialog', d => d.accept(ref));
-    await target.locator('button').click();
+    await remove.click();
     await page.waitForSelector('#deleteNotice.good');
     assert.equal(await page.textContent('#studentCount'), '학생 1명');
     assert.doesNotMatch(await page.textContent('#studentRoster'), /테스트 학생/);
@@ -256,8 +267,7 @@ async function verifyDirectWordBooks(page) {
     await page.waitForSelector('#studentAccessId');
     await page.fill('#studentAccessId','ABC_123');
     await page.click('#loginBtn');
-    await page.waitForSelector('#wordTab.active');
-    assert.match(await page.textContent('#wordRecent'), /1~1번.*100점/);
+    await page.waitForSelector('#wordPracticeTab.active');
     assert.match(await page.textContent('#noteCount'), /0문항/);
     await page.click('[data-tab="wordPracticeTab"]');
     await page.selectOption('#wordPracticeGradeSelect', '중1');
@@ -296,41 +306,31 @@ async function verifyDirectWordBooks(page) {
     assert.match(await page.textContent('#wordPracticeRecent'), /1~1번.*0점/);
     assert.match(await page.textContent('#noteSummary'), /1회 정답 3문항/);
     await page.reload();
-    await page.waitForSelector('#wordTab.active');
-    assert.match(await page.textContent('#wordRecent'), /1~1번.*100점/);
+    await page.waitForSelector('#wordPracticeTab.active');
     assert.match(await page.textContent('#noteSummary'), /1회 정답 3문항/);
     await page.click('#retryAll');
-    let heard = false;
-    for (let i = 0; i < 3; i++) {
-      const type = await page.textContent('#wordType');
-      if (type.includes('듣기')) {
-        heard = true;
-        await page.click('#playWordTestBtn');
-      }
-      await submit(type === '영어 → 한글' ? '좋은' : 'nice');
-      await page.click('#nextWordBtn');
+    for (const answer of ['좋은', 'nice', 'nice']) {
+      await practiceAnswer(answer);
+      await nextPractice();
     }
-    assert.equal(heard, true);
     await page.reload();
-    await page.waitForSelector('#wordTab.active');
+    await page.waitForSelector('#wordPracticeTab.active');
     assert.match(await page.textContent('#noteCount'), /0문항/);
     assert.match(await page.textContent('#noteSummary'), /학습 완료 3문항/);
     await page.click('[data-tab="adminTab"]');
     assert.match(await page.textContent('#adminDrilldown'), /Word Practice.*첫 시도 0점/s);
-    assert.match(await page.textContent('#adminDrilldown'), /Word 재시험/);
-    // An error in the test's multiple-choice direction keeps its choices in practice.
-    await page.click('[data-tab="wordTab"]');
-    await page.waitForSelector('#wordNotice.good');
-    await page.fill('#studentName', '학생 가');
-    await page.fill('#wordStart', '1');
-    await page.fill('#wordEnd', '1');
-    await page.click('#startWordBtn');
-    await submit(correct);
-    await page.click('#nextWordBtn');
-    await page.locator('#choiceList button').filter({ hasNotText: /^able$/ }).first().click();
-    await page.click('#nextWordBtn');
-    await page.click('[data-tab="wordPracticeTab"]');
-    await page.click('#retryAll');
+    await page.evaluate(() => {
+      const attempts = JSON.parse(localStorage.getItem('english_attempts'));
+      attempts.unshift({user_id:'student1',id:'legacy-choice',kind:'exam.results',payload:{
+        book:'0단계 단어',name:'학생 가',total:1,correct:0,takenAt:'2026-10-03',
+        wrongAnswers:[{type:'한글 → 영어',question:'~할 수 있는',answer:'able',userAnswer:'add'}]
+      }});
+      localStorage.setItem('english_attempts',JSON.stringify(attempts));
+    });
+    await page.reload();
+    await page.waitForSelector('#wordPracticeTab.active');
+    await page.click('#retryBook');
+    await page.waitForSelector('#wordPracticeChoices button');
     const choices = page.locator('#wordPracticeChoices button');
     assert.equal(await choices.count(), 4);
     await choices.filter({ hasNotText: /^able$/ }).first().click();
@@ -350,7 +350,7 @@ async function verifyDirectWordBooks(page) {
     await page.fill('#adminPassword','valid');
     await page.click('#adminLoginBtn');
     await page.waitForSelector('#wordReviewPanel');
-    assert.match(await page.textContent('#adminDrilldown'), /영어 순서.*한글 순서.*Listening Practice \(normal\)/s);
+    assert.match(await page.textContent('#adminDrilldown'), /영어 순서.*한글 순서.*Listening · Basic/s);
     assert.match(await page.locator('.review-card').first().textContent(), /학생 가.*연습/s);
     await page.locator('[data-grade="accept"]').first().click();
     await page.waitForSelector('#reviewNotice.good');

@@ -17,7 +17,8 @@ try {
     }
 
     $fullPath = [System.IO.Path]::GetFullPath((Join-Path $root $requestPath))
-    if (-not $fullPath.StartsWith([System.IO.Path]::GetFullPath($root))) {
+    if (-not $fullPath.StartsWith([System.IO.Path]::GetFullPath($root) + "\", [StringComparison]::OrdinalIgnoreCase) -or
+        $fullPath.StartsWith((Join-Path $root "backups") + "\", [StringComparison]::OrdinalIgnoreCase)) {
       $context.Response.StatusCode = 403
       $context.Response.Close()
       continue
@@ -35,6 +36,8 @@ try {
       ".json" { "application/json; charset=utf-8" }
       ".txt" { "text/plain; charset=utf-8" }
       ".css" { "text/css; charset=utf-8" }
+      ".svg" { "image/svg+xml" }
+      ".png" { "image/png" }
       ".js" { "text/javascript; charset=utf-8" }
       default { "application/octet-stream" }
     }

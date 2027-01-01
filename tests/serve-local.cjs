@@ -10,10 +10,13 @@ http.createServer((req, res) => {
     return res.end('window.GOOGLE_INTEGRATION = { passage: {}, word: {}, writing: {}, sheetCsvUrl: "" };');
   }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-  if (!file.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
+  if (!file.startsWith(root + path.sep) || file.toLowerCase().startsWith(path.join(root, 'backups').toLowerCase() + path.sep)) {
+    res.writeHead(403); return res.end();
+  }
   fs.readFile(file, (error, data) => {
     if (error) { res.writeHead(404); return res.end(); }
-    const types = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.txt': 'text/plain' };
+    const types = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.txt': 'text/plain',
+      '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
     res.setHeader('Content-Type', (types[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     res.end(data);

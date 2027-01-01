@@ -39,7 +39,17 @@ module.exports = async function verifyPassages(page) {
 
   for (const mode of ['writing', 'writingPractice', 'listening', 'listeningPractice', 'listeningPractice3']) {
     const suffix = mode[0].toUpperCase() + mode.slice(1);
-    await page.click('[data-tab="' + mode + 'Tab"]');
+    if (mode.startsWith('listening')) {
+      const level = { listening: 'Hard', listeningPractice: 'Normal', listeningPractice3: 'Basic' }[mode];
+      await page.evaluate(level => {
+        const session = JSON.parse(sessionStorage.getItem('session'));
+        session.user.app_metadata.english_listening = level;
+        sessionStorage.setItem('session', JSON.stringify(session));
+      }, level);
+      await page.click('[data-tab="listeningTab"]');
+      await page.waitForSelector('[data-listening-level="' + level + '"]:visible');
+      assert.equal(await page.locator('[data-listening-level]:visible').count(), 1);
+    } else await page.click('[data-tab="' + mode + 'Tab"]');
     await page.fill('#' + mode + 'Nickname', '지문 확인');
     await page.click('#start' + suffix + 'Btn');
     await page.waitForFunction(mode => /1 \/ [1-9]/.test(document.getElementById(mode + 'Progress').textContent), mode);
@@ -73,8 +83,8 @@ module.exports = async function verifyPassages(page) {
   await page.reload();
   await page.click('[data-tab="adminTab"]');
   const history = await page.textContent('#adminDrilldown');
-  for (const title of ['영어 순서', '한글 순서', 'Writing', 'Writing Practice', 'Listening',
-    'Listening Practice (hard)', 'Listening Practice (normal)']) assert.ok(history.includes(title), title);
+  for (const title of ['영어 순서', '한글 순서', 'Writing', 'Writing Practice', 'Listening · Hard',
+    'Listening · Normal', 'Listening · Basic']) assert.ok(history.includes(title), title);
   assert.equal(await page.evaluate(() => window.englishAccount.read('exam.passageResults', []).length), 4);
   console.log('PASS both passage selectors, all seven modes, duplicate checks and restored records');
 };
