@@ -1,7 +1,8 @@
 // One notebook follows the active word tab. Only completed attempts affect it.
 const WordReviewUI = (() => {
   let state = WordReview.history({ attempts: [] });
-  let active = [], recent = [], selected = [];
+  let active = [], selected = [];
+  let weekTimer;
   let finishedId;
   let visibleReviews = 12;
   let practice = false;
@@ -62,25 +63,28 @@ const WordReviewUI = (() => {
     const other = latest && latest.book !== book
       ? `<br><span>직전 ${forPractice ? "연습" : "시험"} · ${escapeHtml(latest.book)} ${escapeHtml(latest.range)}번</span>` : "";
     $(prefix + "Recent").innerHTML = (forPractice ? "최근 연습 범위 · " : "최근 응시 범위 · ") + range + other;
-    return { book, last };
+    return book;
   }
 
   function showBook() {
     const testInfo = showRecent(false);
     const practiceInfo = showRecent(true);
-    const { book, last } = practice ? practiceInfo : testInfo;
+    const book = practice ? practiceInfo : testInfo;
     $("#wordNotebook").classList.toggle("hidden", Boolean(busy()));
     selected = active.filter(item => item.book === book);
-    const keys = new Set((last?.wrongAnswers || []).map(WordReview.key));
-    recent = selected.filter(item => keys.has(WordReview.key(item)));
+    const weekly = WordReview.weeklyMisses(state.results, selected, practice);
+    clearTimeout(weekTimer);
+    weekTimer = setTimeout(showBook, weekly.nextMonday - Date.now() + 100);
+    $("#weeklyRange").textContent = `이번 주 오답 · ${weekly.range} · 한국 시간 기준`;
     for (const [id, label, items] of [
-      ["#retryLatest", practice ? "선택 단어장 최근 연습" : "선택 단어장 최근 시험", recent],
+      ["#retryWeekly", practice ? "선택 단어장 이번 주 연습" : "선택 단어장 이번 주 시험", weekly.items],
       ["#retryBook", "선택 단어장 누적", selected],
       ["#retryAll", "전체 누적", active]
     ]) {
       $(id).textContent = `${label} 오답 ${items.length}문항 ${practice ? "연습" : "재시험"}`;
       $(id).disabled = !items.length || Boolean(busy());
     }
+    return weekly;
   }
 
   function practiceControls(running) {
@@ -296,7 +300,11 @@ const WordReviewUI = (() => {
   }
 
   function init() {
-    $("#retryLatest").onclick = () => retry(recent, practice ? "최근 연습 오답" : "최근 시험 오답");
+    $("#retryWeekly").onclick = () => {
+      const weekly = showBook();
+      retry(weekly.items, `${weekly.range} ${practice ? "연습" : "시험"} 오답`);
+    };
+    window.addEventListener("focus", () => { if (!isAdmin()) showBook(); });
     $("#retryBook").onclick = () => retry(selected, "선택 단어장 오답");
     $("#retryAll").onclick = () => retry(active, "전체 누적 오답");
     $("#reviewStudent").onchange = $("#reviewStatus").onchange = () => { visibleReviews = 12; renderCards(); };

@@ -131,6 +131,7 @@ async function verifyDirectWordBooks(page) {
         };
       }.toString() + ' }'
     }));
+    await page.clock.setFixedTime(new Date('2027-01-01T12:00:00+09:00'));
     await page.goto('http://127.0.0.1:8877/');
     await page.click('#adminMode');
     for (const password of ['wrong','student']) {
@@ -163,8 +164,9 @@ async function verifyDirectWordBooks(page) {
     const correct = await page.locator('#noteRows td').nth(4).textContent();
     await page.reload();
     await page.waitForSelector('#wordTab.active');
-    await page.waitForSelector('#retryLatest:enabled');
-    await page.click('#retryLatest');
+    await page.waitForSelector('#retryWeekly:enabled');
+    assert.match(await page.textContent('#weeklyRange'), /2026\.12\.28\(월\) ~ 2027\.01\.01\(금\)/);
+    await page.click('#retryWeekly');
     assert.equal(await page.textContent('#wordProgress'), '1 / 1');
     await submit(correct);
     await page.click('#nextWordBtn');

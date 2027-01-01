@@ -29,6 +29,27 @@ const reverse = { ...base, type: review.choice, question: "구매", answer: "pur
 assert.equal(review.asQuestion(reverse).choices.length, 4);
 assert.equal(review.asQuestion(reverse).mode, "choice");
 const other = { ...base, book: "교재2" };
+{
+  const missed = question => ({ ...base, question });
+  const rows = [
+    { takenAt: "2026. 12. 27. 오후 11:59:59", wrongAnswers: [missed("previous")] },
+    { completedAt: Date.parse("2026-12-27T15:00:00Z"), wrongAnswers: [base, other] },
+    { takenAt: "2026. 12. 30. 오전 9:00:00", wrongAnswers: [base, missed("midweek")] },
+    { takenAt: "2027-01-01T14:59:59Z", wrongAnswers: [missed("friday")] },
+    { takenAt: "2027-01-01T15:00:00Z", wrongAnswers: [missed("weekend")] },
+    { takenAt: "2027-01-01", mode: "Word Practice", wrongAnswers: [missed("practice")] },
+    { takenAt: "2027-01-01", mode: "오답 재시험", wrongAnswers: [missed("retry")] }
+  ];
+  const pending = rows.flatMap(row => row.wrongAnswers).filter(item => item.book === base.book);
+  const week = (time, practice = false) => review.weeklyMisses(rows, pending, practice, Date.parse(time));
+  for (const now of ["2027-01-02T12:00:00+09:00", "2027-01-03T23:59:59+09:00"]) {
+    assert.equal(week(now).nextMonday, Date.parse("2027-01-04T00:00:00+09:00"));
+    assert.deepEqual(Array.from(week(now).items, item => item.question), ["purchase", "midweek", "friday"]);
+    assert.deepEqual(Array.from(week(now, true).items, item => item.question), ["practice"]);
+  }
+  assert.equal(week("2027-01-04T00:00:00+09:00").items.length, 0);
+  assert.equal(week("2026-12-28T00:00:00+09:00").items.length, 1);
+}
 const attempts = [];
 function record(wrongAnswers, passed = [], studentId = "A") {
   const attemptId = String(attempts.length);

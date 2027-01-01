@@ -12,6 +12,39 @@ const WordReview = (() => {
   ]);
   const isPractice = attempt => attempt.kind === practiceKind || attempt.mode === "Word Practice";
 
+  // KST calendar days, independent of the browser's time zone.
+  const dayMs = 86400000;
+  const koreaDay = ms => Math.floor((ms + 9 * 3600000) / dayMs);
+  function attemptDay(attempt) {
+    if (Number.isFinite(attempt.completedAt)) return koreaDay(attempt.completedAt);
+    const text = String(attempt.takenAt || "").trim();
+    if (/T.*(?:Z|[+-]\d\d:\d\d)$/i.test(text)) return koreaDay(Date.parse(text));
+    const match = text.match(/^(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})\b/);
+    if (!match) return NaN;
+    const [, year, month, day] = match.map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? date.getTime() / dayMs : NaN;
+  }
+
+  function weeklyMisses(results, selected, practice, now = Date.now()) {
+    const today = koreaDay(now);
+    const monday = today - (new Date(today * dayMs).getUTCDay() + 6) % 7;
+    const friday = monday + 4;
+    const dateLabel = day => new Date(day * dayMs).toISOString().slice(0, 10).replaceAll("-", ".");
+    const pending = new Set(selected.map(key));
+    const items = [];
+    for (const result of results) {
+      if (isPractice(result) !== practice || result.reviewOnly || result.mode === "오답 재시험") continue;
+      const day = attemptDay(result);
+      if (!(day >= monday && day <= Math.min(today, friday))) continue;
+      for (const item of result.wrongAnswers) {
+        if (pending.delete(key(item))) items.push(item);
+      }
+    }
+    return { items, range: `${dateLabel(monday)}(월) ~ ${dateLabel(friday)}(금)`,
+      nextMonday: (monday + 7) * dayMs - 9 * 3600000 };
+  }
+
   function practiceItem(word, stage, book) {
     const type = word.type || (stage.startsWith("meaning") ? meaning : stage === "sound" ? sound : spelling);
     return { book: word.book || book, type, question: type === meaning ? word.en : word.ko,
@@ -176,5 +209,5 @@ const WordReview = (() => {
       choices: item.type === choice ? shuffle(item.choices) : undefined
     };
   }
-  return { meaning, choice, spelling, sound, isPractice, practiceItem, practiceQueues, key, grade, history, rules, asQuestion };
+  return { meaning, choice, spelling, sound, isPractice, practiceItem, practiceQueues, key, grade, history, rules, asQuestion, weeklyMisses };
 })();
